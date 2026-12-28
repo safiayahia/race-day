@@ -221,6 +221,13 @@ label.f,.flabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px
 .swaps button:hover{transform:translateX(5px)}
 .swaps b{font:var(--dw) 15px var(--display);min-width:44px}
 
+.runform,.runsum{display:grid;gap:14px;background:var(--panel2);border-radius:22px;padding:16px;grid-template-columns:minmax(0,1fr)}.runsum .chips{margin:0}.runsum .chip{background:var(--btn);color:var(--on-btn)}.runsum .msg{background:var(--panel)}
+.runform .seg button{display:grid;place-items:center;border:2px solid var(--line);background:var(--panel);border-radius:16px;min-height:52px;padding:6px;font-weight:700;font-size:14.5px}.runform .seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn);border-color:var(--text)}
+.runform .two2{grid-template-columns:1fr 1fr}.runform .t2{grid-template-columns:1fr 1fr}.runform .fi{font-size:26px;line-height:1.25}.rhint{font-weight:700}
+.coach{margin-bottom:20px;border:3px solid var(--btn)}.a-week.stack{align-content:start}
+#coach{width:min(520px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:30px;overflow:auto;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#coach[open]{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#coach h2{outline:0}#coach .x{background:var(--panel2)}#coach small{color:var(--soft);font-weight:600}#coach .ex b{white-space:normal;text-align:right}
+.faq{display:grid;gap:10px}.faq summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+";font:var(--dw) 20px var(--display);color:var(--hi);width:.8em}.faq [open] summary::before{content:"–"}.faq .card{padding:8px 18px}.faq p{padding:0 0 12px;max-width:62ch}
+
 /* ---------- calendar ---------- */
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:16px}
 .tabs button{border:0;border-radius:18px;min-height:52px;padding:6px;font:var(--dw) 17px var(--display);background:var(--panel2);box-shadow:0 5px 0 var(--shade);transition:transform .18s cubic-bezier(.3,1.9,.5,1)}
@@ -421,13 +428,14 @@ body.pv #print{display:block;padding:0 0 30px}
 <a class="skiplink" href="#main" data-act="skipto">Skip to content</a>
 <nav class="nav" aria-label="Main"><span class="brand">Race Day</span><ul id="navlist"></ul></nav>
 <main id="main" tabindex="-1"></main>
-<footer class="foot">General guidance, not medical advice. If you're sick or in pain, skip the session.</footer>
+<footer class="foot">General guidance, not medical advice. If you're sick or in pain, skip the session. <a href="#help">Help</a></footer>
 <section id="print" aria-label="Printable calendar"></section>
 
 <dialog id="sheet" aria-label="Workout details"></dialog>
 <dialog id="party" class="pop" aria-labelledby="party-h"></dialog>
 <dialog id="wiz" aria-labelledby="z-h"></dialog>
 <dialog id="acct" aria-labelledby="a-h"></dialog>
+<dialog id="coach" aria-labelledby="coach-h"></dialog>
 <svg id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 <canvas id="confetti" popover="manual" aria-hidden="true"></canvas>
 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -697,8 +705,8 @@ function layout(p){
 }
 const RUNWALK = [[1,2],[1,1],[2,1],[3,1],[5,1],[8,1]];
 
-function generate(p){
-  const g = goalOf(p), N = weeksTo(p), pc = pacesFor(p), mk = minPerKm(p), beginner = isNew(p), moonDates = moonsFor(p), inRam = ramWeeks(p), fasting = d => !!moonDates && d>=moonDates[0] && d<moonDates[1], dayOf = (w,r) => addDays(p.start,(w-1)*7+[0,1,2,3,4,5,6].find(i => map[i]===r)), vol = volumes(p,N,inRam), map = layout(p), K = p.kit, days = [];
+function generate(p,fit){                      // fit = paces from logged runs. Distances always come from the answers, so they never shift
+  const g = goalOf(p), N = weeksTo(p), kp = pacesFor(p), pc = fit || kp, mk = minPerKm(p), beginner = isNew(p), moonDates = moonsFor(p), inRam = ramWeeks(p), fasting = d => !!moonDates && d>=moonDates[0] && d<moonDates[1], dayOf = (w,r) => addDays(p.start,(w-1)*7+[0,1,2,3,4,5,6].find(i => map[i]===r)), vol = volumes(p,N,inRam), map = layout(p), K = p.kit, days = [];
   const easyTxt = pc ? span(...pc.easy)+" /km" : "Chatty pace", longTxt = pc ? span(...pc.long)+" /km" : "Slow and chatty";
   const talk = "You should be able to talk in full sentences.", w5 = r1(5+25/mk);
   const T = !beginner && p.runs>=3 && g.d>=10 && p.goal!=="fit" ? vol.weeks.findIndex((x,i) => x.kind==="cut" && N-i-1>=4 && x.L>=5 && !fasting(dayOf(i+1,"L")))+1 : 0;
@@ -709,7 +717,7 @@ function generate(p){
     let Q = null;
     if (p.runs>=3 && !beginner && p.goal!=="fit" && kind==="build" && w>(p.cur>=25?1:2)+(p.gentle?2:0) && !fasting(dayOf(w,"Q"))) {
       const n = Math.floor(qn/2), wu = "15 min easy warm-up", cd = "10 min easy cool-down";
-      if (qn%2===0) { const m = Math.min(g.tempo,(p.cur<25?10:15)+n*3), km = half(25/mk+m/(pc?(pc.tempo[0]+pc.tempo[1])/120:mk*.88)), at = pc ? `at ${span(...pc.tempo)} per km` : "at a comfortably hard effort, where you can only say a few words";
+      if (qn%2===0) { const m = Math.min(g.tempo,(p.cur<25?10:15)+n*3), km = half(25/mk+m/(kp?(kp.tempo[0]+kp.tempo[1])/120:mk*.88)), at = pc ? `at ${span(...pc.tempo)} per km` : "at a comfortably hard effort, where you can only say a few words";
         Q = {type:"tempo",title:`Tempo ${m} min`,line2:pc?span(...pc.tempo)+" /km":"Comfortably hard",details:`${wu}, ${m} min ${at}, ${cd}. About ${km} km in total.`,km}; }
       else { const [m,rest,reps] = p.cur<25 ? [400,"90 s",Math.min(8,4+n)] : g.d<=10 ? [800,"2 min",Math.min(6,3+n)] : [1000,"2 min",Math.min(5,3+n)], km = half(25/mk+reps*(m/1000+(m===400?.17:.23))), t = pc ? mmss(r5(pc.int*m/1000)) : null;
         Q = {type:"intervals",title:`Intervals ${reps}×${m} m`,line2:t?`${t} each, ${rest} jog`:`Hard, ${rest} jog`,details:`${wu}. ${reps} × ${m} m ${t?`in about ${t} each`:"at a hard but even effort"}, with a ${rest==="90 s"?"90 second":"2 minute"} easy jog between. ${cd[0].toUpperCase()+cd.slice(1)}. About ${km} km in total.`,km,short:`${reps}×${m}`}; }
@@ -726,7 +734,7 @@ function generate(p){
       else if (!role) d = rest(to===1?"Hydrate, prep gear":w===N?"Save your energy":"Recharge",to===1?"Rest, hydrate and lay out your gear.":"Rest day. An easy walk is fine.");
       else if (to===1) d = rest("Hydrate, prep gear","Rest, hydrate and lay out your gear.");
       else if (role==="L"||role==="Q"||role==="E") {
-        if (role==="L" && T===w && to>5) d = {type:"trial",title:"5K time trial",line2:pc?`Around ${hms(r5(pc.p5*5))}`:"Hard but even",km:half(w5),gym:null,short:"5K trial",details:`15 min easy warm-up, 5 km hard but even, 10 min easy cool-down.${pc?` Aim for around ${hms(r5(pc.p5*5))}.`:""} Then add your time in Settings to update your paces. About ${half(w5)} km in total.`};
+        if (role==="L" && T===w && to>5) d = {type:"trial",title:"5K time trial",line2:pc?`Around ${hms(r5(pc.p5*5))}`:"Hard but even",km:half(w5),gym:null,short:"5K trial",details:`15 min easy warm-up, 5 km hard but even, 10 min easy cool-down.${pc?` Aim for around ${hms(r5(pc.p5*5))}.`:""} Then log your 5 km time, and your prediction updates. About ${half(w5)} km in total.`};
         else if (role==="L" && to>5) { d = {type:"long",title:`Long run ${lKm} km`,line2:l2||(walk?`${walk[0]} min on, ${walk[1]} off`:longTxt),km:lKm,gym:null,details:`Relaxed ${lKm} km${fast?" after iftar":""}.${rw} Go even slower for the first third.`}; if (lKm>=peakKm && kind!=="taper") { peakKm = lKm; peakSrc = date; } }
         else if (role==="Q" && Q && to>6) d = {gym:null,...Q};
         else if (to<=6) d = easy(clamp(Math.min(half(L*.8),eKm||3),2,5),false);
@@ -787,10 +795,44 @@ function cleanPlan(x){
       rows:list(x.rows,row(word,tx,tx,tx)),times:list(x.times,row(tx,tx,tx)),strip:list(x.strip,row(tx,tx)),pacing:list(x.pacing,v => tx(v)),rules:list(x.rules,v => tx(v)),road:list(x.road,row(at,word,tx,tx,word)),badges:list(x.badges,row(word,tx,tx,rule)),dated:list(x.dated,inside)};
   } catch(e) { return null; }
 }
+/* ===================== logged runs =====================
+   S.runs maps a date to {d: km, s: seconds, e: 1 easy, 2 okay, 3 hard}. A 0 means "wiped", so that syncing can tell it from "never seen".
+   The key is left out until it is first used: older versions of the app drop it, and merge() must be able to notice that. */
+const EFFORTS = [["f4","Easy"],["f3","Okay"],["f1","Hard"]];
+const okKm = v => typeof v==="number" && v>=.1 && v<=300, okPace = v => v>=150 && v<=1500, dayKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k);
+function cleanRuns(x){
+  const o = {}; if (!x || typeof x!=="object" || Array.isArray(x)) return o;
+  for (const [k,v] of Object.entries(x)) if (dayKey(k)) { if (v===0) { o[k] = 0; continue; } if (!v || !okKm(v.d)) continue;
+    const r = {d:v.d}; if (typeof v.s==="number" && okPace(v.s/v.d)) r.s = Math.round(v.s); if ([1,2,3].includes(v.e)) r.e = v.e; o[k] = r; }
+  return o;
+}
+/* S.coach holds what someone accepted: adj = new km (k), quality run made easy (e) or lighter gym (g) per original date, fit = new 5 km time for the paces from a date. */
+function cleanCoach(x){
+  const o = {adj:{}}; if (!x || typeof x!=="object") return o;
+  if (x.adj && typeof x.adj==="object") for (const [k,v] of Object.entries(x.adj)) if (dayKey(k) && v && typeof v==="object") { const a = {}; if (okKm(v.k)) a.k = v.k; if (v.e) a.e = 1; if (v.g) a.g = 1; if (a.k||a.g) o.adj[k] = a; }
+  if (x.fit && typeof x.fit.s==="number" && x.fit.s>=600 && x.fit.s<=5400 && dayKey(x.fit.from)) o.fit = {s:x.fit.s,from:x.fit.from};
+  if (dayKey(x.seen)) o.seen = x.seen; if (dayKey(x.more)) o.more = x.more; if (typeof x.no==="string") o.no = x.no.slice(0,40); if (typeof x.pno==="number") o.pno = x.pno;
+  return o;
+}
+/* One day of the plan with an accepted change applied. The day's texts follow the new distance. */
+function changedDay(d,a,easyPace){
+  if (d.gym) return a.g && ["full","w70"].includes(d.mode) ? {...d,mode:"light",title:d.title+", light",line2:"Keep it easy",details:d.details+" Changed: use lighter weights and leave feeling fresh.",was:d} : d;
+  if (!d.km || !a.k || d.type==="race" || (a.k===d.km && !a.e)) return d;
+  const n = {...d,km:a.k,was:d}; delete n.kmText; delete n.short;
+  if (a.e && ["tempo","intervals","trial"].includes(d.type)) return {...n,type:"easy",title:`Easy ${a.k} km`,line2:easyPace||"Chatty pace",details:`Easy run, ${a.k} km. You should be able to talk in full sentences. Changed from: ${d.title}.`};
+  const swap = t => t.split(`${d.km} km`).join(`${a.k} km`), title = swap(d.title);
+  return {...n,title:title!==d.title?title:`${TYPES[d.type].name} ${a.k} km`,details:(swap(d.details)!==d.details?swap(d.details):`Run ${a.k} km today. ${d.details}`)+` Changed from ${d.km} km.`};
+}
+
 const noPlan = (s=S) => s.asked && !s.profile && !s.plan;          // signed in elsewhere, or the plan isn't on this device yet
 const SAMPLE = cleanProfile({goal:"5k",race:"2027-03-14",start:"2027-01-04",cur:5,longest:3,days:[0,2,5],long:5,runs:3});      // only fills the page behind the questions
-function loadPlan(profile,plan){                    // someone's answers, or their personal plan
+function loadPlan(profile,plan,extra){              // someone's answers, or their personal plan, plus the changes they accepted
   INFO = plan ? {...plan,own:false,weeks:Math.floor(daysBetween(plan.start,plan.race)/7)+1} : generate(profile||SAMPLE);
+  const fit = profile && extra?.fit;
+  if (fit) { const n = generate(profile,pacesFor({...profile,rt:{d:5,s:fit.s}})); INFO = {...n,days:INFO.days.map((d,i) => d.date<fit.from ? d : n.days[i])}; }
+  if ((profile||plan) && Object.keys(extra?.adj||{}).length) { const ep = INFO.own ? INFO.pc && span(...INFO.pc.easy)+" /km" : INFO.paces.easy;
+    INFO.days = INFO.days.map(d => extra.adj[d.date] ? changedDay(d,extra.adj[d.date],ep) : d);
+    const at = s => INFO.days.find(d => d.date===s); if (INFO.own) { if (INFO.peak) INFO.peakKm = at(INFO.peak).km; if (INFO.halfway) INFO.halfKm = at(INFO.halfway).km; if (INFO.trial && at(INFO.trial).type!=="trial") INFO.trial = null; } }
   ({days:BASE,race:RACE,start:PLAN_START,taper:TAPER,weeks:WEEKS,ram:RAMADAN,eid:EID} = INFO); FIRST = BASE[0].date; LAST = BASE[BASE.length-1].date;
   MONTHS = []; for (let s = FIRST.slice(0,7)+"-01"; s<=RACE; s = addDays(s,32).slice(0,7)+"-01") MONTHS.push(s.slice(0,7));
   const q = INFO.pc, pace = !INFO.own ? INFO.paces : {race:goalPace(INFO.p,INFO.g,q)?`Start ${mmss(r5(goalPace(INFO.p,INFO.g,q)[1]))} /km or slower`:"Start gently",...(q?{easy:span(...q.easy)+" /km",long:span(...q.long)+" /km",tempo:"Tempo "+span(...q.tempo)+" /km",intervals:mmss(r5(q.int))+" /km",trial:span(...q.trial)+" /km"}:{easy:"Chatty pace",long:"Slow and chatty",tempo:"Comfortably hard",intervals:"Hard but even",trial:"Hard but even"})};
@@ -813,7 +855,9 @@ function clean(raw){                       // keeps only what we recognise, so a
   const s = fresh(), obj = o => o && typeof o==="object" && !Array.isArray(o) ? o : {};
   raw = obj(raw);
   s.name = String(raw.name||"").slice(0,24); s.asked = !!raw.asked; s.shift = [-1,0,1].includes(raw.shift) ? raw.shift : 0;
-  s.profile = cleanProfile(raw.profile); s.plan = s.profile ? null : cleanPlan(raw.plan); loadPlan(s.profile,s.plan); const lost = noPlan(s);      // lost: keep every tick and note until the plan is back
+  s.profile = cleanProfile(raw.profile); s.plan = s.profile ? null : cleanPlan(raw.plan);
+  if (raw.runs) s.runs = cleanRuns(raw.runs); if (raw.coach) s.coach = cleanCoach(raw.coach);
+  loadPlan(s.profile,s.plan,s.coach); const lost = noPlan(s);      // lost: keep every tick and note until the plan is back
   const sw = Object.entries(obj(raw.swap)), keys = sw.map(e=>e[0]).sort().join(), ok = d => DAY[d] && d!==RACE;
   if (sw.every(([a,b]) => ok(a) && ok(b) && weekOf(a)===weekOf(b)) && sw.map(e=>e[1]).sort().join()===keys) s.swap = Object.fromEntries(sw);
   if (lost) { s.swap = obj(raw.swap); s.gym = obj(raw.gym); }
@@ -893,7 +937,8 @@ function logPanel(d,p){
   const l = log(d.date), rest = !isTraining(d), done = l.status==="done", id = k => `${p}-${k}`;
   return `<div class="log">
     <button class="done" id="${id("done")}" data-act="status" data-v="done" data-d="${d.date}" aria-pressed="${done}">${done?(rest?"Rested ✓":"Done ✓")+"<small>Tap to undo</small>":rest?"I rested":"Done!"}</button>
-    ${rest?"":`<div class="two">
+    ${done&&d.km?runPanel(d,id):""}
+    ${rest||(done&&d.km)?"":`<div class="two">
       <button class="btn" id="${id("skip")}" data-act="status" data-v="skip" data-d="${d.date}" aria-pressed="${l.status==="skip"}">Skip it</button>
       <button class="btn" id="${id("sick")}" data-act="status" data-v="sick" data-d="${d.date}" aria-pressed="${l.status==="sick"}">I'm sick</button></div>`}
     ${l.status==="skip"?`<p class="msg">No drama. One missed session changes nothing. See you at the next one!</p>`:""}
@@ -901,9 +946,8 @@ function logPanel(d,p){
     ${swapPanel(d,id)}
     ${d.gym?gymPreview(d,id):""}
     ${d.type==="race"?raceLists():""}
-    ${done&&d.km?`<div><label class="f" for="${id("km")}">Km I actually ran</label><input type="number" inputmode="decimal" id="${id("km")}" data-f="km" data-d="${d.date}" min="0" max="300" step="0.1" value="${esc(l.km ?? d.km)}"></div>`:""}
-    <fieldset><legend class="flabel">How did it feel?</legend><div class="feel">${FEELS.map(([e,n],i)=>
-      `<label><input type="radio" name="${p}-feel" id="${id("feel"+(i+1))}" data-f="feel" data-d="${d.date}" value="${i+1}" ${l.feel===i+1?"checked":""}><span aria-hidden="true">${ic(e)}</span>${n}</label>`).join("")}</div></fieldset>
+    ${!d.km||(l.feel&&!runOf(d.date))?`<fieldset><legend class="flabel">How did it feel?</legend><div class="feel">${FEELS.map(([e,n],i)=>
+      `<label><input type="radio" name="${p}-feel" id="${id("feel"+(i+1))}" data-f="feel" data-d="${d.date}" value="${i+1}" ${l.feel===i+1?"checked":""}><span aria-hidden="true">${ic(e)}</span>${n}</label>`).join("")}</div></fieldset>`:""}
     <div><label class="f" for="${id("notes")}">Notes</label><textarea id="${id("notes")}" data-f="notes" data-d="${d.date}" maxlength="4000" placeholder="Weather, legs, playlist, gossip…">${esc(l.notes)}</textarea></div>
   </div>`;
 }
@@ -940,9 +984,190 @@ const raceListData = () => INFO.own ? [...RACE_LISTS,["Pacing plan",pacingList(I
 const raceLists = () => raceListData().map(([h,l])=>`<div><h3 style="margin-bottom:8px">${h}</h3><ul class="ex">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
 const legend = () => typesUsed().map(([k,t])=>`<span class="t-${k}"><i>${ic(t.icon)}</i>${t.name}</span>`).join("")+(RAMADAN?`<span class="t-long"><i>${ic("moon")}</i>Ramadan or Eid</span>`:"");
 
+const wipedRuns = () => Object.fromEntries(Object.keys(S.runs||{}).map(k => [k,0]));
+const runOf = date => S.runs?.[date] || null;
+const coach = () => S.coach || {adj:{}};
+
+/* ===================== race prediction =====================
+   Every timed run is turned into "what could this person race 5 km in today?" using how hard it felt. Recent runs count more, a time trial counts most.
+   Speed sessions are left out, because warm-ups and rests blur their average pace. */
+function paceRatio(p5,e,km){
+  const k = clamp((p5-240)/150,0,1), at = (a,b) => a+(b-a)*k, far = km>=12 ? .03 : 0;
+  return e===3 ? 1.04*Math.pow(Math.max(km,3)/5,.07) : e===2 ? at(1.21,1.17)+far : at(1.33,1.25)+far;
+}
+function toP5(r,test){
+  const pace = r.s/r.d; if (test) return pace/Math.pow(r.d/5,.06);
+  let p5 = pace/1.25; for (let i=0; i<6; i++) p5 = pace/paceRatio(p5,r.e||1,r.d); return p5;
+}
+function fitness(upto=today()){
+  const base = INFO.own && INFO.p.rt ? pacesFor(INFO.p).p5 : null; let L = [];
+  for (const d of PLAN) { const r = runOf(d.date), age = daysBetween(d.date,upto); if (!r?.s || !isDone(d) || age<0 || age>42 || r.d<2 || d.type==="tempo" || d.type==="intervals") continue;
+    const test = d.type==="trial"||d.type==="race", p5 = toP5(r,test); let w = test ? 6 : r.e===3 ? 2 : r.e===2 ? 1 : r.e ? .8 : .4;
+    if (!test && (r.e||1)===1 && base && p5>base) w *= .25;            // slow easy runs are good training, not lost fitness
+    L.push({p5,w:w*Math.pow(.5,age/14),test,e:r.e}); }
+  if (!L.length || (!base && L.length<3 && !L.some(x=>x.test))) return {n:L.length,base,p5:base};
+  if (L.length>3) { const m = L.map(x=>x.p5).sort((a,b)=>a-b)[L.length>>1], keep = L.filter(x => x.test || Math.abs(x.p5/m-1)<.15); if (keep.length) L = keep; }
+  const wb = base ? 3*Math.pow(.5,Math.max(0,daysBetween(PLAN_START,upto))/56) : 0, W = sum(L,x=>x.w)+wb;
+  return {n:L.length,base,p5:(sum(L,x=>x.p5*x.w)+(base||0)*wb)/W,push:L.filter(x=>x.test||x.e>1).length};
+}
+function finishRange(p5,upto=today()){         // same distance formula as the plan's own paces
+  const t = upto, km = sum(PLAN.filter(d => d.date<=t && d.date>addDays(t,-28)),kmDone)/4, cur = Math.max(INFO.own?INFO.p.cur:0,km), D = INFO.dist;
+  const ex = (cur>=40 ? 1.06 : cur>=20 ? 1.08 : 1.1)+(D>30?.02:0), at = e => 5*p5*Math.pow(D/5,e); let lo = at(ex), hi = at(ex+.03);
+  if (hi/lo<1.03) { lo *= .985; hi = lo*1.035; } return [lo,hi];
+}
+const rTime = s => hms(s>=3600 ? Math.round(s/60)*60 : r5(s)).replace(/^(\d+:\d\d):00$/,"$1 h"), rangeText = r => `${rTime(r[0])} to ${rTime(r[1])}`;
+const raceName = () => INFO.own ? (INFO.g.name==="Get fitter" ? `${INFO.dist}K` : INFO.g.name.toLowerCase()) : INFO.dist===21.1 ? "half marathon" : INFO.dist===42.2 ? "marathon" : `${INFO.dist} km`;
+function predictionCard(){
+  if (today()>RACE) return "";
+  const f = fitness(); if (!f.p5) return `<section class="card" aria-labelledby="pr-h"><h2 id="pr-h">Predicted finish</h2><p style="margin-top:8px">${f.n?`${plural(3-f.n,"more timed run")} and I can predict your ${raceName()} time.`:`Log 3 runs with a time or pace, and I'll predict your ${raceName()} time.`} Speed sessions don't count here.</p></section>`;
+  const now = finishRange(f.p5), was = f.base && f.n ? finishRange(f.base) : null, gap = was ? was[0]-now[0] : 0, g = INFO.own && INFO.p.target;
+  return `<section class="card" aria-labelledby="pr-h"><h2 id="pr-h">Predicted finish</h2><p class="big" style="margin:10px 0 6px;font-size:26px">${rangeText(now)}</p>
+    <p>${f.n ? `For your ${raceName()}, from ${plural(f.n,"recent run")}.` : `For your ${raceName()}, from the race time in your answers. Log your runs and it updates.`}${was && Math.abs(gap)>=20 ? ` That's about ${gap>=90||gap<=-90?plural(Math.round(Math.abs(gap)/60),"minute"):Math.round(Math.abs(gap)/5)*5+" seconds"} ${gap>0?"faster":"slower"} than when you started.`:""}${g?` Your goal is ${hms(g)}.`:""}</p>
+    <p style="font-size:13px;color:var(--soft);margin-top:6px">An estimate, assuming you finish your long runs. <a href="#help">How it works</a></p></section>`;
+}
+
+/* ===================== plan suggestions =====================
+   Nothing changes until the person says yes. Missed runs are never added back. */
+const isQ = d => ["tempo","intervals","trial"].includes(d.type), orig = d => d.was || d;
+const growLong = L => L+(L<4?.5:L<10?1:L<18?1.5:2);
+/* Days since the last run before "at", with the planned runs missed in between. */
+function gapBefore(at){
+  const L = PLAN.filter(d => d.date<at && d.date>=PLAN_START && d.km && !d.optional && d.type!=="race").reverse(), miss = [];
+  for (const d of L) { if (isDone(d)) break; miss.push(d); }
+  const last = L[miss.length]?.date || addDays(PLAN_START,-1), first = miss[miss.length-1]?.date;
+  return {miss:miss.length,sick:miss.filter(d=>log(d.date).status==="sick").length,first,last,off:daysBetween(last,at)-1,open:miss.filter(d=>!log(d.date).status)};
+}
+function build(t0,fn){                         // collects the days that would really change
+  const adj = {}, list = [];
+  for (const d of PLAN) { if (d.date<t0 || d.date>=RACE || log(d.date).status) continue; const o = orig(d), a = fn(o,daysBetween(t0,d.date),d); if (!a) continue;
+    const n = changedDay(o,a,TYPES.easy.pace); if (n===o || (n.km===d.km && n.type===d.type && n.mode===d.mode)) continue; adj[d.src] = a; list.push([d.date,d,n]); }
+  return {adj,list};
+}
+const cutRun = (o,f,easy) => { const e = easy && isQ(o); return {k:Math.max(Math.min(2,o.km),half(o.km*f)),...(e?{e:1}:{})}; };
+function missedPlan(t0,tier){
+  const recent = Math.max(INFO.own?INFO.p.longest:PLAN.find(d=>d.type==="long")?.km||0,...PLAN.filter(d=>d.date>=addDays(t0,-42)&&d.date<t0).map(kmDone)), days = tier===1?4:tier===2?7:14, seven = tier===2?.7:.5; let cap = Math.max(recent,3), wk = -1;
+  return build(t0,(o,i,d) => { const inTaper = d.date>=TAPER;
+    if (o.gym) return tier>1 && i<days ? {g:1} : null; if (!o.km) return null;
+    if (i<days) { const f = inTaper || tier===1 ? 1 : i<7 ? seven : .75, a = cutRun(o,f,true); if (o.type==="long" && tier>1) a.k = Math.min(a.k,half(cap)); return tier===1 && !a.e ? null : a; }
+    if (tier>1 && o.type==="long" && !inTaper) { const w = Math.floor(i/7); if (w!==wk) { cap = growLong(cap); wk = w; } const k = Math.min(o.km,half(cap)); if (k>=o.km) cap = 999; return k<o.km ? {k} : {k:o.km}; }
+    return null; });
+}
+function suggestion(){
+  const t = today(), c = coach(); if (noPlan() || t<PLAN_START || t>=RACE || log(t).status==="sick") return null;
+  const t0 = log(t).status ? addDays(t,1) : t, left = daysBetween(t,RACE);
+  // 1. days off: today, or just before a run in the last few days
+  const back = PLAN.filter(d=>d.km&&isDone(d)&&d.date<=t&&d.date>addDays(t,-4)).map(d=>d.date), rank = g => g.miss<(g.sick?1:2) ? 0 : g.off>=28 ? 4 : g.off>=13 ? 3 : g.off>=7 ? 2 : g.off>=4||g.sick ? 1 : 0;
+  const G = [t,...back].map(gapBefore).map(g => ({...g,tier:rank(g)})).sort((a,b)=>b.tier-a.tier)[0];
+  if (G.tier) { const key = `m${G.first}-${G.tier}`, seenBetter = c.no?.startsWith(`m${G.first}-`) && +c.no.split("-").pop()>=G.tier;
+    if (!seenBetter) { const b = missedPlan(t0,Math.min(3,G.tier)), why = G.sick ? "You've been sick" : `${plural(G.miss,"run")} ${G.miss===1?"isn't":"aren't"} ticked`, open = G.open.length ? G.open[G.open.length-1].date : null;
+      const say = ["","I'd keep your distances and make the hard sessions easy for a few days.","I'd do about 70% of your distances for a week, with no hard sessions, then let the long runs grow back step by step.","I'd start at about half for a week, then three quarters, with no hard sessions, and let the long runs grow back step by step.","After this long, starting a new plan from where you are now is safer than jumping back in. Your old plan is kept, so you can switch back."][G.tier];
+      if (b.list.length || G.tier===4) return {key,open,restart:G.tier===4,h:"Let's ease back in",text:`${why}, and about ${plural(G.off,"day")} without running. ${say}${G.tier<4?" Don't try to make up the missed runs.":""}${left<21?" With race day this close, being rested matters more than extra km.":""}`,...b}; } }
+  // 2. easy days that feel hard
+  const R = PLAN.filter(d => d.km && isDone(d) && d.date<=t && d.date>(c.seen||"") && d.date>addDays(t,-21) && runOf(d.date)?.e), E = R.filter(d=>!isQ(d)&&d.type!=="race").slice(-3), last = R[R.length-1]?.date;
+  if (E.length>=2 && E.filter(d=>runOf(d.date).e===3).length>=2) { const b = build(t0,(o,i,d) => i>=7 ? null : o.gym ? {g:1} : o.km ? cutRun(o,d.date>=TAPER?1:.8,true) : null);
+    if (b.list.length) return {seen:last,h:"Your easy runs feel hard",text:`${E.filter(d=>runOf(d.date).e===3).length} of your last ${E.length} easy or long runs felt hard. That usually means you need a lighter week. I'd cut your distances by about a fifth for 7 days and skip the hard sessions.`,...b}; }
+  // 3. paces that no longer fit
+  if (INFO.own && left>7) { const f = fitness(), cur = INFO.pc?.p5, far = (a,b) => Math.abs(a/b-1)>=.03;
+    if (f.p5 && f.n>=(cur?4:3) && f.p5*5>=600 && f.p5*5<=5400 && (!cur || far(f.p5,cur)) && (!cur || f.p5<cur || f.push>=2) && (!c.pno || far(f.p5,c.pno))) {
+      const n = pacesFor({...INFO.p,rt:{d:5,s:f.p5*5}}), q = INFO.pc, row = (l,k) => [l,q?span(...q[k]):"By feel",span(...n[k])+" /km"], rows = [row("Easy runs","easy"),row("Long runs","long"),...(PLAN.some(d=>d.type==="tempo")?[row("Tempo","tempo")]:[])];
+      return {fit:{s:Math.round(f.p5*5),from:t0},pno:f.p5,rows,h:!q?"I know your paces now":f.p5<cur?"You're getting faster":"Let's slow your paces a little",text:!q?`You've logged ${f.n} timed runs, so I can give you your own paces instead of running by feel.`:f.p5<cur?"Your runs show you're fitter than the paces in your plan. I'd update them. Distances stay the same.":"Your runs feel harder than these paces should. Slower paces keep easy days easy, and that's what makes you fitter. Distances stay the same."}; } }
+  // 4. everything feels too easy: a little more easy running, never a longer long run
+  const Q = R.filter(isQ).slice(-2), easyQ = Q.length===2 && Q.every(d=>runOf(d.date).e===1), allEasy = R.length>=8 && R.slice(-8).every(d=>runOf(d.date).e===1);
+  if ((easyQ||allEasy) && left>28 && !gapBefore(t).miss && (!c.more || daysBetween(c.more,t)>=28)) {
+    const b = build(t0,(o,i,d) => { const w = weekOf(d.date); return i<14 && o.type==="easy" && !moon(d.date) && d.date<TAPER && w>1 && planKm(w)>=planKm(w-1)*.95 ? {k:Math.max(o.km+.5,half(o.km*1.1))} : null; });
+    if (b.list.length) return {seen:last,more:t,h:"Ready for a bit more?",text:`${easyQ?"Your last two speed sessions felt easy":"Your last 8 runs all felt easy"}. If you'd like, I can make your easy runs a little longer for two weeks. Long runs stay as they are, because those need to grow slowly.`,...b}; }
+  return null;
+}
+function suggestCard(){
+  const s = suggestion(); if (!s) return "";
+  return `<section class="card set-card coach" aria-labelledby="co-h"><h2 id="co-h">${s.h}</h2><p>${s.text}</p><div class="row">${s.restart?`<button class="btn lime" id="co-new" data-act="wiznew">Start a new plan</button>`:`<button class="btn lime" id="co-see" data-act="cosee">See the changes</button>`}${s.open?`<button class="btn" id="co-open" data-act="day" data-d="${s.open}">I did run, let me log it</button>`:""}<button class="btn" id="co-no" data-act="cono">Keep my plan</button></div></section>`;
+}
+function openCoach(){
+  const s = suggestion(); if (!s) return;
+  const name = d => d.km ? `${esc(TYPES[d.type].name)} ${r1(d.km)} km` : esc(d.title), rows = s.rows ? s.rows.map(([l,a,b])=>`<li><span>${l}<br><small>${a}</small></span><b>${b}</b></li>`) : s.list.map(([date,a,b])=>`<li><span>${nice(date)}<br><small>${name(a)}</small></span><b>${b.km&&b.type===a.type?r1(b.km)+" km":name(b)}</b></li>`);
+  $("#coach").innerHTML = `<div class="ztop"><h2 id="coach-h" tabindex="-1">${s.h}</h2><button class="x" id="co-x" data-act="coclose" aria-label="Close">✕</button></div><p>${s.rows?"Your paces now, and the new ones:":"What's in your plan now, and what it would become:"}</p><ul class="ex">${rows.join("")}</ul>
+    <button class="btn lime" id="co-yes" data-act="coyes">Yes, change my plan</button><button class="btn" id="co-no2" data-act="cono">Keep my plan as it is</button><p style="font-size:13px;color:var(--soft)">You can undo this in Settings.</p>`;
+  if (!$("#coach").open) $("#coach").showModal(); $("#coach").scrollTop = 0; $("#coach-h").focus();
+}
+function reloadPlan(){ loadPlan(S.profile,S.plan,S.coach); swapIn(); save(); buildPrint(); render(); }
+function answerCoach(yes){
+  const s = suggestion(), c = {...coach()}; $("#coach").close(); if (!s) return;
+  if (s.key) c.no = s.key; if (s.seen) c.seen = s.seen; if (s.more) c.more = s.more; if (s.pno) c.pno = s.pno;
+  if (yes) { if (s.adj) c.adj = {...c.adj,...s.adj}; if (s.fit) c.fit = s.fit; }
+  S.coach = c; reloadPlan(); toast(yes ? "Done, your plan is updated." : "Okay, your plan stays as it is.");
+}
+const changedDays = () => PLAN.filter(d => d.was && d.date>=today()).length;
+function undoCoach(){ const c = {...coach()}, t = today(); c.adj = Object.fromEntries(Object.entries(c.adj).filter(([k]) => k<t)); delete c.fit; S.coach = c; reloadPlan(); toast("Your original plan is back, from today on."); }
+
+/* ===================== the run form ===================== */
+let RF = {};                                   // what's being typed, per day, so a redraw never wipes it
+const formDist = d => d.type==="trial" ? 5 : d.type==="race" ? INFO.dist : log(d.date).km ?? d.km;
+function formOf(d){
+  if (RF[d.date]) return RF[d.date];
+  const r = runOf(d.date), s = r?.s, p = s ? Math.round(s/r.d) : 0;
+  return RF[d.date] = {km:r?.d ?? formDist(d),by:"time",h:s?Math.floor(s/3600)||"":"",m:s?Math.floor(s/60)%60:"",s:s?s%60:"",pm:p?Math.floor(p/60):"",ps:p?pad(p%60):"",e:r?.e||0,open:!r,err:""};
+}
+const fNum = v => { const n = zNum(v); return Number.isFinite(n)&&n>=0 ? n : 0; };
+function formTime(f){ const km = zNum(f.km), s = f.by==="time" ? fNum(f.h)*3600+fNum(f.m)*60+fNum(f.s) : (fNum(f.pm)*60+fNum(f.ps))*(km>0?km:0); return {km,s:Math.round(s)}; }
+function formHint(f){ const {km,s} = formTime(f); if (!(km>0) || !s) return f.by==="time" ? "I'll work out your pace." : "I'll work out your time."; return f.by==="time" ? `That's ${mmss(s/km)} per km.` : `That's ${hms(s)} in total.`; }
+function runPanel(d,id){
+  const f = formOf(d), r = runOf(d.date), a = `data-d="${d.date}"`, box = (k,l,max,ph="") => `<label class="zin"><span>${l}</span><input type="number" inputmode="decimal" id="${id("r"+k)}" data-rf="${k}" ${a} min="0" ${max?`max="${max}"`:""} placeholder="${ph}" value="${esc(f[k])}"></label>`;
+  if (!f.open && r) return `<section class="runsum" aria-label="Your run"><div class="chips"><span class="chip">${r1(r.d)} km</span>${r.s?`<span class="chip">${hms(r.s)}</span><span class="chip">${mmss(r.s/r.d)} /km</span>`:""}${r.e?`<span class="chip">Felt ${EFFORTS[r.e-1][1].toLowerCase()}</span>`:""}</div>
+    <p class="msg"><b>Tip:</b> ${tipFor(d)}</p>${d.date<=today()&&suggestion()&&!suggestion().restart?`<button class="btn lime" id="${id("cosee")}" data-act="cosee">I have a suggestion for your plan</button>`:""}<button class="btn" id="${id("redit")}" data-act="runedit" ${a}>Change this run</button></section>`;
+  return `<section class="runform" aria-label="Log your run"><h3>How did your run go?</h3>${d.type==="trial"?`<p>Only the timed 5 km, without the warm-up and cool-down.</p>`:isQ(d)?`<p>The whole session, warm-up and cool-down included.</p>`:""}
+    ${`<label class="zin wide"><span>Distance</span><input type="number" inputmode="decimal" step="any" id="${id("rkm")}" data-rf="km" ${a} min="0" max="300" value="${esc(f.km)}"><b>km</b></label>`}
+    <div class="seg two2" role="group" aria-label="Time or pace">${[["time","Total time"],["pace","Average pace"]].map(([v,n])=>`<button type="button" id="${id("rby"+v)}" data-act="runby" data-v="${v}" ${a} aria-pressed="${f.by===v}">${n}</button>`).join("")}</div>
+    ${f.by==="time"?`<div class="ztime">${box("h","Hours",23,"0")}${box("m","Min",0)}${box("s","Sec",59)}</div>`:`<div class="ztime t2">${box("pm","Min per km",25)}${box("ps","Sec",59)}</div>`}
+    <p class="rhint" id="${id("rhint")}" role="status">${formHint(f)}</p>
+    <div><p class="flabel">How did it feel?</p><div class="seg" role="group" aria-label="How did it feel?">${EFFORTS.map(([i,n],x)=>`<button type="button" id="${id("reff"+(x+1))}" data-act="runeff" data-v="${x+1}" ${a} aria-pressed="${f.e===x+1}"><span class="fi" aria-hidden="true">${ic(i)}</span>${n}</button>`).join("")}</div></div>
+    ${f.err?`<p class="zerr" role="alert">${f.err}</p>`:""}<button class="btn lime" id="${id("rsave")}" data-act="runsave" ${a}>Save my run</button></section>`;
+}
+function saveRun(date){
+  const d = DAY[date], f = formOf(d), {km,s} = formTime(f), typed = f.by==="time" ? [f.h,f.m,f.s] : [f.pm,f.ps]; f.err = "";
+  if (!okKm(km)) f.err = "Add how many km you ran."; else if (typed.some(v=>v!=="") && !okPace(s/km)) f.err = s ? `That's ${mmss(s/km)} per km, which doesn't look right. Check the distance and the ${f.by}.` : `Check the ${f.by}, or leave it empty.`; else if (!f.e) f.err = "Pick how it felt: easy, okay or hard.";
+  if (f.err) return render();
+  const before = fitness(), k = Math.round(km*100)/100;
+  S.runs = {...S.runs,[date]:{d:k,...(s?{s}:{}),e:f.e}}; S.days[date] = {...log(date),km:d.type==="trial"?Math.max(d.km,k):k}; save(); delete RF[date]; formOf(d).open = false; render();
+  const after = fitness(), a = after.p5 && finishRange(after.p5), b = before.p5 && finishRange(before.p5), counts = s && !["tempo","intervals"].includes(d.type) && k>=2;
+  toast(!counts || !a ? "Run saved." : !b ? `Run saved. Predicted finish: ${rangeText(a)}.` : Math.abs(a[0]-b[0])<10 ? "Run saved. Your prediction is holding steady." : `Run saved. Predicted finish is now ${rangeText(a)}.`,4200);
+}
+/* One short tip, picked from how the run went compared with the plan. */
+function tipFor(d){
+  const r = runOf(d.date), f = fitness(), q = INFO.pc || (f.p5 ? pacesFor({...(INFO.p||{goal:"half",cur:20}),rt:{d:5,s:f.p5*5}}) : null), pace = r.s ? r.s/r.d : 0, plan = d.type==="trial"||d.type==="race" ? r.d : d.km, pick = a => a[dnum(d.date)%a.length];
+  if (d.type==="race") return "You did it! Eat, drink and take gentle walks. Give your legs several easy days before you run again.";
+  if (d.type==="trial") return r.s ? "This is the best clue there is about your race time, so it counts most in your prediction. Take tomorrow easy." : "Add your 5 km time if you have it. It's the best clue about your race time.";
+  if (isQ(d)) return r.e===3 ? "Hard sessions should feel hard, so that's fine. Keep your next run really easy, that's when you get stronger. If you faded near the end, start a bit slower next time." : r.e===1 ? "Strong work. If the next speed session feels this easy too, I'll suggest a little more." : "Just right. A speed session should leave you feeling you could have done one more repeat.";
+  const easy = q && (d.type==="long" ? q.long : q.easy), quick = easy && pace && pace<easy[0]-5;
+  if (r.e===3) return quick ? `You ran ${mmss(pace)} per km, and your ${d.type==="long"?"long run":"easy"} pace is ${span(...easy)}. Start slower next time, slow enough to chat.` : "When an easy run feels hard, it's often heat, poor sleep, too little food or tired legs. Go slower next time, and walk whenever you like. If something hurts, rest and get it checked.";
+  if (r.d>plan*1.25 && r.d-plan>=1) return "You did more than planned. It feels great now, but extra km add up. Stick to the plan next time, so your legs stay fresh.";
+  if (r.d<plan*.8) return "Shorter than planned is completely fine. Don't add the missing km to another day, just carry on with the plan.";
+  if (moon(d.date)==="ramadan") return "Spread your water between iftar and suhoor, and keep runs gentle while you're fasting.";
+  if (quick) return "That was quick for an easy day, and it still felt good. A nice sign! Save the speed for speed days, though. Easy runs work best when they're slow.";
+  if (d.type==="long") return r.d>=14 ? "Great long run. These are the days to practise what you'll drink and eat in the race, so nothing is new on the day." : pick(["Long run done, the most important one of the week. Eat something good soon and sleep well tonight.","Nicely done. Next time, make the first third even slower and see how strong the end feels."]);
+  if (r.e===2) return pick(["Okay is good. If you can't chat in full sentences on an easy day, slow down a little.","Solid run. Try starting the first km slower than you want to, the rest will feel easier."]);
+  return pick(["Exactly right. Easy runs should feel easy, and they build most of your fitness.","Perfect easy effort. Keep this feeling, even on days when you want to go faster.","That's how easy runs should feel. A few minutes of calf raises and stretching after will help too.","Easy and done. Running relaxed is what lets you come back and do it again."]);
+}
+
+/* ===================== help ===================== */
+const HELP = [
+  ["How do I log a run?","Open the day, tap Done, then type your distance and either your total time or your average pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later."],
+  ["What do easy, okay and hard mean?","Easy: you could chat in full sentences. Okay: you could say a sentence or two. Hard: only a few words. Be honest, it's what makes the prediction and the plan fit you."],
+  ["How does the predicted time work?","Each timed run shows roughly what you could race today, based on its pace and how hard it felt. The last 6 weeks count, newer runs count more, and a 5K time trial counts most. Speed sessions are left out, because rests and warm-ups change the average. It's an estimate. Heat, hills and a bad night can easily change it by a few minutes, and marathon times are the hardest to predict."],
+  ["My prediction got slower. Is that bad?","Usually not. One slow day moves it only a little, and slow easy runs barely count against you. Look at where it goes over a few weeks."],
+  ["What happens if I miss a run?","One missed run changes nothing. After several days off, I suggest a gentler way back: hard sessions become easy, and after a week or more your distances start lower and grow back. You always see the changes first, and nothing changes unless you say yes."],
+  ["Should I make up missed runs?","No. Squeezing extra runs into a week is a common way to get hurt. Let them go and carry on."],
+  ["I'm sick. What now?","Tap \"I'm sick\" on the day and rest. Your streak is frozen, not lost. With a fever or anything in your chest, don't run. Start again gently when you feel normal, and ask a doctor if you're unsure."],
+  ["Something hurts. Can I keep running?","Sore muscles for a day or two are normal. Stop for sharp pain, pain in one spot, or pain that changes how you run, and see a doctor or physio. Stop right away and get medical help for chest pain, fainting or trouble breathing."],
+  ["Can I move a workout?","Yes. Open the day and tap \"Swap with another day\". Try not to put two hard days next to each other."],
+  ["How slow should easy runs be?","Slow enough to talk. Most runners go too fast on easy days. Walking breaks count too."],
+  ["How do I undo a plan change?","Go to Settings, then \"Your plan\", and tap \"Undo plan changes\". Days that have passed stay as they were."],
+  ["Does it cost anything?","No. Race Day is free."]
+];
+
 /* ===================== screens ===================== */
 let calMonth = null, gymTab = null, gymDate = null, askReset = false;
 const V = {};
+V.help = () => `<div class="head"><h1>Help</h1><p class="lede">Quick answers to common questions.</p></div><div class="faq">${HELP.map(([q,a],i)=>`<details class="card" id="hq${i}"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`;
 
 V.today = () => {
   const t = today(), {d,now} = displayDay(), h = new Date().getHours();
@@ -960,17 +1185,17 @@ V.today = () => {
       <div class="side">${phaseBadge(t)}${moonBadge(t)}
         <p class="streak"><b>${st}</b>${st?`${ic("tempo")}<br>${st===1?"workout":"workouts"} in a row`:"<br>Your streak starts with one"}</p></div>
     </section>
-    <section class="a-main" aria-label="${now?"Today's workout":"Next workout"}">${
+    <section class="a-main" aria-label="${now?"Today's workout":"Next workout"}">${suggestCard()}${
       d ? (now ? hero(d,`Today's workout, ${nice(d.date)}${d.src!==d.date?` (moved from ${WD[wdi(d.src)]})`:""}`,"t",true)
         : hero(d,`Up next, ${niceLong(d.date)} (${wait===1?"tomorrow":`in ${wait} days`})`,"t",false)+`<button class="btn lime" id="t-open" style="width:100%;margin-top:20px" data-act="day" data-d="${d.date}">See the details</button>`)
         : `<div class="hero t-race flashy"><div class="top"><p class="kick">That's the whole plan</p><h2>You did it!</h2><div class="ico" aria-hidden="true">${ic("medal")}</div><p class="det">${plural(WEEKS,"week")}, one big finish line. Take a look at your stats, then have a very long nap.</p></div></div>`}
     </section>
-    <section class="a-week card" aria-labelledby="wk-h"><h2 id="wk-h">${now?"This week":weekName(w)}</h2>
+    <div class="a-week stack"><section class="card" aria-labelledby="wk-h"><h2 id="wk-h">${now?"This week":weekName(w)}</h2>
       <p style="margin-top:8px"><span class="big">${rk}</span> of ${Math.round(pk)} km run</p>
       <div class="bar" role="progressbar" aria-label="Kilometres this week" aria-valuemin="0" aria-valuemax="${Math.round(pk)}" aria-valuenow="${Math.min(rk,Math.round(pk))}"><i style="width:${pk?Math.min(100,rk/pk*100):0}%"></i></div>
       <div class="dots">${WD.map((n,i)=>{ const x = DAY[addDays(monday(ref),i)]; if (!x) return `<span class="off"><i></i>${n}</span>`;
         const s = log(x.date).status; return `<button class="t-${x.type} ${s==="done"?"is-done":""} ${x.date===t?"now":""}" data-act="day" data-d="${x.date}" id="dot${i}" aria-label="${niceLong(x.date)}: ${esc(titleOf(x))}${s?`, ${s}`:""}"><i>${s==="done"?"✓":s==="sick"?ic("sick"):s==="skip"?"–":ic(iconOf(x))}</i>${n}</button>`; }).join("")}</div>
-    </section>
+    </section>${predictionCard()}</div>
   </div>`;
 };
 
@@ -1037,12 +1262,13 @@ V.paces = () => {
     ["tempo","Tempo","A steady effort you'd call comfortably hard. You can say a few words, but you wouldn't want to tell a story. It trains you to hold a stronger pace for longer."],
     ["intervals","Intervals","Fast repeats of the same distance, with easy jogging between. Aim for the same time on every repeat. If the last one is much slower, you started too fast."],
     ["long","Long runs","The most important run of the week. Go slowly on purpose, and even slower for the first third. The goal is time on your feet, not speed. Take walk breaks if you need them."]].filter(([c,h]) => !I.own || h==="Run/walk" || c==="long" || (c==="easy" ? PLAN.some(d=>/strides/.test(d.details)) : PLAN.some(d=>d.type===c)));
-  return `<div class="head"><h1>Paces</h1><p class="lede">${I.own&&!q?"You're running by feel for now. Add a race time in Settings and I'll work out your own paces.":"All paces are minutes per kilometre. On hot, hilly or tired days, go by feel instead."}</p></div>
+  return `<div class="head"><h1>Paces</h1><p class="lede">${I.own&&!q?"You're running by feel for now. Log 3 runs with a time and I'll suggest your own paces.":"All paces are minutes per kilometre. On hot, hilly or tired days, go by feel instead."}</p></div>
   <div class="grid2"><div>
     <table class="ptable"><thead><tr><th scope="col">Run</th><th scope="col">${I.own&&!q?"Effort":"Per km"}</th></tr></thead><tbody>${rows.map(([c,n,p,f])=>`<tr class="t-${c}"><th scope="row"><b>${n}</b>${f}</th><td>${p}</td></tr>`).join("")}</tbody></table>
   </div><div class="stack" style="align-content:start">
+    ${predictionCard()}
     ${!I.own||rows.some(r=>r[0]==="tempo"||r[0]==="intervals")?`<section class="card"><h2>Every quality session</h2><p style="margin-top:10px"><b style="color:var(--hi)">15 min</b> easy warm-up, then the <b style="color:var(--hi)">main set</b>, then <b style="color:var(--hi)">10 min</b> easy cool-down.</p></section>`:""}
-    ${!I.own||gp?`<section class="card"><h2>Finish times</h2><ul class="ex" style="margin-top:12px">${(I.own?[...(I.p.target?[["My goal",hms(I.p.target),mmss(I.p.target/I.dist)]]:[]),...(q?[["Today's fitness, fast end",hms(q.finish[0]),mmss(q.finish[0]/I.dist)],["Today's fitness, steady end",hms(q.finish[1]),mmss(q.finish[1]/I.dist)]]:[])]:I.times).map(r=>`<li><span>${r[0]}: ${r[1]}</span><b>${r[2]} /km</b></li>`).join("")}</ul></section>`:""}
+    ${!I.own||gp?`<section class="card"><h2>Finish times</h2><ul class="ex" style="margin-top:12px">${(I.own?[...(I.p.target?[["My goal",hms(I.p.target),mmss(I.p.target/I.dist)]]:[]),...(q?[["At these paces, fast end",hms(q.finish[0]),mmss(q.finish[0]/I.dist)],["At these paces, steady end",hms(q.finish[1]),mmss(q.finish[1]/I.dist)]]:[])]:I.times).map(r=>`<li><span>${r[0]}: ${r[1]}</span><b>${r[2]} /km</b></li>`).join("")}</ul></section>`:""}
   </div></div>
   <h2 style="margin:30px 0 16px">What do they all mean?</h2>
   <div class="grid2">${say.map(([c,h,p])=>`<section class="card say t-${c}"><h3>${h}</h3><p>${p}</p></section>`).join("")}</div>`;
@@ -1131,13 +1357,14 @@ V.settings = () => `<div class="head"><h1>Settings</h1><p class="lede">Make it y
   ${accountPanel()}
   ${planPanel()}
   ${stylePanel()}
+  <section class="card set-card"><h2>Help</h2><p>How logging, predictions and plan changes work, and what to do when you're sick or sore.</p><div class="row"><a class="btn" id="set-help" href="#help">Open help</a></div></section>
   <section class="card set-card"><h2>Name</h2><label for="set-name" class="sr">Your name</label><input type="text" id="set-name" data-f="name" maxlength="24" autocomplete="given-name" value="${esc(S.name)}" placeholder="Your name"><p>Shown on your race bib and in greetings.</p></section>
   ${!RAMADAN?"":`<section class="card set-card"><h2>Moon sighting</h2><fieldset><legend class="sr">Shift Ramadan and Eid labels</legend><div class="seg">${[[-1,"1 day earlier"],[0,"As expected"],[1,"1 day later"]].map(([v,n])=>`<label><input type="radio" name="shift" id="shift${v}" data-f="shift" value="${v}" ${S.shift===v?"checked":""}>${n}</label>`).join("")}</div></fieldset>
     <p>Ramadan from ${nice(ramStart())}, Eid on ${nice(eidDate())}. This moves the labels only, your workouts stay put.</p></section>`}
   <section class="card set-card"><h2>Backup</h2><p>${user?"Your account keeps your plan safe. You can still export a copy to keep yourself.":"Progress is saved only in this browser. Export a file to keep it safe, or to move it to another device."}</p><div class="row"><button class="btn lime" id="exp" data-act="export">Export progress</button><button class="btn" id="imp" data-act="import">Import progress</button></div></section>
   <section class="card set-card"><h2>Print</h2><p>A4 landscape, one month per page. Tick the boxes with a pen.</p><div class="row"><button class="btn pink" id="pvb" data-act="pv">Print calendar</button></div></section>
   <section class="card set-card"><h2>Reset</h2>${askReset?`<p><b>This deletes every tick, note and weight${user?", on all your devices":" on this device"}.</b> Export first if you're unsure.</p><div class="row"><button class="btn lime" id="rno" data-act="resetno">Keep my progress</button><button class="btn pink" id="ryes" data-act="resetyes">Delete everything</button></div>`
-    :`<p>Clears your ticks, notes and weights. Your plan, name and style stay.</p><div class="row"><button class="btn" id="rask" data-act="resetask">Reset progress</button></div>`}</section></div>`;
+    :`<p>Clears your ticks, runs, notes and weights. Your plan, name and style stay.</p><div class="row"><button class="btn" id="rask" data-act="resetask">Reset progress</button></div>`}</section></div>`;
 
 /* ===================== printable pages ===================== */
 function buildPrint(){
@@ -1274,10 +1501,10 @@ const STEP = {
     const c = checkTime(p), g = goalOf(p); if (c.level==="no") return `<h2 tabindex="-1" id="z-h">That's too soon to be safe</h2><p class="msg">From where you are now, ${plural(c.weeks,"week")} isn't enough for a ${g.name.toLowerCase()}. ${c.enough<60?`You'd need about ${c.enough} weeks, so a race around ${nice(addDays(p.start,c.enough*7-1))} ${addDays(p.start,c.enough*7-1).slice(0,4)} or later.`:"Build up with a shorter goal first."}</p><p>You could also train for something shorter first. That still gets you closer.</p><div class="zlinks"><button type="button" class="btn lime" id="z-goto1" data-z="goto" data-v="1">Change my goal</button><button type="button" class="btn" id="z-goto2" data-z="goto" data-v="2">Change the date</button></div>`;
     const o = generate(p), w1 = o.days.slice(0,7), tgt = tooFast(p,o.pc);
     return `<h2 tabindex="-1" id="z-h">${Z.name.trim()?esc(Z.name.trim())+", your":"Your"} plan is ready</h2>
-      ${c.level==="tight"?`<p class="msg">Time is a bit tight. Your longest run will be ${c.peak} km, so plan some walk breaks on the day. About ${c.enough} weeks would be more comfortable.</p>`:""}${tgt?`<p class="msg">Your dream time is ambitious. Right now you're closer to ${hms(o.pc.finish[0])} to ${hms(o.pc.finish[1])}, so your training and race paces fit you today, not the dream. Run a faster 5K later, add it in Settings, and they speed up.</p>`:""}
+      ${c.level==="tight"?`<p class="msg">Time is a bit tight. Your longest run will be ${c.peak} km, so plan some walk breaks on the day. About ${c.enough} weeks would be more comfortable.</p>`:""}${tgt?`<p class="msg">Your dream time is ambitious. Right now you're closer to ${hms(o.pc.finish[0])} to ${hms(o.pc.finish[1])}, so your training and race paces fit you today, not the dream. Log your runs, and when you get faster I'll suggest faster paces.</p>`:""}
       <ul class="ex"><li><span>Goal</span><b>${g.name}</b></li><li><span>Starts</span><b>${nice(p.start)}</b></li><li><span>${p.booked?"Race day":"Your big day"}</span><b>${nice(p.race)} ${p.race.slice(0,4)}</b></li><li><span>Length</span><b>${plural(o.weeks,"week")}</b></li><li><span>Longest run</span><b>${o.peakKm} km</b></li><li><span>Easy pace</span><b>${o.pc?span(...o.pc.easy)+" /km":"By feel"}</b></li></ul>
       <h3>Your first week</h3><ul class="ex">${w1.map(d=>`<li><span>${WDL[wdi(d.date)]}</span><b>${esc(d.title)}</b></li>`).join("")}</ul>
-      ${zEdit?`<p>Your ticks and notes stay on their dates. Swapped days go back to normal.</p>`:""}`; }
+      ${zEdit?`<p>Your ticks and notes stay on their dates. Swapped days and accepted plan changes go back to normal.</p>`:""}`; }
 };
 function drawWizard(moved){
   const f = document.activeElement?.id, s = STEPS[zs], last = s==="review", p = last ? zProfile() : null, okay = !last || (p && checkTime(p).level!=="no");
@@ -1299,17 +1526,18 @@ function zNext(){
   const p = zProfile(); if (!p || checkTime(p).level==="no") return;
   if (!zEdit) keepOld();
   const name = Z.name.trim().slice(0,24), days = S.days;
-  S = clean({...S,name,asked:true,profile:p,plan:null,swap:{},shift:zEdit?S.shift:0,days:zEdit?days:{},gym:zEdit?S.gym:{}});
+  S = clean({...S,name,asked:true,profile:p,plan:null,swap:{},shift:zEdit?S.shift:0,days:zEdit?days:{},gym:zEdit?S.gym:{},runs:zEdit?S.runs:wipedRuns(),coach:{adj:{},...(zEdit&&S.coach?.fit&&same(S.profile?.rt,p.rt)?{fit:S.coach.fit}:{})}}); RF = {};
   swapIn(); calMonth = null; gymTab = null; gymDate = null; save(); $("#wiz").close(); buildPrint(); location.hash = "today"; render(); scrollTo(0,0); confetti(240); toast(zEdit?"Plan updated!":"Your plan is ready. Let's go!"); if (!zEdit) gateSoon(2600);
 }
 /* Switching plans keeps a copy of the old one, so nothing is lost by accident. */
 function keepOld(){ if (S.asked && (S.profile || S.plan || Object.keys(S.days).length)) try { localStorage.setItem(BACKUP,JSON.stringify(S)); } catch(e) {} }
 function hasOld(){ try { return JSON.parse(localStorage.getItem(BACKUP))?.app===KEY; } catch(e) { return false; } }
-function useState(raw){ if (raw && !raw.profile && !raw.plan && S.plan) raw = {...raw,plan:S.plan}; S = clean(raw); S.asked = true; swapIn(); calMonth = null; gymTab = null; gymDate = null; save(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); }
+function useState(raw){ if (raw && !raw.profile && !raw.plan && S.plan) raw = {...raw,plan:S.plan}; S = clean(raw); S.asked = true; RF = {}; swapIn(); calMonth = null; gymTab = null; gymDate = null; save(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); }
 function planPanel(){
   const p = S.profile, g = p && goalOf(p);
-  return `<section class="card set-card"><h2>Your plan</h2><p>${p?`${g.name}, ${plural(WEEKS,"week")}, ${p.booked?"race day":"big day"} on ${nice(RACE)} ${RACE.slice(0,4)}. ${plural(p.runs,"run")}${p.days.length>p.runs?` and ${plural(p.days.length-p.runs,"gym day")}`:""} a week.${INFO.trial&&!p.rt?" After your 5K time trial, add your time here to get your own paces.":""}`:INFO.about}</p>
+  return `<section class="card set-card"><h2>Your plan</h2><p>${p?`${g.name}, ${plural(WEEKS,"week")}, ${p.booked?"race day":"big day"} on ${nice(RACE)} ${RACE.slice(0,4)}. ${plural(p.runs,"run")}${p.days.length>p.runs?` and ${plural(p.days.length-p.runs,"gym day")}`:""} a week.${INFO.trial&&!p.rt?" Log a few runs with a time, and I'll suggest your own paces.":""}`:INFO.about}</p>
     <div class="row">${p?`<button class="btn lime" id="pl-edit" data-act="wizedit">Change my answers</button>`:""}<button class="btn" id="pl-new" data-act="wiznew">${p?"Start a new plan":"Make my own plan"}</button>${hasOld()?`<button class="btn" id="pl-old" data-act="oldplan">Bring back my previous plan</button>`:""}</div>
+    ${changedDays()||coach().fit?`<p>${[changedDays()?`${plural(changedDays(),"day")} ahead ${changedDays()===1?"is":"are"} changed`:"",coach().fit?"your paces come from your logged runs":""].filter(Boolean).join(", and ").replace(/^y/,"Y")}.</p><div class="row"><button class="btn" id="pl-undo" data-act="coundo">Undo plan changes</button></div>`:""}
     <p>A new plan starts with clean ticks. Your current one is kept, so you can switch back.</p></section>`;
 }
 
@@ -1338,11 +1566,15 @@ function pick3(b,l,r,deep){                    // whoever changed it wins; if bo
 }
 function merge(b,l,r){
   b = b||{}; const o = {app:KEY,version:1,asked:true};
+  l = {...l}; r = {...r};
   for (const k of ["name","shift","style"]) o[k] = pick3(b[k],l[k],r[k],0);
   const pair = x => ({profile:x?.profile||null,plan:x?.plan||null}), any = x => x.profile || x.plan;       // answers and personal plan move together
   let P = pick3(pair(b),pair(l),pair(r),0); if (!any(P)) P = [pair(l),pair(r),pair(b)].find(any) || P;      // a plan is only ever replaced, never lost
   Object.assign(o,P);
   o.swap = same(pair(l),pair(r)) || !any(pair(l)) || !any(pair(r)) ? pick3(b.swap,l.swap,r.swap,0) : same(P,pair(l)) ? l.swap : r.swap;      // swaps belong to their plan
+  // Older versions of the app drop runs and coach when they save. Runs are therefore only ever added or wiped with a 0, and a missing coach means "no change".
+  if (b.runs||l.runs||r.runs) { o.runs = {}; for (const k of new Set([b,l,r].flatMap(x => Object.keys(x.runs||{})))) { const v = [b,l,r].map(x => x.runs?.[k]), [B,Lr,R] = v; o.runs[k] = Lr===undefined ? R??B : R===undefined ? Lr : pick3(B,Lr,R,0); } }
+  const co = x => x.coach ?? (same(pair(x),pair(b)) ? b.coach : undefined), C = same(pair(l),pair(r)) ? pick3(b.coach,co(l),co(r),0) : same(P,pair(l)) ? co(l) : co(r); if (C) o.coach = C;
   o.days = pick3(b.days,l.days,r.days,2); o.gym = pick3(b.gym,l.gym,r.gym,1);
   return o;
 }
@@ -1363,7 +1595,7 @@ function applyCloud(s,before){                 // replaces what's on this device
   if (before) localStorage.setItem(BACKUP,before); else localStorage.removeItem(BACKUP);
   useState(s); if ($("#wiz").open) $("#wiz").close();
 }
-const editing = () => $("#sheet").open || ($("#main").contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) || ($("#wiz").open && S.asked);
+const editing = () => $("#sheet").open || $("#coach").open || ($("#main").contains(document.activeElement) && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) || ($("#wiz").open && S.asked);
 function cloudSoon(ms=2500){ if (!CLOUD || !user || leaving) return; clearTimeout(syncT); syncT = setTimeout(sync,ms); }
 async function sync(){
   if (!user || leaving) return false; if (syncing) { again = true; return false; }
@@ -1423,7 +1655,7 @@ function answer(v){ const c = choose; choose = null; if (c) { $("#acct").close()
 /* ---- the sign-in window ---- */
 function openAcct(mode="in",info=""){ A = {mode,err:"",info,busy:false,email:A.email}; drawAcct(true); if (!$("#acct").open) $("#acct").showModal();
   if (!fb) loadCloud().then(()=>{ if ($("#acct").open) drawAcct(); }).catch(()=>{ A.err = "The sign-in service didn't load. Check your internet, then try again."; drawAcct(); }); }
-const PRIVACY = `<details class="priv"><summary>What gets saved, and who can see it</summary><ul><li>Saved: your email, your name, your plan answers (including the Ramadan choice), workouts, sick days, notes, weights and colours. Leave out of your notes anything you'd rather keep private.</li><li>Never saved: your answer to the health question.</li><li>It's stored with Google's Firebase. Other people using this app can't open it. The person who runs this app can see your email, when you joined and when you last signed in. They could technically open the rest in the database too.</li><li>Your password goes straight to Firebase. Nobody here can read it.</li><li>No ads and no tracking added by this app. You can delete your account and its data any time in Settings.</li><li>Under 16? Ask a parent before you make an account.</li></ul></details>`;
+const PRIVACY = `<details class="priv"><summary>What gets saved, and who can see it</summary><ul><li>Saved: your email, your name, your plan answers (including the Ramadan choice), workouts, run times and how they felt, sick days, notes, weights and colours. Leave out of your notes anything you'd rather keep private.</li><li>Never saved: your answer to the health question.</li><li>It's stored with Google's Firebase. Other people using this app can't open it. The person who runs this app can see your email, when you joined and when you last signed in. They could technically open the rest in the database too.</li><li>Your password goes straight to Firebase. Nobody here can read it.</li><li>No ads and no tracking added by this app. You can delete your account and its data any time in Settings.</li><li>Under 16? Ask a parent before you make an account.</li></ul></details>`;
 function drawAcct(moved){
   const m = A.mode, locked = m!=="choose" && needAcct(), off = A.busy || !fb ? "disabled" : "", head = {in:"Welcome back",up:"Save your plan",reset:"Reset your password",choose:choose?.rem?"Which one should we keep?":"Is this progress yours?",del:"Delete my account"}[m];
   const email = `<label class="f" for="a-email">Email</label><input type="email" id="a-email" maxlength="120" autocomplete="email" required value="${esc(A.email)}">`, pw = (id,l,ac,eye) => `<label class="f" for="${id}">${l}</label><div class="pwbox"><input type="${A.show?"text":"password"}" id="${id}" maxlength="100" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" required>${eye?`<button type="button" class="linky" id="a-show" data-act="pwshow" aria-label="${A.show?"Hide":"Show"} password">${A.show?"Hide":"Show"}</button>`:""}</div>`, pass = (l,ac) => pw("a-pass",l,ac,true);
@@ -1497,30 +1729,31 @@ const ACT = {
   export:()=>{ const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"})); a.href = u; a.download = `race-day-backup-${today()}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),5000); toast("Backup file created."); },
   import:()=>$("#file").click(),
   resetask:()=>{ askReset = true; render(); $("#rno").focus(); }, resetno:()=>{ askReset = false; render(); $("#rask").focus(); },
-  resetyes:()=>{ S = {...fresh(),name:S.name,asked:true,shift:S.shift,style:S.style,profile:S.profile,plan:S.plan}; swapIn(); askReset = false; save(); buildPrint(); render(); toast("All clear. Fresh start!"); },
+  resetyes:()=>{ S = {...fresh(),name:S.name,asked:true,shift:S.shift,style:S.style,profile:S.profile,plan:S.plan,runs:wipedRuns(),coach:{adj:{}}}; RF = {}; loadPlan(S.profile,S.plan,S.coach); swapIn(); askReset = false; save(); buildPrint(); render(); toast("All clear. Fresh start!"); },
   palette:b=>{ const p = PALETTES[b.dataset.v]; setStyle({p:p[0],own:false,...paint(p)}); }, font:b=>setStyle({f:FONTS[b.dataset.v][0]}), icons:b=>setStyle({i:ICON_SETS[b.dataset.v]}),
   hue:b=>setStyle(setHue(b.dataset.k,b.dataset.v)), styledefault:()=>setStyle(cleanStyle()),
   surprise:()=>{ const r = a => a[Math.floor(Math.random()*a.length)], p = r(PALETTES.filter(p=>p[0]!==S.style.p)); setStyle({p:p[0],own:false,...paint(p),f:r(FONTS)[0],i:r(ICON_SETS)}); },
   wizedit:()=>S.profile?openWizard(true):openWizard(false), wiznew:()=>openWizard(false), wizclose:()=>$("#wiz").close(),
   oldplan:()=>{ let o; try { o = JSON.parse(localStorage.getItem(BACKUP)); } catch(e) {} if (o?.app!==KEY) return; localStorage.setItem(BACKUP,JSON.stringify(S)); useState(o); toast("Your previous plan is back."); },
+  runby:b=>{ const f = formOf(DAY[b.dataset.d]), {km,s} = formTime(f); if (f.by!==b.dataset.v) { if (s && km>0) { if (b.dataset.v==="pace") { const q = Math.round(s/km); f.pm = Math.floor(q/60); f.ps = pad(q%60); } else { f.h = Math.floor(s/3600)||""; f.m = Math.floor(s/60)%60; f.s = pad(s%60); } } f.by = b.dataset.v; } render(); },
+  runeff:b=>{ formOf(DAY[b.dataset.d]).e = +b.dataset.v; render(); }, runsave:b=>saveRun(b.dataset.d), runedit:b=>{ formOf(DAY[b.dataset.d]).open = true; render(); },
+  cosee:()=>{ if ($("#sheet").open) $("#sheet").close(); openCoach(); }, coclose:()=>$("#coach").close(), coyes:()=>answerCoach(true), cono:()=>answerCoach(false), coundo:()=>undoCoach(),
   pwshow:()=>pwShow(), signin:()=>openAcct("in"), signup:()=>openAcct("up"), delacct:()=>openAcct("del"), amode:b=>{ A.email = $("#a-email")?.value.trim()||A.email; openAcct(b.dataset.v); }, aclose:()=>choose?answer(null):$("#acct").close(),
   agoogle:()=>authTry(async()=>{ await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()); signedIn(); }), achoose:b=>answer(b.dataset.v), syncnow:()=>sync(), signout:()=>signOutHere(),
   pv:()=>printView(true), pvoff:()=>printView(false), print:()=>window.print(),
   skipto:(b,e)=>{ e.preventDefault(); $("#main").focus(); }
 };
 document.addEventListener("click",e=>{ if (e.target.id==="sheet") return $("#sheet").close(); const z = e.target.closest("[data-z]"); if (z) return zClick(z.dataset.z,z.dataset.v); const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b,e); });
-document.addEventListener("input",e=>{ const {f,d,x,zi} = e.target.dataset, v = e.target.value; if (zi) { Z[zi] = zi==="ack" ? e.target.checked : v; return; } if (!f) return;
+document.addEventListener("input",e=>{ const {f,d,x,zi,rf} = e.target.dataset, v = e.target.value; if (rf) { const o = formOf(DAY[d]); o[rf] = v; const h = e.target.closest(".runform").querySelector(".rhint"); h.textContent = formHint(o); return; } if (zi) { Z[zi] = zi==="ack" ? e.target.checked : v; return; } if (!f) return;
   if (f==="hue") setStyle(setHue(e.target.dataset.k,v),false);
   if (f==="notes") setLog(d,{notes:v});
   if (f==="feel") setLog(d,{feel:+v});
-  if (f==="km") setLog(d,{km:num(v,300)??undefined});
   if (f==="name") { S.name = v.trim().slice(0,24); save(); }
   if (f==="w") { const g = S.gym[gymDate] ??= {}; (g[x] ??= {s:[],w:null}).w = num(v,999); save(); }
   if (f==="shift") { S.shift = +v; save(); buildPrint(); render(); } });
 document.addEventListener("change",async e=>{
   if (e.target.dataset.f==="hue") render();
-  if (e.target.dataset.f==="km") { if (num(e.target.value,300)==null) e.target.value = DAY[e.target.dataset.d].km; setTimeout(render); }
-  if (e.target.id==="file" && e.target.files[0]) { try { const j = JSON.parse(await e.target.files[0].text()); if (j?.app!==KEY) throw 0; if (j.kind==="plan") { const plan = cleanPlan(j.plan); if (!plan) throw 0; keepOld(); useState({...S,...(S.profile?{swap:{},days:{},gym:{}}:{}),profile:null,plan}); if ($("#wiz").open) $("#wiz").close(); toast("Your plan is here. Let's go!"); $("#file").value = ""; return; }
+  if (e.target.id==="file" && e.target.files[0]) { try { const j = JSON.parse(await e.target.files[0].text()); if (j?.app!==KEY) throw 0; if (j.kind==="plan") { const plan = cleanPlan(j.plan); if (!plan) throw 0; keepOld(); useState({...S,...(S.profile?{swap:{},days:{},gym:{},runs:wipedRuns()}:{}),coach:{adj:{}},profile:null,plan}); if ($("#wiz").open) $("#wiz").close(); toast("Your plan is here. Let's go!"); $("#file").value = ""; return; }
     keepOld(); useState(j); if ($("#wiz").open) $("#wiz").close(); toast("Progress imported. Welcome back!"); } catch(_) { toast("That file isn't a backup from this app. Nothing was changed."); } $("#file") && ($("#file").value = ""); } });
 document.addEventListener("toggle",e=>{ if (e.target.id==="mixer") mixOpen = e.target.open; },true);
 $("#sheet").addEventListener("close",()=>{ render(); });
