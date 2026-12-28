@@ -64,6 +64,8 @@ function themeVars(s){
   const v = {bg:s.bg,panel,panel2,text,soft:readable(mix(text,s.bg,.32)),hi:readable(s.a),line:mix(s.bg,text,.24),field:dark?mix(s.bg,"#000000",.3):"#ffffff",fline:mix(s.bg,text,.6),
     well:dark?mix(s.bg,"#000000",.4):mix(s.bg,"#141216",.12),shade:dark?mix(s.bg,"#000000",.55):mix(s.bg,"#141216",.2),lane:mix(s.bg,T,.045),btn2:mix(s.a,flip(s.a),.28)};
   const col = {main:s.m,btn:s.a,easy:s.e,tempo:s.t,int:mix(s.t,flip(s.t),.35),lowA:s.g,upper:mix(s.g,s.e,.5),lowB:mix(s.g,panel,.35),rest:mix(s.bg,text,.16)};
+  v.trk = s.a; for (let k=.05; k<=1 && !ok(v.trk,3); k+=.05) v.trk = mix(s.a,text,k);                       // the name at the top: button colour, and a dot that stands out from it
+  v.trkdot = ok(s.m,1.25) && contrast(s.m,v.trk)>=1.8 ? s.m : contrast(text,v.trk)>=1.8 ? text : mix(v.trk,s.bg,.55);
   for (const k in col) { v[k] = col[k]; v["on-"+k] = on(col[k]); }
   return {v,dark};
 }
@@ -262,6 +264,15 @@ label.f,.flabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px
   .wkm{height:112px;border-radius:20px;font-size:13px}.wkm b{font-size:27px}
 }
 
+/* ---------- the name at the top ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto -8px;padding:calc(8px + env(safe-area-inset-top)) 16px 0}.topbar .brand{font:var(--dw) 15px var(--display);color:var(--hi)}.brandrow{display:none}
+.madeby{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 0 0 12px;border:0;background:none;color:var(--soft);font-size:13px;font-weight:600;white-space:nowrap}.madeby .trk{width:92px}
+.trk{--gap:var(--bg);display:block;overflow:visible}.trk path{fill:none;stroke-linejoin:round}.trk .a{stroke:var(--trk)}.trk .b{stroke:var(--gap)}.trk .dot{fill:var(--trkdot);stroke:var(--gap);stroke-width:4}
+.nav .trk{--gap:var(--panel)}
+@media(min-width:860px) and (max-width:1040px){.nav{padding-inline:14px;gap:8px}.nav .madeby{font-size:0;gap:0;padding-left:4px}.nav a{padding:0 8px!important;font-size:13.5px!important}.nav ul{gap:0!important}}
+@media(min-width:860px){.topbar{display:none}.brandrow{display:flex;align-items:center;gap:6px}}
+#maker{width:min(380px,calc(100vw - 20px));margin:auto;border-radius:30px;padding:14px 14px 26px;text-align:center}#maker[open]{animation:pop .4s cubic-bezier(.3,1.5,.5,1)}#maker .x{display:block;margin-left:auto;background:var(--panel2)}#maker .trk{--gap:var(--panel);width:min(290px,88%);margin:10px auto 18px}#maker p{margin:6px 0 0;color:var(--soft);font-weight:600;text-wrap:balance}
+
 /* ---------- dialogs ---------- */
 dialog{border:0;padding:0;color:var(--text);background:var(--panel);max-width:none}
 dialog::backdrop{background:rgba(10,3,20,.76)}
@@ -364,7 +375,7 @@ input[type=date]{width:100%;background:var(--field);color:var(--text);border:2px
 #a-form .btn:disabled{opacity:.6}.or{text-align:center;color:var(--soft);font-weight:700;font-size:14px}.alinks{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}.linky{min-height:44px;background:none;border:0;padding:0 4px;font-weight:700;text-decoration:underline;color:var(--text);cursor:pointer;justify-self:start}.alinks .linky{justify-self:center}
 .priv{font-size:14.5px}.priv summary{cursor:pointer;font-weight:700;text-decoration:underline;min-height:44px;display:flex;align-items:center}.priv ul{padding-left:20px;display:grid;gap:8px;margin:0}.set-card .priv,.set-card .linky{margin-top:8px}
 .zerr{font-weight:700;min-height:24px;margin-top:8px}.zerr:not(:empty){background:var(--panel2);border-left:6px solid var(--btn);border-radius:12px;padding:10px 12px}.znav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin-top:6px}.zlinks{display:grid;gap:12px;margin-top:8px}
-html.new :is(#main,.nav,#print),html.noplan :is(.nav,#print){display:none!important}
+html.new :is(#main,.nav,.topbar,#print),html.noplan :is(.nav,#print){display:none!important}
 #z-form,#a-form{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 @media(max-width:600px){#wiz,#acct{width:100vw;max-width:100vw;min-height:100dvh;border-radius:0}}
 
@@ -383,7 +394,7 @@ html.new :is(#main,.nav,#print),html.noplan :is(.nav,#print){display:none!import
 /* ---------- printable calendar: 4 pages, A4 landscape ---------- */
 @page{size:A4 landscape;margin:0}
 #print{display:none}
-body.pv{background:#5b5566} body.pv::before,body.pv .nav,body.pv main,body.pv .foot{display:none}
+body.pv{background:#5b5566} body.pv::before,body.pv .nav,body.pv .topbar,body.pv main,body.pv .foot{display:none}
 body.pv #print{display:block;padding:0 0 30px}
 .pbar{position:sticky;top:0;z-index:5;background:var(--panel);padding:12px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;color:var(--text)}
 .pbar p{font-size:14px}
@@ -416,7 +427,7 @@ body.pv #print{display:block;padding:0 0 30px}
 @media print{
   html{scrollbar-gutter:auto}
   html,body,body.pv{background:#fff!important;color-scheme:light;min-height:0}
-  body::before,.nav,main,.foot,.pbar,dialog,[popover],.skiplink{display:none!important}
+  body::before,.topbar,.nav,main,.foot,.pbar,dialog,[popover],.skiplink{display:none!important}
   #print,body.pv #print{display:block!important;padding:0!important}
   .sheets{display:block;padding:0;zoom:1!important}
   .pg{page-break-after:always;break-after:page;break-inside:avoid}
@@ -426,7 +437,8 @@ body.pv #print{display:block;padding:0 0 30px}
 </head>
 <body>
 <a class="skiplink" href="#main" data-act="skipto">Skip to content</a>
-<nav class="nav" aria-label="Main"><span class="brand">Race Day</span><ul id="navlist"></ul></nav>
+<header class="topbar"><span class="brand">Race Day</span><button type="button" class="madeby" data-act="maker" aria-label="Made by Saf">made by</button></header>
+<nav class="nav" aria-label="Main"><span class="brandrow"><span class="brand">Race Day</span><button type="button" class="madeby" data-act="maker" aria-label="Made by Saf">made by</button></span><ul id="navlist"></ul></nav>
 <main id="main" tabindex="-1"></main>
 <footer class="foot">General guidance, not medical advice. If you're sick or in pain, skip the session. <a href="#help">Help</a></footer>
 <section id="print" aria-label="Printable calendar"></section>
@@ -436,6 +448,7 @@ body.pv #print{display:block;padding:0 0 30px}
 <dialog id="wiz" aria-labelledby="z-h"></dialog>
 <dialog id="acct" aria-labelledby="a-h"></dialog>
 <dialog id="coach" aria-labelledby="coach-h"></dialog>
+<dialog id="maker" aria-label="Who made this app"></dialog>
 <svg id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 <canvas id="confetti" popover="manual" aria-hidden="true"></canvas>
 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -1164,6 +1177,28 @@ const HELP = [
   ["Does it cost anything?","No. Race Day is free."]
 ];
 
+/* ===================== the name at the top =====================
+   Saf's name drawn as a running track. The dot is the runner: it sits as far round as they are through their own plan, short or long. Tap it for a full lap. */
+const TRACK = [["M50 18C44 2 8 2 8 22C8 42 50 36 50 58C50 80 10 80 5 62",0],["M4 78V32C4-4 52-4 52 32V78M4 50H52",74],["M50 5H24C10 5 5 12 5 24V78M5 42H42",148]];
+const LANES = [[24,"a"],[16,"b"],[13.6,"a"],[6.6,"b"],[4.2,"a"]];
+const trackSvg = r => `<svg class="trk" viewBox="-10 -12 224 104" aria-hidden="true">${TRACK.map(([d,x]) => `<g transform="translate(${x} 0)">${LANES.map(([w,c],i) => `<path d="${d}" class="${c}" stroke-width="${w}"${i?"":' data-lane=""'}/>`).join("")}</g>`).join("")}<circle r="${r}" class="dot"/></svg>`;
+const planPart = () => { const all = noPlan() ? 0 : sum(PLAN,d=>d.km||0); return all ? Math.min(1,sum(PLAN,kmDone)/all) : 0; };
+function placeDot(svg,part){
+  const ps = [...svg.querySelectorAll("[data-lane]")], ls = ps.map(p => p.getTotalLength()); let s = part*sum(ls,x=>x), i = 0;
+  while (i<ps.length-1 && s>ls[i]) s -= ls[i++];
+  const q = ps[i].getPointAtLength(s), c = svg.querySelector(".dot"); c.setAttribute("cx",q.x+TRACK[i][1]); c.setAttribute("cy",q.y);
+}
+function drawNames(){ for (const b of document.querySelectorAll(".madeby")) { if (!b.querySelector("svg")) b.insertAdjacentHTML("beforeend",trackSvg(11.5)); placeDot(b.querySelector("svg"),planPart()); } }
+let lap = 0;
+function showMaker(){
+  const e = $("#maker"), part = planPart(), pc = part>=1 ? 100 : Math.min(99,Math.round(part*100));
+  e.innerHTML = `<button class="x" data-act="makerclose" id="mk-x" aria-label="Close">✕</button>${trackSvg(9)}<h2>Made by Saf</h2><p>${pc>=100?"You've run the whole track. Take a bow.":pc?`The dot is you: ${pc}% of the way through your plan.`:"The dot is you, on the start line."}</p>`;
+  e.showModal(); const svg = e.querySelector("svg"); cancelAnimationFrame(lap); if (calm.matches) return placeDot(svg,part);
+  placeDot(svg,0); let t0; const full = 3600, back = 300+900*part;            // one full lap, then on to where they really are
+  const step = t => { if (!e.open) return; t0 ??= t+350; const k = Math.max(0,t-t0); placeDot(svg,k<full ? k/full : part*Math.min(1,(k-full)/back)); if (k<full+back) lap = requestAnimationFrame(step); };
+  lap = requestAnimationFrame(step);
+}
+
 /* ===================== screens ===================== */
 let calMonth = null, gymTab = null, gymDate = null, askReset = false;
 const V = {};
@@ -1397,6 +1432,7 @@ function render(){
   $("#main").className = "v-"+view; const none = noPlan(); document.documentElement.classList.toggle("noplan",none); $("#main").innerHTML = (none ? noPlanView : V[view])();
   $("#navlist").innerHTML = NAV.map(([k,e,n])=>`<li><a href="#${k}" id="nav-${k}" ${k===view?'aria-current="page"':""}><span aria-hidden="true">${ic(e)}</span><span>${n}</span></a></li>`).join("");
    if (!none && view==="road") drawRoad(); if (!none && view==="settings") tryFonts();
+  drawNames();
   if ($("#sheet").open) drawSheet();
   if (f && f!=="main") document.getElementById(f)?.focus({preventScroll:true});
 }
@@ -1738,12 +1774,13 @@ const ACT = {
   runby:b=>{ const f = formOf(DAY[b.dataset.d]), {km,s} = formTime(f); if (f.by!==b.dataset.v) { if (s && km>0) { if (b.dataset.v==="pace") { const q = Math.round(s/km); f.pm = Math.floor(q/60); f.ps = pad(q%60); } else { f.h = Math.floor(s/3600)||""; f.m = Math.floor(s/60)%60; f.s = pad(s%60); } } f.by = b.dataset.v; } render(); },
   runeff:b=>{ formOf(DAY[b.dataset.d]).e = +b.dataset.v; render(); }, runsave:b=>saveRun(b.dataset.d), runedit:b=>{ formOf(DAY[b.dataset.d]).open = true; render(); },
   cosee:()=>{ if ($("#sheet").open) $("#sheet").close(); openCoach(); }, coclose:()=>$("#coach").close(), coyes:()=>answerCoach(true), cono:()=>answerCoach(false), coundo:()=>undoCoach(),
+  maker:()=>showMaker(), makerclose:()=>$("#maker").close(),
   pwshow:()=>pwShow(), signin:()=>openAcct("in"), signup:()=>openAcct("up"), delacct:()=>openAcct("del"), amode:b=>{ A.email = $("#a-email")?.value.trim()||A.email; openAcct(b.dataset.v); }, aclose:()=>choose?answer(null):$("#acct").close(),
   agoogle:()=>authTry(async()=>{ await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()); signedIn(); }), achoose:b=>answer(b.dataset.v), syncnow:()=>sync(), signout:()=>signOutHere(),
   pv:()=>printView(true), pvoff:()=>printView(false), print:()=>window.print(),
   skipto:(b,e)=>{ e.preventDefault(); $("#main").focus(); }
 };
-document.addEventListener("click",e=>{ if (e.target.id==="sheet") return $("#sheet").close(); const z = e.target.closest("[data-z]"); if (z) return zClick(z.dataset.z,z.dataset.v); const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b,e); });
+document.addEventListener("click",e=>{ if (e.target.id==="sheet"||e.target.id==="maker") return e.target.close(); const z = e.target.closest("[data-z]"); if (z) return zClick(z.dataset.z,z.dataset.v); const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b,e); });
 document.addEventListener("input",e=>{ const {f,d,x,zi,rf} = e.target.dataset, v = e.target.value; if (rf) { const o = formOf(DAY[d]); o[rf] = v; const h = e.target.closest(".runform").querySelector(".rhint"); h.textContent = formHint(o); return; } if (zi) { Z[zi] = zi==="ack" ? e.target.checked : v; return; } if (!f) return;
   if (f==="hue") setStyle(setHue(e.target.dataset.k,v),false);
   if (f==="notes") setLog(d,{notes:v});
