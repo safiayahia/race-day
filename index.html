@@ -239,7 +239,7 @@ label.f,.flabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px
 .flip svg,.minicard svg,.sides svg{display:block;width:100%;height:auto;border-radius:3.7%/5.9%;box-shadow:0 0 0 2px var(--line),0 7px 0 1px var(--shade)}.tall svg{border-radius:5.9%/3.7%!important}
 #cardcol{display:grid;gap:10px;margin:16px 0 18px;grid-template-columns:minmax(0,1fr)}#cardcol p{color:var(--soft);font-size:15px}.picks.slide{display:flex;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:thin}.picks.slide button{flex:0 0 138px;scroll-snap-align:start;scroll-margin-left:4px}.inkrow{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:6px}@media(min-width:860px){.picks.slide{display:grid;overflow:visible}}#cardbar .stepper p{color:var(--soft);font-weight:600;font-size:14px}#cardbtns .two .btn{padding-inline:10px}#cardbtns .btn[aria-disabled]{cursor:default}
 .cdist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cdist button{border:2px solid var(--line);border-radius:16px;background:var(--panel2);min-height:64px;padding:6px 2px;font:var(--dw) 19px/1.2 var(--display)}.cdist small{display:block;font:600 12.5px/1.4 var(--body)}.cdist button[aria-pressed=true]{background:var(--btn);color:var(--on-btn);border-color:var(--text)}
-.minicard{display:grid;gap:14px}.minicard .linky{justify-self:center}@media(hover:hover) and (pointer:fine){.minicard .linky{display:none}.minicard .flip:hover span,.minicard .flip:focus-visible span{transform:rotateY(-180deg)}.minicard .flip:hover span+span,.minicard .flip:focus-visible span+span{transform:none}}.minicard a{display:grid}.minicard a.tall{width:60%;margin:auto}.minicard p{color:var(--soft);font-size:14.5px}
+.minicard{display:grid;gap:14px}.a-main{align-self:start}.a-more{display:grid;gap:18px;margin-top:26px}.a-more:empty{display:none}.a-more .minicard{grid-template:1fr 1fr/minmax(0,1.5fr) minmax(0,1fr);column-gap:24px}.a-more .minicard .flip{grid-row:1/3;grid-column:1;width:100%}.a-more .minicard .tall{width:min(100%,232px);margin:0 auto}.a-more .minicard h2,.a-more .minicard p{grid-column:2}.a-more .minicard h2{align-self:end}.minicard .linky{justify-self:center}@media(hover:hover) and (pointer:fine){.minicard .linky{display:none}.minicard .flip:hover span,.minicard .flip:focus-visible span{transform:rotateY(-180deg)}.minicard .flip:hover span+span,.minicard .flip:focus-visible span+span{transform:none}}.minicard a{display:grid}.minicard a.tall{width:60%;margin:auto}.minicard p{color:var(--soft);font-size:14.5px}
 #cardbox{width:min(520px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:30px;overflow:auto;padding:14px 18px calc(20px + env(safe-area-inset-bottom))}#cardbox[open]{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#cardbox .x{background:var(--panel2);justify-self:end;position:relative;z-index:1}#cardbox .linky{justify-self:center}#cardbox h2{outline:0;margin-top:-52px;padding-right:56px;min-height:46px;display:flex;align-items:center}#cardbox img{display:block;width:100%;max-height:62dvh;object-fit:contain}#cardbox p{color:var(--soft);font-size:15px}#cardbox textarea{font-size:14.5px;resize:none}
 .sides{display:grid;gap:14px;grid-template-columns:1fr 1fr;padding-bottom:8px}.sides.tall{width:70%;margin:auto}
 #cardprint{display:none}
@@ -1249,11 +1249,11 @@ V.today = () => {
       <div class="side">${phaseBadge(t)}${moonBadge(t)}
         <p class="streak"><b>${st}</b>${st?`${ic("tempo")}<br>${st===1?"workout":"workouts"} in a row`:"<br>Your streak starts with one"}</p></div>
     </section>
-    <section class="a-main" aria-label="${now?"Today's workout":"Next workout"}">${suggestCard()}${
+    <div class="a-main"><section aria-label="${now?"Today's workout":"Next workout"}">${suggestCard()}${
       d ? (now ? hero(d,`Today's workout, ${nice(d.date)}${d.src!==d.date?` (moved from ${WD[wdi(d.src)]})`:""}`,"t",true)
         : hero(d,`Up next, ${niceLong(d.date)} (${wait===1?"tomorrow":`in ${wait} days`})`,"t",false)+`<button class="btn lime" id="t-open" style="width:100%;margin-top:20px" data-act="day" data-d="${d.date}">See the details</button>`)
         : `<div class="hero t-race flashy"><div class="top"><p class="kick">That's the whole plan</p><h2>You did it!</h2><div class="ico" aria-hidden="true">${ic("medal")}</div><p class="det">${plural(WEEKS,"week")}, one big finish line. Take a look at your stats, then have a very long nap.</p></div></div>`}
-    </section>
+    </section><div class="a-more"></div></div>
     <div class="a-week stack"><section class="card" aria-labelledby="wk-h"><h2 id="wk-h">${now?"This week":weekName(w)}</h2>
       <p style="margin-top:8px"><span class="big">${rk}</span> of ${Math.round(pk)} km run</p>
       <div class="bar" role="progressbar" aria-label="Kilometres this week" aria-valuemin="0" aria-valuemax="${Math.round(pk)}" aria-valuenow="${Math.min(rk,Math.round(pk))}"><i style="width:${pk?Math.min(100,rk/pk*100):0}%"></i></div>
@@ -1568,6 +1568,17 @@ function showCards(){                          // back to the design they were l
 const cardTeaser = () => { const k = S.card?.k; return `<section class="card minicard" aria-labelledby="mc-h"><h2 id="mc-h">${k?"My card":"Pick your runner's card"}</h2><a href="#card" class="flip ${k==="steps"?"tall":""}" id="t-card" aria-label="${k?"Open my card":"Pick your runner's card"}"><span>${cardSvg(myCard(k||"track"),0)}</span><span>${cardSvg(myCard(k||"track"),1)}</span></a><button type="button" class="linky" id="t-turn" data-act="cardturn">See the back</button><p>${k?"Lights up as you finish each distance.":"Four designs, in any colours you like. Each distance you finish lights up."}</p></section>`; };
 const cardUp = n => { party("medal",`${DIST[n-1]} is on your card!`,"You ran that far, and your runner's card just lit up. Go and have a look at it."); };
 
+/* Today on a wide screen: put the prediction and the card where they leave the least empty space. Phones keep one column, in the order they're written */
+const wide = matchMedia("(min-width:860px)");
+function balanceToday(){
+  const L = $(".a-more"), R = $(".a-week"), card = $(".minicard"), pred = $("#pr-h")?.closest("section"); if (!L || !card) return;
+  const put = (e,...l) => e.append(...l.filter(Boolean)), gap = () => Math.abs($(".a-main").offsetHeight-R.offsetTop-R.offsetHeight+$(".a-main").offsetTop);
+  if (!wide.matches) return put(R,pred,card);
+  const ways = [() => { put(L,card); put(R,pred); },() => { put(L,pred); put(R,card); },() => put(R,card,pred)], gaps = ways.map(f => { f(); return gap(); });       // the card is always as high up as it can be
+  ways[gaps.indexOf(Math.min(...gaps))]();
+}
+document.fonts?.ready.then(() => { if (view==="today" && !noPlan()) balanceToday(); });
+
 /* pictures and print files, drawn from the same art */
 const loadArt = (o,side) => new Promise((yes,no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = no; i.src = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(cardSvg(o,side)); });
 const canvasOf = (w,h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c,c.getContext("2d")]; };
@@ -1790,7 +1801,7 @@ function render(){
   const f = document.activeElement?.id;
   $("#main").className = "v-"+view; const none = noPlan(); document.documentElement.classList.toggle("noplan",none); $("#main").innerHTML = (none ? noPlanView : V[view])();
   $("#navlist").innerHTML = NAV.filter(n => n[0]!=="shop" || canOrder()).map(([k,e,n])=>`<li><a href="#${k}" id="nav-${k}" ${k===view?'aria-current="page"':""}><span aria-hidden="true">${ic(e)}</span><span>${n}</span></a></li>`).join("");
-   if (!none && view==="road") drawRoad(); if (!none && view==="settings") tryFonts(); if (!none && view==="card") showCards();
+   if (!none && view==="road") drawRoad(); if (!none && view==="today") balanceToday(); if (!none && view==="settings") tryFonts(); if (!none && view==="card") showCards();
   drawNames();
   if ($("#sheet").open) drawSheet();
   if (f && f!=="main") document.getElementById(f)?.focus({preventScroll:true});
@@ -2164,7 +2175,7 @@ $("#wiz").addEventListener("cancel",e=>{ if (!S.asked) e.preventDefault(); });
 document.addEventListener("keydown",e=>{ if (e.key==="Escape" && ($("#acct").open ? !choose && needAcct() : !S.asked)) e.preventDefault(); },true);
 $("#wiz").addEventListener("close",()=>{ if (S.asked) render(); else setTimeout(()=>{ if (!S.asked && !$("#wiz").open && !$("#acct").open) $("#wiz").showModal(); },0); });
 addEventListener("hashchange",go);
-let rs; addEventListener("resize",()=>{ clearTimeout(rs); rs = setTimeout(()=>{ if (!noPlan()) { if (view==="road") drawRoad(); if (view==="card") cardTo(cardAt); } fitPrint(); },120); });
+let rs; addEventListener("resize",()=>{ clearTimeout(rs); rs = setTimeout(()=>{ if (!noPlan()) { if (view==="road") drawRoad(); if (view==="today") balanceToday(); if (view==="card") cardTo(cardAt); } fitPrint(); },120); });
 addEventListener("storage",e=>{ if (e.key===KEY && !e.newValue) return location.reload(); if (e.key===KEY) { try { S = clean(JSON.parse(e.newValue)); } catch(_) {} swapIn(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); } });
 let shownDay = today(); document.addEventListener("visibilitychange",()=>{ if (!document.hidden && today()!==shownDay) { shownDay = today(); render(); } });
 
