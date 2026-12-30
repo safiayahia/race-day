@@ -525,6 +525,7 @@ html.arwait body{visibility:hidden}
 @media(min-width:860px){[dir=rtl] .day .n{padding-right:7px}[dir=rtl] .day .st{left:8px}[dir=rtl] .hi1>svg{left:0;right:auto;transform:scaleX(-1)}}
 @media(min-width:860px) and (max-width:1040px){[dir=rtl] .nav .madeby{padding:0 4px 0 0}}
 @media(min-width:600px) and (max-width:859px){[dir=rtl] .hi1>svg{transform:scaleX(-1)}}
+.langcard{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
 </style>
 </head>
 <body>
@@ -585,8 +586,8 @@ Paces page|صفحة السرعات
 Gym page|صفحة الجيم
 Get your runner's card.|احصل على بطاقة العدّاء.
 Your name, your colours, your distances. Not valid on sofas.|اسمك وألوانك ومسافاتك. غير صالحة على الأرائك.
-About 2 minutes of questions. No running yet.|أسئلة لدقيقتين تقريبًا. لا جري بعد.
-At the end you make a free account, so your plan is still there when your phone isn't.|في النهاية تنشئ حسابًا مجانيًا، فتبقى خطتك حتى لو ضاع هاتفك.
+About 2 minutes of questions. No running yet.|أسئلة لمدة دقيقتين تقريبًا، ثم تجهز خطتك.
+At the end you make a free account, so your plan is still there when your phone isn't.|نصمم خطتك من إجاباتك. وفي النهاية تفتح حسابًا مجانيًا يحفظها حتى لو ضاع هاتفك.
 Back to the welcome page|العودة إلى صفحة الترحيب
 This is Sam's plan. Sam is made up|هذه خطة سام. سام شخصية خيالية
 , and never skips leg day|، ولا يفوّت تمرين الساقين أبدًا
@@ -1346,7 +1347,7 @@ Rest day respected. Very professional.|احترمت يوم الراحة. تصر�
 + # gym day|+ يوم جيم واحد
 + # gym days|+ #[يوم/يوما/أيام/يوم] جيم
 Let's build your plan|هيا نبني خطتك
-A few quick questions, about 2 minutes.|أسئلة سريعة، لدقيقتين تقريبًا.
+A few quick questions, about 2 minutes.|أسئلة سريعة، تأخذ حوالي دقيقتين.
 Your answers are saved on this device, and in the free account you make at the end.|تُحفظ إجاباتك على هذا الجهاز، وفي الحساب المجاني الذي تنشئه في النهاية.
 Your answers are saved on this device.|تُحفظ إجاباتك على هذا الجهاز.
 What's your name?|ما اسمك؟
@@ -2851,11 +2852,11 @@ function setHue(k,v){                        // new main colours also blend new 
   else if (!s.own) Object.assign(s,{e:mix(s.m,"#ffffff",.5),t:mix(s.a,"#ffffff",.3),g:mix(s.m,s.a,.3)});
   return s;
 }
-V.settings = () => `<div class="head"><h1>Settings</h1><p class="lede">Make it yours. ${demo?"This is Sam's plan, so nothing here is saved. The colours you pick come along when you make your own.":user?"Your plan is saved here and in your account.":"Everything here is saved on this device only."}</p></div><div class="grid2">
+V.settings = () => `<div class="head"><h1>Settings</h1><p class="lede">Make it yours. <span id="set-where">${demo?"This is Sam's plan, so nothing here is saved. The colours you pick come along when you make your own.":WHERE()}</span></p></div><div class="grid2">
+  <section class="card set-card langcard"><h2>Language</h2>${langButton("set-lang")}</section>
   ${accountPanel()}
   ${demo?"":planPanel()}
   ${stylePanel()}
-  <section class="card set-card"><h2>Language</h2><div class="row">${langButton("set-lang")}</div></section>
   <section class="card set-card"><h2>Help</h2><p>How logging, predictions and plan changes work, and what to do when you're sick or sore.</p><div class="row"><a class="btn" id="set-help" href="#help">Open help</a></div></section>
   <section class="card set-card" ${demo?"hidden":""}><h2>Name</h2><label for="set-name" class="sr">Your name</label><input type="text" id="set-name" data-f="name" maxlength="24" autocomplete="given-name" value="${esc(S.name)}" placeholder="Your name"><p>Shown on your race bib, your runner's card and in greetings.</p></section>
   ${!RAMADAN?"":`<section class="card set-card"><h2>Moon sighting</h2><fieldset><legend class="sr">Shift Ramadan and Eid labels</legend><div class="seg">${[[-1,"1 day earlier"],[0,"As expected"],[1,"1 day later"]].map(([v,n])=>`<label><input type="radio" name="shift" id="shift${v}" data-f="shift" value="${v}" ${S.shift===v?"checked":""}>${n}</label>`).join("")}</div></fieldset>
@@ -3574,7 +3575,8 @@ function accountPanel(){
 const accountInner = m => demo ? `<p>You're looking around with Sam's plan. Make your own and it's kept in your free account.</p><div class="row"><button class="btn lime" id="ac-mine" data-act="wiznew">Make my plan</button><button class="btn" id="ac-in" data-act="signin">I already have an account</button></div>` : user ? `<p>Signed in as <b>${esc(user.email||"your Google account")}</b>.</p><p role="status">${cloudMsg||"Your plan is saved to your account."}</p><div class="row"><button class="btn lime" id="ac-sync" data-act="syncnow">Save now</button><button class="btn" id="ac-out" data-act="signout">Sign out</button></div>${isOwner()?`<a class="btn" id="ac-orders" href="#orders">Card orders</a>`:""}<p>Signing out also clears your plan from this device. It stays in your account.</p>${PRIVACY}<button type="button" class="linky" id="ac-del" data-act="delacct">Delete my account</button>`
   : m && !authKnown ? `<p role="status">${navigator.onLine===false?"You're offline. Your changes are safe here and will be saved online later.":"Connecting to your account…"}</p>`
   : `<p>${m?"You've been signed out, so new changes are only saved on this device. Sign in again to save them online.":"Your plan is only on this device for now. Make your free account when you're online."}</p><div class="row"><button class="btn lime" id="ac-up" data-act="${m?"signin":"signup"}">${m?"Sign in again":"Make a free account"}</button>${m?"":`<button class="btn" id="ac-in" data-act="signin">Sign in</button>`}</div>`;
-let wasOwner = false; function refreshAccount(){ if (wasOwner!==isOwner()) { wasOwner = isOwner(); if (view==="orders") render(); } const el = $("#account"); if (!el) return; const f = document.activeElement?.id, open = el.querySelector("details")?.open; el.innerHTML = `<h2>Your account</h2>${accountInner(meta())}`; if (open && el.querySelector("details")) el.querySelector("details").open = true; if (f && el.querySelector("#"+f)) $("#"+f).focus({preventScroll:true}); }
+let wasOwner = false; const WHERE = () => user ? "Your plan is saved here and in your account." : "Everything here is saved on this device only.";
+function refreshAccount(){ if (!demo && $("#set-where")) $("#set-where").textContent = WHERE(); if (wasOwner!==isOwner()) { wasOwner = isOwner(); if (view==="orders") render(); } const el = $("#account"); if (!el) return; const f = document.activeElement?.id, open = el.querySelector("details")?.open; el.innerHTML = `<h2>Your account</h2>${accountInner(meta())}`; if (open && el.querySelector("details")) el.querySelector("details").open = true; if (f && el.querySelector("#"+f)) $("#"+f).focus({preventScroll:true}); }
 function startCloud(){
   if (!CLOUD) return;
   loadCloud().catch(()=>{});
