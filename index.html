@@ -754,6 +754,7 @@ An easy walk is fine.|لا بأس بمشي خفيف.
 Rest.|راحة.
 Keep your legs fresh for the big day.|أرح ساقيك ليومك الكبير.
 15 min easy warm-up, 5 km hard but even, 10 min easy cool-down.|إحماء خفيف 15 دقيقة، ثم 5 كم بجهد صعب وثابت، ثم تهدئة 10 دقائق.
+10 min easy warm-up, 5 km hard but even, 5 min easy cool-down.|إحماء خفيف 10 دقائق، ثم 5 كم بجهد صعب وثابت، ثم تهدئة 5 دقائق.
 Aim for around #.|حاول إنهاءها في حوالي #.
 Then log your 5 km time, and your prediction updates.|ثم سجّل زمن الـ5 كم، وسيتحدّث توقعك.
 About # km in total.|حوالي # كم إجمالًا.
@@ -1447,6 +1448,8 @@ That's more than a year away.|هذا بعد أكثر من سنة.
 Pick a closer race, or choose "No race yet".|اختر سباقًا أقرب، أو اختر "لا يوجد سباق بعد".
 Add your km per week. If you don't run yet, write 0.|أضف كيلومتراتك في الأسبوع. إن كنت لا تجري بعد، فاكتب 0.
 Add your longest recent run in km. If you don't run yet, write 0.|أضف أطول جري حديث لك بالكيلومتر. إن كنت لا تجري بعد، فاكتب 0.
+You did a longer run last month, so your normal week is more than 0.|جريت مسافة أطول في الشهر الماضي، لذا فأسبوعك العادي أكثر من 0.
+Add your average km per week.|أضف متوسط كيلومتراتك في الأسبوع.
 Your longest run looks too short for that many km a week.|أطول جري يبدو قصيرًا بالنسبة لهذه الكيلومترات في الأسبوع.
 Check both numbers.|راجع الرقمين.
 Your longest run is much more than you run in a normal week.|أطول جري لك أكثر بكثير مما تجريه في أسبوع عادي.
@@ -2099,7 +2102,8 @@ let PLAN, DAY;
 function usePlan(swap){ PLAN = planWith(swap); DAY = Object.fromEntries(PLAN.map(d => [d.date,d])); }
 /* ===================== the plan maker =====================
    Turns someone's answers (a "profile") into a day-by-day plan. Same answers, same plan, every time.
-   Rules: grow slowly, lighter week every 4th week, one harder run a week at most, taper before the race. */
+   Rules: grow slowly, lighter week every 4th week, one harder run a week at most, taper before the race.
+   Plans are rebuilt from the answers each time the app opens, so new rules only apply to profiles with v:2. Plans made before (v:1) must never change. */
 const GOALS = {
   "5k":{d:5,name:"5K",who:"5K finisher",peak:7,min:4,tap:1,cap:32,tempo:20},
   "10k":{d:10,name:"10K",who:"10K finisher",peak:13,min:8,tap:1,cap:42,tempo:25},
@@ -2125,14 +2129,15 @@ function pacesFor(p){
 const minPerKm = p => { const q = pacesFor(p); return q ? (q.easy[0]+q.easy[1])/120 : 8; };
 
 /* Weekly distance and long run for each week. */
+const startKm = p => Math.max(p.cur,p.v===2 ? Math.min(p.longest,Math.max(p.cur*1.25,p.cur+5)) : p.longest,5);      // one very long run doesn't make every week that long
 function volumes(p,N,ramWeek=()=>false){
   const g = goalOf(p), share = {2:.65,3:g.d>20?.6:.55,4:.5,5:.42,6:.38}[p.runs], capL = (g.d>30?210:150)/minPerKm(p), peakL = Math.min(Math.max(g.peak,Math.min(p.longest,g.peak*1.3)),capL);
   const capV = Math.max(g.cap*({2:.6,3:.75,4:.9}[p.runs]||1),p.cur*1.1), ease = p.gentle ? .8 : 1;
-  let v = Math.max(p.cur,p.longest,5)*ease, L = clamp(Math.max(p.longest,p.cur/7,2)*ease,2,Math.min(peakL,Math.max(2,v*share))); let big = false; const out = [];
+  let v = startKm(p)*ease, L = clamp(Math.max(p.longest,p.cur/7,2)*ease,2,Math.min(peakL,Math.max(2,v*share))); let big = false; const out = [];
   for (let w=1; w<=N; w++) {
     const left = N-w; let kind = "build", V, l;
     if (left<g.tap) { kind = left ? "taper" : "race"; const f = left===2 ? [.75,.65] : left===1 ? (g.tap===3?[.55,.4]:[.65,.55]) : [.4,.3]; V = v*f[0]; l = L*f[1]; }
-    else if (ramWeek(w)) { kind = "ram"; l = w===1 ? L : Math.min(peakL,L+.5); V = Math.max(v*.92,Math.min(l/share,v*1.03)); l = Math.max(L,Math.min(l,V*share)); L = l; v = Math.max(v,V); }
+    else if (ramWeek(w) && !(p.v===2 && w%4===0 && left>g.tap)) { kind = "ram"; l = w===1 ? L : Math.min(peakL,L+.5); V = Math.max(v*.92,Math.min(l/share,v*1.03)); l = Math.max(L,Math.min(l,V*share)); L = l; v = Math.max(v,V); }
     else if (w%4===0 && left>g.tap) { kind = "cut"; V = v*.78; l = L*.75; }
     else if (w===1) { V = v; l = L; }
     else if (big && left>g.tap) { V = v; l = L*.72; big = false; }                       // never two very long runs back to back
@@ -2175,8 +2180,8 @@ function generate(p,fit){                      // fit = paces from logged runs. 
   const g = goalOf(p), N = weeksTo(p), kp = pacesFor(p), pc = fit || kp, mk = minPerKm(p), beginner = isNew(p), moonDates = moonsFor(p), inRam = ramWeeks(p), fasting = d => !!moonDates && d>=moonDates[0] && d<moonDates[1], dayOf = (w,r) => addDays(p.start,(w-1)*7+[0,1,2,3,4,5,6].find(i => map[i]===r)), vol = volumes(p,N,inRam), map = layout(p), K = p.kit, days = [];
   const easyTxt = pc ? span(...pc.easy)+" /km" : "Chatty pace", longTxt = pc ? span(...pc.long)+" /km" : "Slow and chatty";
   const talk = "You should be able to talk in full sentences.", w5 = r1(5+25/mk);
-  const T = !beginner && p.runs>=3 && g.d>=10 && p.goal!=="fit" ? vol.weeks.findIndex((x,i) => x.kind==="cut" && N-i-1>=4 && x.L>=5 && !fasting(dayOf(i+1,"L")))+1 : 0;
-  let act = Math.max(p.cur,p.longest,5), qn = 0, peakSrc = null, peakKm = 0;
+  const v2 = p.v===2, mayTrial = !beginner && p.runs>=3 && g.d>=10 && p.goal!=="fit", T = !v2 && mayTrial ? vol.weeks.findIndex((x,i) => x.kind==="cut" && N-i-1>=4 && x.L>=5 && !fasting(dayOf(i+1,"L")))+1 : 0;
+  let act = v2 ? startKm(p) : Math.max(p.cur,p.longest,5), qn = 0, peakSrc = null, peakKm = 0, prevKm = 0, topL = 0, tried = false;
   for (let w=1; w<=N; w++) {
     const {kind,L} = vol.weeks[w-1], V = Math.min(vol.weeks[w-1].V,Math.max(act*1.18,act+2)), ram = kind==="ram", stage = beginner ? Math.min(6,Math.floor((w-1)*(N>10?.7:.9))+(p.longest>=2?2:0)) : 6, walk = RUNWALK[stage];
     const rw = walk ? ` Run ${walk[0]} min, walk ${walk[1]} min, and repeat.` : "";
@@ -2191,7 +2196,16 @@ function generate(p,fit){                      // fit = paces from logged runs. 
     }
     let nE = p.runs-1-(Q?1:0), low = beginner||V/p.runs<4?2:3, eKm = nE ? half(clamp((V-L-(Q?Q.km:0))/nE,Math.min(low,Math.max(2,L)),Math.max(2,Math.min(14,L*.85)))) : 0, lKm = Math.max(2,half(L)); let first = true;
     while (nE && eKm>2 && lKm+nE*eKm+(Q?Q.km:0)>Math.max(act*1.2,act+3)) eKm -= .5;      // rounding up short runs must not make a week jump
+    let trial = T===w ? {km:half(w5),wu:15,cd:10} : null;
+    if (v2 && kind==="cut") {                    // the easier week really is easier, also with a 5K trial in it. No room for the trial? Then a later easier week gets it
+      const room = prevKm*.9;
+      if (mayTrial && !tried && N-w>=4 && L>=5 && !fasting(dayOf(w,"L"))) trial = [[15,10],[10,5]].map(([wu,cd]) => ({km:half(5+(wu+cd)/mk),wu,cd})).find(x => x.km<=topL+1.5 && x.km+nE*Math.min(2,eKm)<=room) || null;
+      if (trial) { tried = true; lKm = trial.km; }
+      while (nE && eKm>2 && lKm+nE*eKm>room) eKm -= .5;
+      while (!trial && lKm>Math.max(2,topL*.6) && lKm+nE*eKm>room) lKm -= .5;
+    }
     if (kind!=="race") act = Math.max(act,lKm+nE*eKm+(Q?Q.km:0));
+    prevKm = lKm+nE*eKm+(Q?Q.km:0); topL = Math.max(topL,lKm);
     for (let i=0; i<7; i++) {
       const date = addDays(p.start,(w-1)*7+i), to = daysBetween(date,p.race), fast = fasting(date), light = ram||fast, l2 = fast ? "After iftar" : null; let role = map[i], d;
       const rest = (line2,details) => ({type:"rest",title:"Rest",line2,details,km:0,gym:null});
@@ -2202,7 +2216,7 @@ function generate(p,fit){                      // fit = paces from logged runs. 
       else if (!role) d = rest(to===1?"Hydrate, prep gear":w===N?"Save your energy":"Recharge",to===1?"Rest, hydrate and lay out your gear.":"Rest day. An easy walk is fine.");
       else if (to===1) d = rest("Hydrate, prep gear","Rest, hydrate and lay out your gear.");
       else if (role==="L"||role==="Q"||role==="E") {
-        if (role==="L" && T===w && to>5) d = {type:"trial",title:"5K time trial",line2:pc?`Around ${hms(r5(pc.p5*5))}`:"Hard but even",km:half(w5),gym:null,short:"5K trial",details:`15 min easy warm-up, 5 km hard but even, 10 min easy cool-down.${pc?` Aim for around ${hms(r5(pc.p5*5))}.`:""} Then log your 5 km time, and your prediction updates. About ${half(w5)} km in total.`};
+        if (role==="L" && trial && to>5) d = {type:"trial",title:"5K time trial",line2:pc?`Around ${hms(r5(pc.p5*5))}`:"Hard but even",km:trial.km,gym:null,short:"5K trial",details:`${trial.wu} min easy warm-up, 5 km hard but even, ${trial.cd} min easy cool-down.${pc?` Aim for around ${hms(r5(pc.p5*5))}.`:""} Then log your 5 km time, and your prediction updates. About ${trial.km} km in total.`};
         else if (role==="L" && to>5) { d = {type:"long",title:`Long run ${lKm} km`,line2:l2||(walk?`${walk[0]} min on, ${walk[1]} off`:longTxt),km:lKm,gym:null,details:`Relaxed ${lKm} km${fast?" after iftar":""}.${rw} Go even slower for the first third.`}; if (lKm>=peakKm && kind!=="taper") { peakKm = lKm; peakSrc = date; } }
         else if (role==="Q" && Q && to>6) d = {gym:null,...Q};
         else if (to<=6) d = easy(clamp(Math.min(half(L*.8),eKm||3),2,5),false);
@@ -2217,6 +2231,14 @@ function generate(p,fit){                      // fit = paces from logged runs. 
       if (!d) d = {type:"race",title:p.booked?"Race day!":`${g.d}K day!`,line2:p.booked?g.name.replace("Get fitter","Your big day"):"Your big day",km:g.d,gym:null,short:p.booked?"RACE!":"BIG DAY",details:raceText(p,g,pc)};
       days.push({date,...d});
     }
+  }
+  if (v2) {                                    // the last 7 days are lighter, whichever weekday the race is on
+    const ri = days.findIndex(d => d.date===p.race), kms = a => a.reduce((s,d) => s+d.km,0), last = days.slice(Math.max(0,ri-7),ri), runs = last.filter(d => d.type==="easy"||d.type==="long");
+    const top = Math.max(N>3 ? 0 : startKm(p),...Array.from({length:N-1},(_,i) => kms(days.slice(i*7,i*7+7).filter(d => d.type!=="race" && !last.includes(d)))));      // the biggest week before them
+    while (kms(last)>top*.7) { const d = runs.filter(d => d.km>2).sort((a,b) => b.km-a.km || (a.type==="long")-(b.type==="long"))[0]; if (!d) break;
+      const km = d.km-.5; d.title = d.title.replace(`${d.km} km`,`${km} km`); d.details = d.details.replace(`${d.km} km`,`${km} km`); d.km = km; }
+    for (const d of runs.filter(d => d.type==="easy").reverse()) if (kms(last)>top*.75) Object.assign(d,{type:"rest",title:"Rest",line2:"Save your energy",details:"Rest day. An easy walk is fine.",km:0});
+    const longs = days.filter(d => d.type==="long"); peakKm = Math.max(0,...longs.map(d => d.km)); peakSrc = longs.filter(d => d.km===peakKm).pop()?.date || null;
   }
   const pk = days.find(d => d.date===peakSrc); if (pk) { pk.key = true; if (!l2ram(pk)) pk.line2 = "Your longest run"; pk.details += " This is the longest run of your plan."; }
   const mid = days.find(d => d.type==="long" && d.km>=peakKm/2 && d.date>addDays(p.start,6) && d!==pk);
@@ -2246,7 +2268,7 @@ function cleanProfile(x){
   if (days.length<2 || days.length>6 || !days.includes(x.long) || !Number.isInteger(x.runs) || x.runs<2 || x.runs>Math.min(days.length,maxRuns(x)) || days.length-x.runs>4) return null;
   const N = weeksTo(x); if (N<2 || N>MAXWEEKS) return null;
   const rt = x.rt && [5,10,21.1,42.2].includes(x.rt.d) && n(x.rt.s,600,36000) ? {d:x.rt.d,s:x.rt.s} : null;
-  return {v:1,goal:x.goal,race:x.race,booked:!!x.booked,start:x.start,cur:x.cur,longest:x.longest,rt,days,long:x.long,runs:x.runs,kit:["g","d","b"].includes(x.kit)?x.kit:"g",target:n(x.target,600,43200)?x.target:null,gentle:!!x.gentle,ram:!!x.ram};
+  return {v:x.v===2?2:1,goal:x.goal,race:x.race,booked:!!x.booked,start:x.start,cur:x.cur,longest:x.longest,rt,days,long:x.long,runs:x.runs,kit:["g","d","b"].includes(x.kit)?x.kit:"g",target:n(x.target,600,43200)?x.target:null,gentle:!!x.gentle,ram:!!x.ram};
 }
 
 /* A personal plan: hand-made days and texts, saved with someone's own data. Anything odd = no plan. */
@@ -3108,7 +3130,9 @@ const ORD = {
   removeMine:() => ORD.remove(user.uid)
 };
 async function dropMyOrder(){                  // when someone deletes their account. An order that's already paid or printed stays until the owner deletes it
-  if (!canOrder()) return; const m = await ORD.mine(); if (m?.status==="new") await ORD.removeMine();
+  if (!canOrder()) return; let m;
+  try { m = await ORD.mine(); } catch(e) { if (!SHOP_OPEN && e?.code==="permission-denied") return; throw e; }      // shop closed and the database rules block orders: that must not stop the account from being deleted
+  if (m?.status==="new") await ORD.removeMine();
 }
 
 /* ---- for the person ordering ---- */
@@ -3324,7 +3348,7 @@ function zProfile(){                          // the answers so far as a profile
   const cur = zNum(Z.cur), days = [...Z.days].sort((a,b)=>a-b), rt = Z.rd ? {d:Z.rd,s:zTime(Z.rh,Z.rm,Z.rs)} : null, tg = Z.booked ? zTime(Z.th,Z.tm,0) : 0;
   let start = Z.start, race = Z.booked ? Z.race : addDays(start,(Z.weeks-1)*7+(Z.long??5)); if (!race) return null;
   if (weeksTo({start,race})>MAXWEEKS) start = addDays(monday(race),-7*(MAXWEEKS-1));
-  return cleanProfile({goal:Z.goal,race,booked:Z.booked,start,cur,longest:zNum(Z.longest),rt,days,long:Z.long,runs:Z.mode==="both"?Z.runs:days.length,kit:Z.kit,target:tg||null,gentle:Z.soft,ram:Z.ram});
+  return cleanProfile({v:2,goal:Z.goal,race,booked:Z.booked,start,cur,longest:zNum(Z.longest),rt,days,long:Z.long,runs:Z.mode==="both"?Z.runs:days.length,kit:Z.kit,target:tg||null,gentle:Z.soft,ram:Z.ram});
 }
 const zMax = () => maxRuns({cur:zNum(Z.cur)||0,longest:zNum(Z.longest)||0});
 function zCheck(){                            // what still needs fixing on this step ("" = all good)
@@ -3333,6 +3357,7 @@ function zCheck(){                            // what still needs fixing on this
   if (s==="when" && Z.booked) { if (!Z.race || isNaN(toUTC(Z.race))) return "Add your race date, or choose \"No race yet\"."; const w = weeksTo({start:Z.start,race:Z.race});
     if (w<2) return `That's too close to train for. Your plan would start on ${nice(Z.start)}, so pick a date at least a week after that.`; if (w>60) return "That's more than a year away. Pick a closer race, or choose \"No race yet\"."; }
   if (s==="now") { if (!(cur>=0&&cur<=200)) return "Add your km per week. If you don't run yet, write 0."; if (!(lo>=0&&lo<=60)) return "Add your longest recent run in km. If you don't run yet, write 0.";
+    if (cur===0 && lo>5) return "You did a longer run last month, so your normal week is more than 0. Add your average km per week.";
     if (cur>0 && lo<cur/7) return "Your longest run looks too short for that many km a week. Check both numbers."; if (cur>0 && lo>cur*2 && lo>5) return "Your longest run is much more than you run in a normal week. Use your longest run from the last month.";
     if (Z.rd) { const t = zTime(Z.rh,Z.rm,Z.rs), k = t/Z.rd; if (!t) return "Add your race time, or choose \"No time\"."; if (k<165||k>780) return `That's ${mmss(k)} per km, which doesn't look right. Check the hours, minutes and seconds.`; } }
   if (s==="days") { if (n<2) return "Pick at least 2 days."; if (n>6) return "Keep at least one rest day. That's when you get stronger."; if (!Z.days.includes(Z.long)) return "Pick a day for your long run."; }
@@ -3369,7 +3394,7 @@ const STEP = {
     const c = checkTime(p), g = goalOf(p); if (c.level==="no") return `<h2 tabindex="-1" id="z-h">That's too soon to be safe</h2><p class="msg">From where you are now, ${plural(c.weeks,"week")} isn't enough for a ${g.name.toLowerCase()}. ${c.enough<60?`You'd need about ${c.enough} weeks, so a race around ${nice(addDays(p.start,c.enough*7-1))} ${addDays(p.start,c.enough*7-1).slice(0,4)} or later.`:"Build up with a shorter goal first."}</p><p>You could also train for something shorter first. That still gets you closer.</p><div class="zlinks"><button type="button" class="btn lime" id="z-goto1" data-z="goto" data-v="1">Change my goal</button><button type="button" class="btn" id="z-goto2" data-z="goto" data-v="2">Change the date</button></div>`;
     const o = generate(p), w1 = o.days.slice(0,7), tgt = tooFast(p,o.pc);
     return `<h2 tabindex="-1" id="z-h">${Z.name.trim()?esc(Z.name.trim())+", your":"Your"} plan is ready</h2>
-      ${c.level==="tight"?`<p class="msg">Time is a bit tight. Your longest run will be ${c.peak} km, so plan some walk breaks on the day. About ${c.enough} weeks would be more comfortable.</p>`:""}${tgt?`<p class="msg">Your dream time is ambitious. Right now you're closer to ${hms(o.pc.finish[0])} to ${hms(o.pc.finish[1])}, so your training and race paces fit you today, not the dream. Log your runs, and when you get faster I'll suggest faster paces.</p>`:""}
+      ${c.level==="tight"?`<p class="msg">Time is a bit tight. Your longest run will be ${o.peakKm} km, so plan some walk breaks on the day. About ${c.enough} weeks would be more comfortable.</p>`:""}${tgt?`<p class="msg">Your dream time is ambitious. Right now you're closer to ${hms(o.pc.finish[0])} to ${hms(o.pc.finish[1])}, so your training and race paces fit you today, not the dream. Log your runs, and when you get faster I'll suggest faster paces.</p>`:""}
       <ul class="ex"><li><span>Goal</span><b>${g.name}</b></li><li><span>Starts</span><b>${nice(p.start)}</b></li><li><span>${p.booked?"Race day":"Your big day"}</span><b>${nice(p.race)} ${p.race.slice(0,4)}</b></li><li><span>Length</span><b>${plural(o.weeks,"week")}</b></li><li><span>Longest run</span><b>${o.peakKm} km</b></li><li><span>Easy pace</span><b>${o.pc?span(...o.pc.easy)+" /km":"By feel"}</b></li></ul>
       <h3>Your first week</h3><ul class="ex">${w1.map(d=>`<li><span>${WDL[wdi(d.date)]}</span><b>${esc(d.title)}</b></li>`).join("")}</ul>
       ${zEdit?`<p>Your ticks and notes stay on their dates. Swapped days and accepted plan changes go back to normal.</p>`:""}`; }
