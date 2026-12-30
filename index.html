@@ -247,6 +247,35 @@ label.f,.flabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px
 
 #o-form{display:grid;gap:10px}#o-form input,#o-form textarea{width:100%}#o-form .btn:disabled{opacity:.6}#cardbox input[type=tel]{background:var(--field);color:var(--text);border:2px solid var(--fline);border-radius:14px;padding:11px 13px;min-height:48px;font-size:16px}.ex li b.lines{white-space:pre-line;text-align:right;overflow-wrap:anywhere}.orders{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-items:start}.order,.orders>*{grid-template-columns:minmax(0,1fr);min-width:0}.order .cdist{gap:6px}.order .cdist button{font:700 13px/1.2 var(--body);min-height:48px;min-width:0;padding:4px 0}.order svg{max-width:100%}.order .linky{justify-self:start}.nav ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto;justify-content:stretch}.nav a{min-width:34px}.shop{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}.shoppic{display:grid;place-items:center;padding:7% 0 8%}.shoppic svg{grid-area:1/1;width:62%;height:auto;border-radius:3.7%/5.9%;box-shadow:0 0 0 2px var(--line),0 7px 0 1px var(--shade)}.shoppic svg:first-child{transform:translate(20%,-6%) rotate(7deg)}.shoppic svg:last-child{transform:translate(-14%,8%) rotate(-5deg)}.shoppic svg[width][height]{max-height:none}.shop.soon{grid-template-columns:minmax(0,1fr)}.soontext{display:grid;gap:14px}@media(min-width:860px){.shop.soon section{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:20px 40px}}.soonbadge{justify-self:start;background:var(--text);color:var(--bg)!important;font:var(--dw) 19px/1.2 var(--display);padding:9px 18px;border-radius:99px;transform:rotate(-2deg)}.how{padding-left:22px;display:grid;gap:10px;margin:0}.nav ul{min-width:0}@media(min-width:860px) and (max-width:980px){.nav a span:first-child{display:none!important}}@media(min-width:860px) and (max-width:1160px){.nav{padding-inline:12px!important;gap:6px!important}.nav a{padding:0 7px!important;font-size:13px!important}.nav .madeby{font-size:0;gap:0;padding-left:4px}}.cart{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cartrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}.cartrow svg,.orderpics svg,.edk svg{display:block;width:100%;height:auto;border-radius:3.7%/5.9%}.cartrow.tall svg{width:62px;margin:0 auto;border-radius:5.9%/3.7%}.cartrow b,.cartrow span{display:block;overflow-wrap:anywhere}.cartrow .row{gap:16px}.orderpics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}.edk{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.edk button{display:grid;gap:6px;align-content:space-between;justify-items:center;border:2px solid var(--line);border-radius:14px;background:var(--panel2);color:inherit;padding:8px 6px;font:600 12.5px/1.3 var(--body)}.edk svg{max-width:110px}.edk .tall svg{width:46px;border-radius:5.9%/3.7%}.edk button[aria-pressed=true]{border-color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}.cdist.five{grid-template-columns:repeat(5,minmax(0,1fr))}.cdist.five button{font-size:16px}#cardbox h3{margin:4px 0 0}.ex .sum{font-weight:700}#bx-h small{display:block;font:700 14px/1.4 var(--body);color:var(--soft)}#ed-pic{position:sticky;top:-14px;z-index:1;background:var(--panel);margin:0 -18px;padding:14px 18px 4px;border-bottom:2px solid var(--line)}#ed-pic .tall{width:52%}.ocards summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.ocard{display:grid;gap:12px;padding-bottom:18px}.ocard+.ocard{border-top:2px dashed var(--line);padding-top:18px}
 
+/* ---------- the welcome page, and Sam's example plan ---------- */
+#hello,#hint{display:none}html.new #hello{display:block}html.new .foot{padding-block:18px 26px}html.new .foot a{display:none}
+html.demo #hint{display:flex;position:sticky;top:0;z-index:21;background:#dc5539;color:#1a0d08;padding:calc(9px + env(safe-area-inset-top)) 12px 9px;align-items:center;justify-content:center;gap:10px}
+#hint p{font-weight:700;font-size:14.5px;line-height:1.3}#hint .x{flex:none;background:none;color:inherit}#hint .mine{flex:none;border:0;border-radius:14px;background:#26336b;color:#fff;font:400 15px/1.15 "Titan One","Arial Black",sans-serif;min-height:48px;padding:8px 14px;box-shadow:0 4px 0 #7d2a18}
+html.demo .topbar{padding-top:8px}html.demo :is(#bk-set,#rs-set),.set-card[hidden]{display:none}
+@media(min-width:860px){html.demo #hint{position:static}}
+
+#hello{background:#26336b;color:#fffaf2;overflow:clip}
+.hi1{position:relative;isolation:isolate;overflow:clip;padding:calc(18px + env(safe-area-inset-top)) 20px 0}
+.hi1>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hbar{display:flex;justify-content:space-between;align-items:center}.hbar .madeby{color:#fffaf2;min-height:32px;--trk:#fffaf2;--trkdot:#dc5539;--gap:#26336b;margin:0}.hbar .madeby .trk{--gap:#26336b}
+.hbrand{font:400 19px var(--display)}
+#hello h1{font-size:clamp(40px,11.4vw,76px);line-height:1;margin:20px 0 14px;max-width:11ch}
+.hi1 p{font-size:17px;font-weight:600;max-width:34ch}
+.cta{display:grid;gap:13px;margin:20px 0 8px;max-width:420px}
+.cta .go{border:0;border-radius:22px;min-height:62px;background:#fffaf2;color:#26336b;font:400 22px/1.1 var(--display);box-shadow:0 7px 0 #0f1738}
+.cta .look{border:3px solid #fffaf2;border-radius:22px;min-height:56px;background:#26336b;color:#fffaf2;font:400 18px/1.1 var(--display)}
+.cta .have{border:0;background:none;color:#fffaf2;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.cta button:active{transform:translateY(4px)}
+.pho{display:block;width:min(74%,300px);margin:14px auto 0;border:7px solid #0f1738;border-bottom:0;border-radius:36px 36px 0 0;transform:rotate(-3deg) translateY(10px);transform-origin:50% 100%;aspect-ratio:390/500;object-fit:cover;object-position:top}
+.band{padding:44px 20px}.band h2{font-size:clamp(30px,8.4vw,48px);max-width:14ch;margin-bottom:10px}.band>p{font-weight:600;font-size:17px;max-width:40ch}
+.b-per{background:#b0b8dc;color:#141b3c}.b-crm{background:#eeeee4;color:#1b2550}.b-cor{background:#dc5539;color:#1a0d08}
+.peek{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px -20px 0;padding:0 20px 8px;scrollbar-width:none}.peek::-webkit-scrollbar{display:none}
+.peek figure{margin:0;flex:0 0 min(76%,290px);scroll-snap-align:center}.peek img{display:block;width:100%;aspect-ratio:390/660;object-fit:cover;object-position:top;border-radius:28px;border:6px solid #141b3c}
+.peek figcaption{font:400 18px/1.2 var(--display);margin-top:12px}
+.mycard{max-width:420px;margin:22px 0 0;transform:rotate(-2.5deg)}.mycard svg{display:block;width:100%;height:auto;border-radius:3.7%/5.9%;box-shadow:0 8px 0 #1b255055}
+.b-cor .go{background:#26336b;color:#fff;box-shadow:0 7px 0 #7d2a18}.b-cor .look{background:transparent;border-color:#1a0d08;color:#1a0d08}
+@media(min-width:860px){.hi1{display:grid;grid-template-columns:1.15fr 1fr;padding:44px max(24px,calc(50vw - 540px)) 0;column-gap:40px;align-items:end}.hi1>div{padding-bottom:70px}.hi1>svg{left:50%;width:50%;overflow:visible}.band{padding:72px max(24px,calc(50vw - 540px))}.pho{width:320px;aspect-ratio:390/660}.b-crm{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 40px}.b-crm .mycard{grid-area:1/2/3/3}.peek figure{flex-basis:250px}.b-crm h2{align-self:end}.b-crm>p{align-self:start}}
+
 /* ---------- calendar ---------- */
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-bottom:16px}
 .tabs button{border:0;border-radius:18px;min-height:52px;padding:6px;font:var(--dw) 17px var(--display);background:var(--panel2);box-shadow:0 5px 0 var(--shade);transition:transform .18s cubic-bezier(.3,1.9,.5,1)}
@@ -455,6 +484,20 @@ body.pv #print{display:block;padding:0 0 30px}
 </head>
 <body>
 <a class="skiplink" href="#main" data-act="skipto">Skip to content</a>
+<section id="hello" aria-label="Welcome">
+<div class="hi1"><svg viewBox="0 0 390 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="#dc5539" stroke-width="58"><path d="M470 400C360 440 350 560 180 600S-20 720-60 800"/></g><g fill="none" stroke="#fffaf2" stroke-width="2.5"><path d="M470 390C354 432 344 551 176 590S-26 710-66 790"/><path d="M470 411C367 449 357 570 185 611S-13 730-53 810"/></g></svg>
+<div><div class="hbar"><div class="hbrand">Race Day</div><button type="button" class="madeby" data-act="maker" aria-label="Made by Saf">made by</button></div><h1>From the sofa to the start line.</h1><p>A running plan made for you, from 5K to marathon. It's free. The hills are not our fault.</p>
+<div class="cta"><button type="button" class="go" data-act="wiznew">Make my plan</button><button type="button" class="look" data-act="look">Look around first</button><button type="button" class="have" data-act="signin">I already have an account</button></div></div>
+<img class="pho" src="screens/today.jpg" alt="Race Day's Today page with one workout"></div>
+<div class="band b-per"><h2>It does the thinking. You do the sweating.</h2><p>These are real screens, not a fancy drawing.</p><div class="peek">
+<figure><img loading="lazy" width="780" height="1520" src="screens/today.jpg" alt="Today's workout"><figcaption>What to run today. Arguing with it doesn't help, we tried.</figcaption></figure>
+<figure><img loading="lazy" width="780" height="1520" src="screens/calendar.jpg" alt="Calendar with every workout"><figcaption>Every workout until race day. Rest days included, thankfully.</figcaption></figure>
+<figure><img loading="lazy" width="780" height="1520" src="screens/paces.jpg" alt="Paces page"><figcaption>How fast to go. Mostly: slower than you think.</figcaption></figure>
+<figure><img loading="lazy" width="780" height="1520" src="screens/gym.jpg" alt="Gym page"><figcaption>Gym days, for legs that listen.</figcaption></figure></div></div>
+<div class="band b-crm"><h2>Get your runner's card.</h2><div class="mycard" id="hcard"></div><p style="margin-top:22px">Your name, your colours, your distances. Not valid on sofas.</p></div>
+<div class="band b-cor"><h2>About 2 minutes of questions. No running yet.</h2><p>At the end you make a free account, so your plan is still there when your phone isn't.</p><div class="cta"><button type="button" class="go" data-act="wiznew">Make my plan</button><button type="button" class="look" data-act="look">Look around first</button></div></div>
+</section>
+<div id="hint" role="note"><button type="button" class="x" id="d-x" data-act="lookoff" aria-label="Back to the welcome page">✕</button><p>This is Sam's plan. Sam is made up, and never skips leg day.</p><button type="button" class="mine" id="d-mine" data-act="wiznew">Make mine</button></div>
 <header class="topbar"><span class="brand">Race Day</span><button type="button" class="madeby" data-act="maker" aria-label="Made by Saf">made by</button></header>
 <nav class="nav" aria-label="Main"><span class="brandrow"><span class="brand">Race Day</span><button type="button" class="madeby" data-act="maker" aria-label="Made by Saf">made by</button></span><ul id="navlist"></ul></nav>
 <main id="main" tabindex="-1"></main>
@@ -914,11 +957,11 @@ function clean(raw){                       // keeps only what we recognise, so a
   s.style = cleanStyle(raw.style);
   return s;
 }
-let S = fresh();
+let S = fresh(), demo = false;              // demo: a visitor is looking around with a made-up plan
 try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch(e) {}
 const swapIn = () => usePlan(noPlan() ? {} : S.swap); swapIn();
 let warned = false;
-function save(){ try { localStorage.setItem(KEY,JSON.stringify(S)); cloudSoon(); } catch(e) { if (!warned) { warned = true; toast("This browser is blocking saved data. Export a backup in Settings."); } } }
+function save(){ if (demo) return; try { localStorage.setItem(KEY,JSON.stringify(S)); cloudSoon(); } catch(e) { if (!warned) { warned = true; toast("This browser is blocking saved data. Export a backup in Settings."); } } }
 const log = date => S.days[date] || {};
 const setLog = (date,patch) => { S.days[date] = {...log(date),...patch}; save(); };
 
@@ -1249,7 +1292,7 @@ V.today = () => {
       <div class="side">${phaseBadge(t)}${moonBadge(t)}
         <p class="streak"><b>${st}</b>${st?`${ic("tempo")}<br>${st===1?"workout":"workouts"} in a row`:"<br>Your streak starts with one"}</p></div>
     </section>
-    <div class="a-main"><section aria-label="${now?"Today's workout":"Next workout"}">${suggestCard()}${
+    <div class="a-main"><section aria-label="${now?"Today's workout":"Next workout"}">${demo?"":suggestCard()}${
       d ? (now ? hero(d,`Today's workout, ${nice(d.date)}${d.src!==d.date?` (moved from ${WD[wdi(d.src)]})`:""}`,"t",true)
         : hero(d,`Up next, ${niceLong(d.date)} (${wait===1?"tomorrow":`in ${wait} days`})`,"t",false)+`<button class="btn lime" id="t-open" style="width:100%;margin-top:20px" data-act="day" data-d="${d.date}">See the details</button>`)
         : `<div class="hero t-race flashy"><div class="top"><p class="kick">That's the whole plan</p><h2>You did it!</h2><div class="ico" aria-hidden="true">${ic("medal")}</div><p class="det">${plural(WEEKS,"week")}, one big finish line. Take a look at your stats, then have a very long nap.</p></div></div>`}
@@ -1417,18 +1460,34 @@ function setHue(k,v){                        // new main colours also blend new 
   else if (!s.own) Object.assign(s,{e:mix(s.m,"#ffffff",.5),t:mix(s.a,"#ffffff",.3),g:mix(s.m,s.a,.3)});
   return s;
 }
-V.settings = () => `<div class="head"><h1>Settings</h1><p class="lede">Make it yours. ${user?"Your plan is saved here and in your account.":"Everything here is saved on this device only."}</p></div><div class="grid2">
+V.settings = () => `<div class="head"><h1>Settings</h1><p class="lede">Make it yours. ${demo?"This is Sam's plan, so nothing here is saved. The colours you pick come along when you make your own.":user?"Your plan is saved here and in your account.":"Everything here is saved on this device only."}</p></div><div class="grid2">
   ${accountPanel()}
-  ${planPanel()}
+  ${demo?"":planPanel()}
   ${stylePanel()}
   <section class="card set-card"><h2>Help</h2><p>How logging, predictions and plan changes work, and what to do when you're sick or sore.</p><div class="row"><a class="btn" id="set-help" href="#help">Open help</a></div></section>
-  <section class="card set-card"><h2>Name</h2><label for="set-name" class="sr">Your name</label><input type="text" id="set-name" data-f="name" maxlength="24" autocomplete="given-name" value="${esc(S.name)}" placeholder="Your name"><p>Shown on your race bib, your runner's card and in greetings.</p></section>
+  <section class="card set-card" ${demo?"hidden":""}><h2>Name</h2><label for="set-name" class="sr">Your name</label><input type="text" id="set-name" data-f="name" maxlength="24" autocomplete="given-name" value="${esc(S.name)}" placeholder="Your name"><p>Shown on your race bib, your runner's card and in greetings.</p></section>
   ${!RAMADAN?"":`<section class="card set-card"><h2>Moon sighting</h2><fieldset><legend class="sr">Shift Ramadan and Eid labels</legend><div class="seg">${[[-1,"1 day earlier"],[0,"As expected"],[1,"1 day later"]].map(([v,n])=>`<label><input type="radio" name="shift" id="shift${v}" data-f="shift" value="${v}" ${S.shift===v?"checked":""}>${n}</label>`).join("")}</div></fieldset>
     <p>Ramadan from ${nice(ramStart())}, Eid on ${nice(eidDate())}. This moves the labels only, your workouts stay put.</p></section>`}
-  <section class="card set-card"><h2>Backup</h2><p>${user?"Your account keeps your plan safe. You can still export a copy to keep yourself.":"Progress is saved only in this browser. Export a file to keep it safe, or to move it to another device."}</p><div class="row"><button class="btn lime" id="exp" data-act="export">Export progress</button><button class="btn" id="imp" data-act="import">Import progress</button></div></section>
+  <section class="card set-card" id="bk-set"><h2>Backup</h2><p>${user?"Your account keeps your plan safe. You can still export a copy to keep yourself.":"Progress is saved only in this browser. Export a file to keep it safe, or to move it to another device."}</p><div class="row"><button class="btn lime" id="exp" data-act="export">Export progress</button><button class="btn" id="imp" data-act="import">Import progress</button></div></section>
   <section class="card set-card"><h2>Print</h2><p>A4 landscape, one month per page. Tick the boxes with a pen.</p><div class="row"><button class="btn pink" id="pvb" data-act="pv">Print calendar</button></div></section>
-  <section class="card set-card"><h2>Reset</h2>${askReset?`<p><b>This deletes every tick, note and weight${user?", on all your devices":" on this device"}.</b> Export first if you're unsure.</p><div class="row"><button class="btn lime" id="rno" data-act="resetno">Keep my progress</button><button class="btn pink" id="ryes" data-act="resetyes">Delete everything</button></div>`
+  <section class="card set-card" id="rs-set"><h2>Reset</h2>${askReset?`<p><b>This deletes every tick, note and weight${user?", on all your devices":" on this device"}.</b> Export first if you're unsure.</p><div class="row"><button class="btn lime" id="rno" data-act="resetno">Keep my progress</button><button class="btn pink" id="ryes" data-act="resetyes">Delete everything</button></div>`
     :`<p>Clears your ticks, runs, notes and weights. Your plan, name, style and runner's card stay.</p><div class="row"><button class="btn" id="rask" data-act="resetask">Reset progress</button></div>`}</section></div>`;
+
+/* ===================== looking around first =====================
+   Someone new can explore the app with the plan of a made-up runner. While demo is on, nothing is saved or synced. */
+function setDemo(on){ demo = on; document.documentElement.classList.toggle("demo",on); }
+function lookAround(){
+  const t = today(), start = addDays(monday(t),-28), style = S.style; setDemo(true);
+  for (let k=0;k<7;k++) { const days = [0,1,3,5,6].map(d => (d+k)%7).sort((a,b) => a-b);       // turn the week until Sam has a run today
+    S = clean({...fresh(),name:"Sam",asked:true,style,profile:{goal:"half",race:addDays(start,97),booked:false,start,cur:20,longest:8,rt:{d:5,s:1830},days,long:days[4],runs:4,kit:"g",target:null,gentle:false,ram:false}});
+    if (DAY[t]?.km) break; }
+  S.runs = {}; PLAN.filter(d => d.date<t).forEach((d,i) => { S.days[d.date] = {status:"done"}; if (d.km && !isQ(d) && d.type!=="trial") { S.days[d.date].km = d.km; S.runs[d.date] = {d:d.km,s:Math.round(d.km*(INFO.pc.easy[1]*.99+i%3*3)),e:1}; } });
+  RF = {}; swapIn(); calMonth = null; gymTab = null; gymDate = null; buildPrint(); location.hash = "today"; view = "today"; render(); scrollTo(0,0);
+}
+function lookDone(){                           // puts the example away. The look they picked stays
+  const style = S.style; setDemo(false); S = {...fresh(),style}; RF = {}; loadPlan(null); swapIn(); calMonth = null; gymTab = null; gymDate = null;
+  for (const id of ["#sheet","#coach","#cardbox","#party"]) if ($(id).open) $(id).close(); buildPrint(); render(); scrollTo(0,0);
+}
 
 /* ===================== my card =====================
    A runner's license with a front and a back, in four designs. Letters are outlines, so a card looks the same on every phone, in a saved picture and in print. */
@@ -1858,8 +1917,9 @@ let Z = null, zs = 0, zErr = "", zEdit = false;
 const STEPS = ["name","goal","when","now","days","type","extra","review"];
 const nextMonday = () => { const t = today(); return wdi(t)===0 ? t : addDays(monday(t),7); };
 function openWizard(edit){
+  if (demo) edit = false;
   const p = S.profile; zEdit = !!edit; zErr = "";
-  Z = {name:S.name,goal:"",booked:true,race:"",weeks:12,cur:"",longest:"",rd:0,rh:"",rm:"",rs:"",days:[],long:null,mode:"run",runs:3,kit:"g",th:"",tm:"",health:null,ack:false,soft:false,ram:false,start:nextMonday()};
+  Z = {name:demo?"":S.name,goal:"",booked:true,race:"",weeks:12,cur:"",longest:"",rd:0,rh:"",rm:"",rs:"",days:[],long:null,mode:"run",runs:3,kit:"g",th:"",tm:"",health:null,ack:false,soft:false,ram:false,start:nextMonday()};
   if (edit && p) { const h = s => [Math.floor(s/3600)||"",Math.floor(s/60)%60,s%60];
     Object.assign(Z,{goal:p.goal,booked:p.booked,race:p.booked?p.race:"",weeks:weeksTo(p),cur:p.cur,longest:p.longest,days:[...p.days],long:p.long,longSet:true,mode:p.runs<p.days.length?"both":"run",runs:p.runs,kit:p.kit,soft:p.gentle,ram:p.ram,start:p.start});
     if (p.rt) [Z.rd,[Z.rh,Z.rm,Z.rs]] = [p.rt.d,h(p.rt.s)]; if (p.target) [Z.th,Z.tm] = h(p.target); }
@@ -1893,7 +1953,7 @@ const zIn = (k,label,attrs="",unit="") => `<label class="zin"><span>${label}</sp
 const STEP = {
   name:() => `<h2 tabindex="-1" id="z-h">Let's build your plan</h2><p>A few quick questions, about 2 minutes. Your answers are saved on this device${CLOUD?", and in the free account you make at the end":""}.</p>
     <label class="f" for="z-name">What's your name?</label><input type="text" id="z-name" data-zi="name" maxlength="24" autocomplete="given-name" value="${esc(Z.name)}">
-    <div class="zlinks">${CLOUD&&!user&&!S.asked?`<button type="button" class="btn" id="z-acct" data-act="signin">I already have an account</button>`:""}<button type="button" class="btn" id="z-file" data-act="import">I have a backup file</button></div>`,
+    <div class="zlinks">${CLOUD&&!user&&(demo||!S.asked)?`<button type="button" class="btn" id="z-acct" data-act="signin">I already have an account</button>`:""}<button type="button" class="btn" id="z-file" data-act="import">I have a backup file</button></div>`,
   goal:() => `<h2 tabindex="-1" id="z-h">What are you training for?</h2><div class="picks one">${[["5k","5K","A great first goal"],["10k","10K","A real challenge, still quick to train for"],["half","Half marathon","21.1 km"],["full","Marathon","42.2 km, needs a solid base"],["fit","Just getting fitter","Easy running, no speed sessions"]].map(([v,n,x])=>zPick("goal",v,n,Z.goal===v,x)).join("")}</div>`,
   when:() => `<h2 tabindex="-1" id="z-h">When's the big day?</h2><div class="picks">${zPick("booked",1,"I have a race date",Z.booked)}${zPick("booked",0,"No race yet",!Z.booked)}</div>
     ${Z.booked?`<label class="f" for="z-race">Race date</label><input type="date" id="z-race" data-zi="race" value="${Z.race}" min="${addDays(Z.start,7)}" max="${addDays(Z.start,419)}">`
@@ -1923,7 +1983,7 @@ const STEP = {
 };
 function drawWizard(moved){
   const f = document.activeElement?.id, s = STEPS[zs], last = s==="review", p = last ? zProfile() : null, okay = !last || (p && checkTime(p).level!=="no");
-  $("#wiz").innerHTML = `<form id="z-form" novalidate><div class="ztop"><span>Step ${zs+1} of ${STEPS.length}</span>${S.asked?`<button type="button" class="x" data-act="wizclose" id="z-x" aria-label="Close">✕</button>`:""}</div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${STEPS.length}" aria-valuenow="${zs+1}"><i style="width:${(zs+1)/STEPS.length*100}%"></i></div>
+  $("#wiz").innerHTML = `<form id="z-form" novalidate><div class="ztop"><span>Step ${zs+1} of ${STEPS.length}</span><button type="button" class="x" data-act="wizclose" id="z-x" aria-label="Close">✕</button></div><div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${STEPS.length}" aria-valuenow="${zs+1}"><i style="width:${(zs+1)/STEPS.length*100}%"></i></div>
     <div class="zbody">${STEP[s]()}</div><p class="zerr" id="z-err" role="alert">${zErr}</p><div class="znav">${zs?`<button type="button" class="btn" id="z-back" data-z="back">Back</button>`:""}${okay?`<button type="submit" class="btn lime" id="z-next">${last?(zEdit?"Update my plan":"Start training"):"Next"}</button>`:""}</div></form>`;
   if (moved) { $("#wiz").scrollTop = 0; $("#z-h")?.focus(); } else if (f) document.getElementById(f)?.focus({preventScroll:true});
 }
@@ -1939,13 +1999,13 @@ function zNext(){
   zErr = zCheck(); if (zErr) return drawWizard();
   if (zs<STEPS.length-1) { zs++; return drawWizard(true); }
   const p = zProfile(); if (!p || checkTime(p).level==="no") return;
-  if (!zEdit) keepOld();
+  if (demo) lookDone(); if (!zEdit) keepOld();
   const name = Z.name.trim().slice(0,24), days = S.days;
   S = clean({...S,name,asked:true,profile:p,plan:null,swap:{},shift:zEdit?S.shift:0,days:zEdit?days:{},gym:zEdit?S.gym:{},runs:zEdit?S.runs:wipedRuns(),coach:{adj:{},...(zEdit&&S.coach?.fit&&same(S.profile?.rt,p.rt)?{fit:S.coach.fit}:{})},...keptCard()}); RF = {};
   swapIn(); calMonth = null; gymTab = null; gymDate = null; save(); $("#wiz").close(); buildPrint(); location.hash = "today"; render(); scrollTo(0,0); confetti(240); toast(zEdit?"Plan updated!":"Your plan is ready. Let's go!"); if (!zEdit) gateSoon(2600);
 }
 /* Switching plans keeps a copy of the old one, so nothing is lost by accident. */
-function keepOld(){ if (S.asked && (S.profile || S.plan || Object.keys(S.days).length)) try { localStorage.setItem(BACKUP,JSON.stringify(S)); } catch(e) {} }
+function keepOld(){ if (!demo && S.asked && (S.profile || S.plan || Object.keys(S.days).length)) try { localStorage.setItem(BACKUP,JSON.stringify(S)); } catch(e) {} }
 function hasOld(){ try { return JSON.parse(localStorage.getItem(BACKUP))?.app===KEY; } catch(e) { return false; } }
 function useState(raw){ if (raw && !raw.profile && !raw.plan && S.plan) raw = {...raw,plan:S.plan}; S = clean(raw); S.asked = true; RF = {}; swapIn(); calMonth = null; gymTab = null; gymDate = null; save(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); }
 function planPanel(){
@@ -1965,7 +2025,7 @@ const SDK = "https://www.gstatic.com/firebasejs/13.5.1/", SYNC = KEY+"-sync";
 let fb = null, fbLoad = null, user = null, authKnown = false, syncing = false, again = false, leaving = false, syncT, lastSync = 0, cloudMsg = "", askDel = false;
 let gateT, netFail = false;
 /* Everyone needs an account to use the app. Without internet, or if the sign-in service is down, nobody gets locked out. */
-const needAcct = () => !!CLOUD && S.asked && authKnown && !user && !fb?.auth.currentUser && !leaving && !netFail && navigator.onLine!==false;
+const needAcct = () => !!CLOUD && !demo && S.asked && authKnown && !user && !fb?.auth.currentUser && !leaving && !netFail && navigator.onLine!==false;
 function gateSoon(ms=0){ clearTimeout(gateT); gateT = setTimeout(gate,ms); }
 function gate(){ if (leaving || document.querySelector("dialog[open]")) return gateSoon(1000); if (needAcct()) openAcct(meta()||noPlan()?"in":"up"); }
 let A = {mode:"in",err:"",info:"",busy:false,email:""}, choose = null;
@@ -1995,12 +2055,12 @@ function merge(b,l,r){
   return o;
 }
 const meta = () => { const m = readLS(SYNC); return m?.uid ? m : null; };
-const localNow = () => readLS(KEY) || S, oldNow = () => localStorage.getItem(BACKUP) || "";
+const localNow = () => readLS(KEY) || (demo ? fresh() : S), oldNow = () => localStorage.getItem(BACKUP) || "";
 function loadCloud(){
   return fbLoad ??= Promise.all(["app","auth","firestore-lite"].map(m => import(SDK+"firebase-"+m+".js"))).then(([a,u,f]) => {
     const app = a.initializeApp(CLOUD); fb = {...u,...f,auth:u.getAuth(app),db:f.getFirestore(app)};
     fb.auth.useDeviceLanguage?.();
-    fb.onAuthStateChanged(fb.auth,x => { user = x; authKnown = true; if (user && !leaving) sync(); else { refreshAccount(); if (!user) gateSoon(1500); } });
+    fb.onAuthStateChanged(fb.auth,x => { user = x; authKnown = true; if (user && demo) lookDone(); if (user && !leaving) sync(); else { refreshAccount(); if (!user) gateSoon(1500); } });
   }).catch(e => { fbLoad = null; throw e; });
 }
 const docRef = () => fb.doc(fb.db,"users",user.uid);
@@ -2119,7 +2179,7 @@ function accountPanel(){
   const m = meta();
   return `<section class="card set-card" id="account"><h2>Your account</h2>${accountInner(m)}</section>`;
 }
-const accountInner = m => user ? `<p>Signed in as <b>${esc(user.email||"your Google account")}</b>.</p><p role="status">${cloudMsg||"Your plan is saved to your account."}</p><div class="row"><button class="btn lime" id="ac-sync" data-act="syncnow">Save now</button><button class="btn" id="ac-out" data-act="signout">Sign out</button></div>${isOwner()?`<a class="btn" id="ac-orders" href="#orders">Card orders</a>`:""}<p>Signing out also clears your plan from this device. It stays in your account.</p>${PRIVACY}<button type="button" class="linky" id="ac-del" data-act="delacct">Delete my account</button>`
+const accountInner = m => demo ? `<p>You're looking around with Sam's plan. Make your own and it's kept in your free account.</p><div class="row"><button class="btn lime" id="ac-mine" data-act="wiznew">Make my plan</button><button class="btn" id="ac-in" data-act="signin">I already have an account</button></div>` : user ? `<p>Signed in as <b>${esc(user.email||"your Google account")}</b>.</p><p role="status">${cloudMsg||"Your plan is saved to your account."}</p><div class="row"><button class="btn lime" id="ac-sync" data-act="syncnow">Save now</button><button class="btn" id="ac-out" data-act="signout">Sign out</button></div>${isOwner()?`<a class="btn" id="ac-orders" href="#orders">Card orders</a>`:""}<p>Signing out also clears your plan from this device. It stays in your account.</p>${PRIVACY}<button type="button" class="linky" id="ac-del" data-act="delacct">Delete my account</button>`
   : m && !authKnown ? `<p role="status">${navigator.onLine===false?"You're offline. Your changes are safe here and will be saved online later.":"Connecting to your account…"}</p>`
   : `<p>${m?"You've been signed out, so new changes are only saved on this device. Sign in again to save them online.":"Your plan is only on this device for now. Make your free account when you're online."}</p><div class="row"><button class="btn lime" id="ac-up" data-act="${m?"signin":"signup"}">${m?"Sign in again":"Make a free account"}</button>${m?"":`<button class="btn" id="ac-in" data-act="signin">Sign in</button>`}</div>`;
 let wasOwner = false; function refreshAccount(){ if (wasOwner!==isOwner()) { wasOwner = isOwner(); if (view==="orders") render(); } const el = $("#account"); if (!el) return; const f = document.activeElement?.id, open = el.querySelector("details")?.open; el.innerHTML = `<h2>Your account</h2>${accountInner(meta())}`; if (open && el.querySelector("details")) el.querySelector("details").open = true; if (f && el.querySelector("#"+f)) $("#"+f).focus({preventScroll:true}); }
@@ -2159,6 +2219,7 @@ const ACT = {
   pwshow:()=>pwShow(), signin:()=>openAcct("in"), signup:()=>openAcct("up"), delacct:()=>openAcct("del"), amode:b=>{ A.email = $("#a-email")?.value.trim()||A.email; openAcct(b.dataset.v); }, aclose:()=>choose?answer(null):$("#acct").close(),
   agoogle:()=>authTry(async()=>{ await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()); signedIn(); }), achoose:b=>answer(b.dataset.v), syncnow:()=>sync(), signout:()=>signOutHere(),
   pv:()=>printView(true), pvoff:()=>printView(false), print:()=>window.print(),
+  look:()=>lookAround(), lookoff:()=>lookDone(),
   skipto:(b,e)=>{ e.preventDefault(); $("#main").focus(); }
 };
 document.addEventListener("click",e=>{ if (e.target.id==="sheet"||e.target.id==="maker"||e.target.id==="cardbox") return e.target.close(); const z = e.target.closest("[data-z]"); if (z) return zClick(z.dataset.z,z.dataset.v); const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b,e); });
@@ -2171,24 +2232,24 @@ document.addEventListener("input",e=>{ const {f,d,x,zi,rf} = e.target.dataset, v
   if (f==="shift") { S.shift = +v; save(); buildPrint(); render(); } });
 document.addEventListener("change",async e=>{
   if (e.target.dataset.f==="hue") render();
-  if (e.target.id==="file" && e.target.files[0]) { try { const j = JSON.parse(await e.target.files[0].text()); if (j?.app!==KEY) throw 0; if (j.kind==="plan") { const plan = cleanPlan(j.plan); if (!plan) throw 0; keepOld(); useState({...S,...(S.profile?{swap:{},days:{},gym:{},runs:wipedRuns()}:{}),coach:{adj:{}},...keptCard(),profile:null,plan}); if ($("#wiz").open) $("#wiz").close(); toast("Your plan is here. Let's go!"); $("#file").value = ""; return; }
+  if (e.target.id==="file" && e.target.files[0]) { try { const j = JSON.parse(await e.target.files[0].text()); if (j?.app!==KEY) throw 0; if (j.kind==="plan" && !cleanPlan(j.plan)) throw 0; if (demo) lookDone(); if (j.kind==="plan") { const plan = cleanPlan(j.plan); if (!plan) throw 0; keepOld(); useState({...S,...(S.profile?{swap:{},days:{},gym:{},runs:wipedRuns()}:{}),coach:{adj:{}},...keptCard(),profile:null,plan}); if ($("#wiz").open) $("#wiz").close(); toast("Your plan is here. Let's go!"); $("#file").value = ""; return; }
     keepOld(); useState(j); if ($("#wiz").open) $("#wiz").close(); toast("Progress imported. Welcome back!"); } catch(_) { toast("That file isn't a backup from this app. Nothing was changed."); } $("#file") && ($("#file").value = ""); } });
 document.addEventListener("toggle",e=>{ if (e.target.id==="mixer") mixOpen = e.target.open; },true);
 $("#sheet").addEventListener("close",()=>{ render(); });
 $("#acct").addEventListener("submit",e=>{ e.preventDefault(); acctSubmit(); });
 $("#acct").addEventListener("cancel",e=>{ if (choose) { e.preventDefault(); answer(null); } else if (needAcct()) e.preventDefault(); });
-$("#acct").addEventListener("close",()=>{ if (choose && !$("#acct").open) answer(null); gateSoon(); if (!S.asked && !$("#wiz").open) openWizard(false); });
+$("#acct").addEventListener("close",()=>{ if (choose && !$("#acct").open) answer(null); gateSoon(); if (!S.asked && (user||fb?.auth.currentUser) && !$("#wiz").open) openWizard(false); });
 $("#wiz").addEventListener("submit",e=>{ e.preventDefault(); zNext(); });
-$("#wiz").addEventListener("cancel",e=>{ if (!S.asked) e.preventDefault(); });
-document.addEventListener("keydown",e=>{ if (e.key==="Escape" && ($("#acct").open ? !choose && needAcct() : !S.asked)) e.preventDefault(); },true);
-$("#wiz").addEventListener("close",()=>{ if (S.asked) render(); else setTimeout(()=>{ if (!S.asked && !$("#wiz").open && !$("#acct").open) $("#wiz").showModal(); },0); });
+document.addEventListener("keydown",e=>{ if (e.key==="Escape" && $("#acct").open && !choose && needAcct()) e.preventDefault(); },true);
+$("#wiz").addEventListener("close",()=>{ if (S.asked) render(); });
 addEventListener("hashchange",go);
 let rs; addEventListener("resize",()=>{ clearTimeout(rs); rs = setTimeout(()=>{ if (!noPlan()) { if (view==="road") drawRoad(); if (view==="today") balanceToday(); if (view==="card") cardTo(cardAt); } fitPrint(); },120); });
-addEventListener("storage",e=>{ if (e.key===KEY && !e.newValue) return location.reload(); if (e.key===KEY) { try { S = clean(JSON.parse(e.newValue)); } catch(_) {} swapIn(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); } });
+addEventListener("storage",e=>{ if (e.key===KEY && !e.newValue) return location.reload(); if (e.key===KEY) { if (demo) setDemo(false); try { S = clean(JSON.parse(e.newValue)); } catch(_) {} swapIn(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); } });
 let shownDay = today(); document.addEventListener("visibilitychange",()=>{ if (!document.hidden && today()!==shownDay) { shownDay = today(); render(); } });
 
 useIcons(S.style.i); buildPrint(); go();
-if (!S.asked) { if (S.name || Object.keys(S.days).length) { S.asked = true; save(); } else openWizard(false); }
+if (!S.asked) { if (S.name || Object.keys(S.days).length) { S.asked = true; save(); render(); } }
+$("#hcard").innerHTML = cardSvg({...myCard("track"),name:"Your name",n:2},0);
 startCloud();
 if ("serviceWorker" in navigator && /^http/.test(location.protocol)) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));      // opens without internet
 </script>
