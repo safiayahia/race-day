@@ -1,6 +1,6 @@
 /* Lets the app open with no internet. Online, it always asks for the newest version first. */
-const PAGES = "r21-app-15", SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
-const FILES = ["./","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable.png","apple-touch-icon.png"];
+const PAGES = "r21-app-16", SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
+const FILES = ["./","manifest.webmanifest","sun-192.png","sun-512.png","sun-maskable.png","sun-touch.png"];
 
 self.addEventListener("install",e => e.waitUntil(caches.open(PAGES).then(c => c.addAll(FILES.map(f => new Request(f,{cache:"no-cache"})))).then(() => self.skipWaiting())));
 self.addEventListener("activate",e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("r21-") && k!==PAGES && k!==SDK).map(k => caches.delete(k)))).then(() => self.clients.claim())));
