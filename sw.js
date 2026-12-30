@@ -1,5 +1,5 @@
 /* Lets the app open with no internet. Online, it always asks for the newest version first. */
-const PAGES = "r21-app-17", SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
+const PAGES = "r21-app-18", SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
 const FILES = ["./","manifest.webmanifest","sun-192.png","sun-512.png","sun-maskable.png","sun-touch.png"];
 
 self.addEventListener("install",e => e.waitUntil(caches.open(PAGES).then(c => c.addAll(FILES.map(f => new Request(f,{cache:"no-cache"})))).then(() => self.skipWaiting())));
@@ -22,4 +22,5 @@ self.addEventListener("fetch",e => {
   if (q.mode==="navigate" && (path===PAGE || path===PAGE+"index.html")) e.respondWith(openPage(e));
   else if (own && FILES.slice(1).some(f => path===PAGE+f)) e.respondWith(savedFirst(q,PAGES));
   else if (u.origin==="https://www.gstatic.com" && u.pathname.startsWith("/firebasejs/")) e.respondWith(savedFirst(q,SDK));      // sign-in code only, never anyone's data
+  else if (/^https:\/\/fonts\.g(oogleapis\.com\/css2\?family=Baloo\+Bhaijaan|static\.com\/s\/baloobhaijaan2\/)/.test(u.href)) e.respondWith(savedFirst(q,SDK));      // the Arabic font
 });
