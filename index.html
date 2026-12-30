@@ -243,7 +243,10 @@ label.f,.flabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px
 .runform .seg button{display:grid;place-items:center;border:2px solid var(--line);background:var(--panel);border-radius:16px;min-height:52px;padding:6px;font-weight:700;font-size:14.5px}.runform .seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn);border-color:var(--text)}
 .runform .two2{grid-template-columns:1fr 1fr}.runform .t2{grid-template-columns:1fr 1fr}.runform .fi{font-size:26px;line-height:1.25}.rhint{font-weight:700}
 .coach{margin-bottom:20px;border:3px solid var(--btn)}.a-week.stack{align-content:start}
-#coach{width:min(520px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:30px;overflow:auto;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#coach[open]{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#coach h2{outline:0}#coach .x{background:var(--panel2)}#coach small{color:var(--soft);font-weight:600}#coach .ex b{white-space:normal;text-align:right}
+#timer{width:100%;height:100dvh;max-width:100%;max-height:none;margin:0;overflow:auto;background:var(--panel);color:var(--text)}#timer[data-k=run]{background:var(--btn);color:var(--on-btn)}#timer[data-k=walk]{background:var(--easy);color:var(--on-easy)}
+ #timer .tm{min-height:100%;box-sizing:border-box;max-width:520px;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}#timer h2{font-size:clamp(36px,11vw,60px);outline:0}#timer .big{font:var(--dw) clamp(88px,31vw,170px)/1 var(--display);font-variant-numeric:tabular-nums;direction:ltr}
+ #timer p{font-weight:700;font-size:18px}#timer p.sm{font-size:15px}#timer .tmb{display:grid;gap:14px;margin-top:8px}#timer .tmb .btn{min-height:64px;font-size:20px;background:var(--panel2);color:var(--text)}#timer .tmb .btn.main{min-height:80px;font-size:26px;background:var(--text);color:var(--bg)}
+ #coach{width:min(520px,100%);max-width:100%;max-height:100dvh;margin:auto;border-radius:30px;overflow:auto;padding:18px 20px calc(20px + env(safe-area-inset-bottom))}#coach[open]{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#coach h2{outline:0}#coach .x{background:var(--panel2)}#coach small{color:var(--soft);font-weight:600}#coach .ex b{white-space:normal;text-align:right}
 .faq{display:grid;gap:10px}.faq summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"+";font:var(--dw) 20px var(--display);color:var(--hi);width:.8em}.faq [open] summary::before{content:"–"}.faq .card{padding:8px 18px}.faq p{padding:0 0 12px;max-width:62ch}
 
 /* ---------- my card ---------- */
@@ -556,6 +559,7 @@ html.arwait body{visibility:hidden}
 <dialog id="wiz" aria-labelledby="z-h"></dialog>
 <dialog id="acct" aria-labelledby="a-h"></dialog>
 <dialog id="coach" aria-labelledby="coach-h"></dialog>
+<dialog id="timer" aria-labelledby="tm-h"></dialog>
 <dialog id="maker" aria-label="Who made this app"></dialog>
 <dialog id="cardbox" aria-labelledby="bx-h"></dialog>
 <svg id="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
@@ -754,6 +758,35 @@ An easy walk is fine.|لا بأس بمشي خفيف.
 Rest.|راحة.
 Keep your legs fresh for the big day.|أرح ساقيك ليومك الكبير.
 15 min easy warm-up, 5 km hard but even, 10 min easy cool-down.|إحماء خفيف 15 دقيقة، ثم 5 كم بجهد صعب وثابت، ثم تهدئة 10 دقائق.
+Start run/walk timer|ابدأ مؤقت الجري والمشي
+Continue run/walk timer|أكمل مؤقت الجري والمشي
+Get ready|استعد
+Run now|اجرِ الآن
+Walk now|امشِ الآن
+Paused|متوقف مؤقتًا
+Next: run # min|التالي: جري # د
+Next: walk # min|التالي: مشي # د
+Round #|الجولة #
+Pause|إيقاف مؤقت
+Resume|استئناف
+Finish|إنهاء
+Turn sound off|إيقاف الصوت
+Turn sound on|تشغيل الصوت
+I'll keep your screen on.|سأُبقي شاشتك مضاءة.
+Keep this screen open.|أبقِ هذه الشاشة مفتوحة.
+The beeps can stop if your phone locks.|قد تتوقف الصافرات إذا قُفل هاتفك.
+All done?|هل انتهيت؟
+Running and walking both count.|الجري والمشي كلاهما يُحسب.
+Save this run|احفظ هذا الجري
+Keep going|واصل
+Continue later|أكمل لاحقًا
+Delete this time|احذف هذا الزمن
+How does the run/walk timer work?|كيف يعمل مؤقت الجري والمشي؟
+Open a run/walk day and tap the timer button.|افتح يوم جري ومشي واضغط على زر المؤقت.
+It beeps when it's time to run or walk.|يصدر صافرة عندما يحين وقت الجري أو المشي.
+Keep the screen open, because the beeps can stop when a phone locks.|أبقِ الشاشة مفتوحة، لأن الصافرات قد تتوقف عند قفل الهاتف.
+No beeps?|لا تسمع الصافرات؟
+Turn up the volume and turn off silent mode.|ارفع الصوت وأوقف الوضع الصامت.
 10 min easy warm-up, 5 km hard but even, 5 min easy cool-down.|إحماء خفيف 10 دقائق، ثم 5 كم بجهد صعب وثابت، ثم تهدئة 5 دقائق.
 Aim for around #.|حاول إنهاءها في حوالي #.
 Then log your 5 km time, and your prediction updates.|ثم سجّل زمن الـ5 كم، وسيتحدّث توقعك.
@@ -2432,6 +2465,7 @@ function hero(d,kick,p,withLog){
 function logPanel(d,p){
   const l = log(d.date), rest = !isTraining(d), done = l.status==="done", id = k => `${p}-${k}`;
   return `<div class="log">
+    ${!done&&rwOf(d)?`<button class="btn pink" id="${id("timer")}" data-act="timer" data-d="${d.date}">${ic("trial")} ${tmSaved(d.date)?"Continue run/walk timer":"Start run/walk timer"}</button>`:""}
     <button class="done" id="${id("done")}" data-act="status" data-v="done" data-d="${d.date}" aria-pressed="${done}">${done?(rest?"Rested ✓":"Done ✓")+"<small>Tap to undo</small>":rest?"I rested":"Done!"}</button>
     ${done&&d.km?runPanel(d,id):""}
     ${rest||(done&&d.km)?"":`<div class="two">
@@ -2628,6 +2662,66 @@ function saveRun(date){
   const after = fitness(), a = after.p5 && finishRange(after.p5), b = before.p5 && finishRange(before.p5), counts = s && !["tempo","intervals"].includes(d.type) && k>=2;
   toast(!counts || !a ? "Run saved." : !b ? `Run saved. Predicted finish: ${rangeText(a)}.` : Math.abs(a[0]-b[0])<10 ? "Run saved. Your prediction is holding steady." : `Run saved. Predicted finish is now ${rangeText(a)}.`,4200);
 }
+/* ===================== the run/walk timer =====================
+   Works from the clock, not by counting ticks, so it's still right after the phone was busy or asleep. The time so far is kept on this device in case the page closes. */
+let TM = null, tmTick, tmAudio = null, tmLock = null;
+const TMKEY = KEY+"-timer", TMREADY = 5000;
+const rwOf = d => { const m = d.km && d.type!=="race" && String(d.details).match(/Run (\d+) min, walk (\d+) min/); return m && +m[1] && +m[2] ? [+m[1],+m[2]] : null; };
+const tmSaved = date => { try { const x = JSON.parse(localStorage.getItem(TMKEY)); return x?.date===date && x.ms>0 && x.ms<6*36e5 && Date.now()-x.at<6*36e5 ? x.ms : 0; } catch(e) { return 0; } };
+const tmMs = () => TM.base+(TM.on ? Date.now()-TM.on : 0);
+function tmAt(ms,[r,w]){                       // where in the run/walk pattern we are after this many milliseconds
+  if (ms<0) return {k:"ready",left:Math.ceil(-ms/1000),round:1}; const s = ms/1000, all = (r+w)*60, q = s%all, run = q<r*60;
+  return {k:run?"run":"walk",left:Math.ceil((run?r*60:all)-q),round:Math.floor(s/all)+1};
+}
+function tmBeep(k){                            // run: two rising beeps, walk: one long low one, tick: a short one for the last 3 seconds
+  if (k!=="tick") try { navigator.vibrate?.(k==="run" ? [200,100,200] : [600]); } catch(e) {}
+  if (!tmAudio || TM?.mute) return; try { tmAudio.resume?.(); } catch(e) {}
+  for (const [hz,at,len] of {run:[[660,0,.16],[990,.2,.34]],walk:[[440,0,.7]],tick:[[780,0,.07]]}[k]) { const o = tmAudio.createOscillator(), g = tmAudio.createGain(), s = tmAudio.currentTime+at;
+    o.frequency.value = hz; g.gain.setValueAtTime(.0001,s); g.gain.exponentialRampToValueAtTime(.6,s+.02); g.gain.setValueAtTime(.6,s+len-.03); g.gain.exponentialRampToValueAtTime(.0001,s+len); o.connect(g).connect(tmAudio.destination); o.start(s); o.stop(s+len+.02); }
+}
+async function tmAwake(on){                    // asks the phone not to lock while the timer runs
+  try { if (!on) { const l = tmLock; tmLock = null; await l?.release(); } else if (!tmLock && navigator.wakeLock) { const l = await navigator.wakeLock.request("screen"); if (!TM?.on || tmLock) return l.release(); tmLock = l; l.addEventListener("release",()=>{ if (tmLock===l) tmLock = null; tmNote(); }); } } catch(e) {}
+  tmNote();
+}
+const tmNoteText = () => tmLock ? "I'll keep your screen on." : "Keep this screen open. The beeps can stop if your phone locks.";
+function tmNote(){ const e = $("#tm-note"); if (e && e.textContent!==tmNoteText()) e.textContent = tmNoteText(); }
+function tmKeep(){ if (demo || !TM || tmMs()<=0) return; try { localStorage.setItem(TMKEY,JSON.stringify({date:TM.date,ms:Math.round(tmMs()),at:Date.now()})); } catch(e) {} }
+function openTimer(date){
+  const d = DAY[date], rw = d && rwOf(d); if (!rw) return; const old = tmSaved(date);
+  try { tmAudio ??= new (window.AudioContext||window.webkitAudioContext)(); tmAudio.resume(); } catch(e) {}      // phones only allow sound after a tap
+  TM = {date,rw,base:old||-TMREADY,on:old?0:Date.now(),ask:false,mute:false,k:"",left:-1,kept:0};
+  tmDraw(); if (!$("#timer").open) $("#timer").showModal(); $("#tm-main")?.focus(); clearInterval(tmTick); tmTick = setInterval(tmStep,200); if (TM.on) tmAwake(true);
+}
+function tmStep(){
+  if (!TM?.on) return; const ms = tmMs(), a = tmAt(ms,TM.rw), was = TM.k;
+  if (a.k!==was) { TM.k = a.k; TM.left = a.left; tmBeep(a.k); tmDraw(document.activeElement?.id); }
+  else if (a.left!==TM.left) { TM.left = a.left; if (a.left<=3) tmBeep("tick"); $("#tm-left").textContent = mmss(a.left); $("#tm-total").textContent = hms(Math.max(0,Math.floor(ms/1000))); }
+  if (Date.now()-TM.kept>5000) { TM.kept = Date.now(); tmKeep(); }
+}
+function tmDraw(focus){
+  const ms = tmMs(), a = tmAt(ms,TM.rw), [r,w] = TM.rw, box = $("#timer"), total = hms(Math.max(0,Math.floor(ms/1000))), b = (id,act,label,main) => `<button type="button" class="btn ${main?"main":""}" id="${id}" data-act="${act}">${label}</button>`;
+  TM.k = a.k; TM.left = a.left; box.dataset.k = TM.on && !TM.ask ? a.k : "paused";
+  box.innerHTML = TM.ask ? `<div class="tm"><h2 id="tm-h" tabindex="-1">All done?</h2><div class="big" id="tm-total" style="font-size:clamp(60px,20vw,110px)">${total}</div><p>Running and walking both count.</p><div class="tmb">${b("tm-main","tmsave","Save this run",true)}${b("tm-back","tmback","Keep going")}${b("tm-later","tmlater","Continue later")}${b("tm-drop","tmdrop","Delete this time")}</div></div>`
+    : `<div class="tm"><h2 id="tm-h" tabindex="-1" role="status">${!TM.on?"Paused":a.k==="ready"?"Get ready":a.k==="run"?"Run now":"Walk now"}</h2><div class="big" id="tm-left" role="timer">${mmss(a.left)}</div>
+      <p>${a.k==="run"?`Next: walk ${w} min`:`Next: run ${r} min`}</p><p><span>Round ${a.round}</span> · <span>Total time</span> <b id="tm-total" dir="ltr">${total}</b></p>
+      <div class="tmb">${b("tm-main","tmpause",TM.on?"Pause":"Resume",true)}${b("tm-fin","tmfinish","Finish")}${b("tm-snd","tmsound",TM.mute?"Turn sound on":"Turn sound off")}</div><p class="sm" id="tm-note">${tmNoteText()}</p></div>`;
+  if (focus) (document.getElementById(focus)||$("#tm-main"))?.focus({preventScroll:true});
+}
+function tmHold(){ if (TM.on) { TM.base = tmMs(); TM.on = 0; } tmKeep(); tmAwake(false); }
+function tmGo(){ TM.on = Date.now(); try { tmAudio?.resume(); } catch(e) {} tmAwake(true); }
+function tmPause(){ TM.on ? tmHold() : tmGo(); tmDraw("tm-main"); }
+function tmAsk(on){ if (on && tmMs()<=0) return tmClose(true); if (on) { TM.was = !!TM.on; tmHold(); } else if (TM.was) tmGo(); TM.ask = on; tmDraw("tm-main"); }
+function tmClose(drop){ clearInterval(tmTick); if (TM) { tmHold(); if (drop) try { localStorage.removeItem(TMKEY); } catch(e) {} } TM = null; if ($("#timer").open) $("#timer").close(); render(); }
+function tmSave(){                             // ticks the day and fills in the time. The person still checks the distance and how it felt
+  const {date} = TM, s = Math.floor(tmMs()/1000), d = DAY[date]; tmClose(true); if (!d) return;
+  Object.assign(formOf(d),{by:"time",h:Math.floor(s/3600)||"",m:Math.floor(s/60)%60,s:s%60,open:true,err:""});
+  if (log(date).status!=="done") setStatus(date,"done"); else render();
+  document.querySelector(`${$("#sheet").open?"#sheet":"#main"} .runform`)?.scrollIntoView({block:"center"});
+}
+$("#timer").addEventListener("cancel",e => { e.preventDefault(); if (!TM) return; TM.ask ? tmAsk(false) : tmAsk(true); });
+$("#timer").addEventListener("close",() => { if (TM) tmClose(); });      // closed some other way: the time is kept
+document.addEventListener("visibilitychange",() => { if (!TM) return; if (document.hidden) return tmKeep(); if (TM.on) { try { tmAudio?.resume(); } catch(e) {} tmAwake(true); tmStep(); } });
+addEventListener("pagehide",() => tmKeep());
 /* One short tip, picked from how the run went compared with the plan. */
 function tipFor(d){
   const r = runOf(d.date), f = fitness(), q = INFO.pc || (f.p5 ? pacesFor({...(INFO.p||{goal:"half",cur:20}),rt:{d:5,s:f.p5*5}}) : null), pace = r.s ? r.s/r.d : 0, plan = d.type==="trial"||d.type==="race" ? r.d : d.km, pick = a => a[dnum(d.date)%a.length];
@@ -2648,6 +2742,7 @@ function tipFor(d){
 /* ===================== help ===================== */
 const HELP = [
   ["How do I log a run?","Open the day, tap Done, then type your distance and either your total time or your average pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later."],
+  ["How does the run/walk timer work?","Open a run/walk day and tap the timer button. It beeps when it's time to run or walk. Keep the screen open, because the beeps can stop when a phone locks. No beeps? Turn up the volume and turn off silent mode."],
   ["What do easy, okay and hard mean?","Easy: you could chat in full sentences. Okay: you could say a sentence or two. Hard: only a few words. Be honest, it's what makes the prediction and the plan fit you."],
   ["How does the predicted time work?","Each timed run shows roughly what you could race today, based on its pace and how hard it felt. The last 6 weeks count, newer runs count more, and a 5K time trial counts most. Speed sessions are left out, because rests and warm-ups change the average. It's an estimate. Heat, hills and a bad night can easily change it by a few minutes, and marathon times are the hardest to predict."],
   ["My prediction got slower. Is that bad?","Usually not. One slow day moves it only a little, and slow easy runs barely count against you. Look at where it goes over a few weeks."],
@@ -3638,6 +3733,7 @@ const ACT = {
   maker:()=>showMaker(), makerclose:()=>$("#maker").close(),
   pwshow:()=>pwShow(), signin:()=>openAcct("in"), signup:()=>openAcct("up"), delacct:()=>openAcct("del"), amode:b=>{ A.email = $("#a-email")?.value.trim()||A.email; openAcct(b.dataset.v); }, aclose:()=>choose?answer(null):$("#acct").close(),
   agoogle:()=>authTry(async()=>{ await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()); signedIn(); }), achoose:b=>answer(b.dataset.v), syncnow:()=>sync(), signout:()=>signOutHere(),
+  timer:b=>openTimer(b.dataset.d), tmpause:()=>tmPause(), tmfinish:()=>tmAsk(true), tmback:()=>tmAsk(false), tmsound:()=>{ TM.mute = !TM.mute; tmDraw("tm-snd"); if (!TM.mute) tmBeep("tick"); }, tmsave:()=>tmSave(), tmdrop:()=>tmClose(true), tmlater:()=>tmClose(),
   pv:()=>printView(true), pvoff:()=>printView(false), print:()=>window.print(),
   look:()=>lookAround(), lookoff:()=>lookDone(),
   skipto:(b,e)=>{ e.preventDefault(); $("#main").focus(); }
