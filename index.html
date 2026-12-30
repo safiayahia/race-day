@@ -812,7 +812,9 @@ function generate(p,fit){                      // fit = paces from logged runs. 
         Q = {type:"intervals",title:`Intervals ${reps}×${m} m`,line2:t?`${t} each, ${rest} jog`:`Hard, ${rest} jog`,details:`${wu}. ${reps} × ${m} m ${t?`in about ${t} each`:"at a hard but even effort"}, with a ${rest==="90 s"?"90 second":"2 minute"} easy jog between. ${cd[0].toUpperCase()+cd.slice(1)}. About ${km} km in total.`,km,short:`${reps}×${m}`}; }
       if (Q.km>V*.45 || Q.km>L+1.5 || Q.km+L+(p.runs-2)*3>V*1.1) Q = null; else qn++;
     }
-    const nE = p.runs-1-(Q?1:0), low = beginner||V/p.runs<4?2:3, eKm = nE ? half(clamp((V-L-(Q?Q.km:0))/nE,Math.min(low,Math.max(2,L)),Math.max(2,Math.min(14,L*.85)))) : 0, lKm = Math.max(2,half(L)); let first = true; if (kind!=="race") act = Math.max(act,lKm+nE*eKm+(Q?Q.km:0));
+    let nE = p.runs-1-(Q?1:0), low = beginner||V/p.runs<4?2:3, eKm = nE ? half(clamp((V-L-(Q?Q.km:0))/nE,Math.min(low,Math.max(2,L)),Math.max(2,Math.min(14,L*.85)))) : 0, lKm = Math.max(2,half(L)); let first = true;
+    while (nE && eKm>2 && lKm+nE*eKm+(Q?Q.km:0)>Math.max(act*1.2,act+3)) eKm -= .5;      // rounding up short runs must not make a week jump
+    if (kind!=="race") act = Math.max(act,lKm+nE*eKm+(Q?Q.km:0));
     for (let i=0; i<7; i++) {
       const date = addDays(p.start,(w-1)*7+i), to = daysBetween(date,p.race), fast = fasting(date), light = ram||fast, l2 = fast ? "After iftar" : null; let role = map[i], d;
       const rest = (line2,details) => ({type:"rest",title:"Rest",line2,details,km:0,gym:null});
@@ -1301,7 +1303,7 @@ V.today = () => {
     <section class="a-top" aria-label="Countdown and phase">
       <div class="bib"><div class="who">${esc(S.name||"Runner")}</div><div class="num">${left>0?left:left===0?"GO!":ic("medal")}</div>
         <div class="cap">${left>0?`${left===1?"day":"days"} to ${INFO.event}`:left===0?`It's ${INFO.event}!`:INFO.event==="race day"?"Race complete":"You did it"}<br>${nice(RACE)} ${RACE.slice(0,4)}</div></div>
-      <div class="side">${phaseBadge(t)}${moonBadge(t)}
+      <div class="side">${phase(t)[0]==="ramadan"?"":phaseBadge(t)}${moonBadge(t)}
         <p class="streak"><b>${st}</b>${st?`${ic("tempo")}<br>${st===1?"workout":"workouts"} in a row`:"<br>Your streak starts with one"}</p></div>
     </section>
     <div class="a-main"><section aria-label="${now?"Today's workout":"Next workout"}">${demo?"":suggestCard()}${
@@ -1395,13 +1397,14 @@ V.paces = () => {
 
 const gymTabs = () => ["A","U","B","F"].filter(k => PLAN.some(d => d.gym && GYM[d.gym].tab===k)), tabName = k => ({A:"Lower A",U:"Upper",B:"Lower B",F:"Full body"})[k];
 const gymDays = tab => PLAN.filter(d => d.gym && GYM[d.gym].tab===tab);
+function nextGym(){ const l = PLAN.filter(d => d.gym), t = today(); return l.find(d=>d.date>=t) || l[l.length-1]; }      // today's gym day, or the next one
 function pickGym(tab){ const l = gymDays(tab), t = today(), mon = monday(t);
   return (l.find(d=>d.date===t) || l.find(d=>d.date>=mon && !isDone(d)) || l.filter(d=>d.date<=t).pop() || l[0]).date; }
 function lastWeight(name,before){
   for (const d of PLAN.filter(d=>d.gym&&d.date<before).reverse()) { const i = GYM[d.gym].list.findIndex(e=>e.n===name), w = S.gym[d.date]?.[i]?.w; if (i>=0&&w!=null) return w; } return null; }
 V.gym = () => {
   const tabs = gymTabs(); if (!tabs.length) return `<div class="head"><h1>Gym</h1></div><section class="card set-card"><h2>No gym in your plan</h2><p>You chose only running. If you change your mind, you can add gym days in Settings.</p><div class="row"><button class="btn lime" id="g-add" data-act="wizedit">Change my answers</button></div></section>`;
-  if (!tabs.includes(gymTab)) gymTab = tabs[0];
+  if (!tabs.includes(gymTab)) { const n = nextGym(); gymTab = GYM[n.gym].tab; gymDate = n.date; }
   const l = gymDays(gymTab); if (!l.some(d=>d.date===gymDate)) gymDate = pickGym(gymTab);
   const d = DAY[gymDate], i = l.indexOf(d), g = GYM[d.gym], isLower = GYM[d.gym].tab==="B";
   return `<div class="head"><h1>Gym</h1><p class="lede">Warm up for 5 to 10 min: bike, leg swings, glute bridges.</p></div>
@@ -2257,7 +2260,7 @@ $("#wiz").addEventListener("close",()=>{ if (S.asked) render(); });
 addEventListener("hashchange",go);
 let rs; addEventListener("resize",()=>{ clearTimeout(rs); rs = setTimeout(()=>{ if (!noPlan()) { if (view==="road") drawRoad(); if (view==="today") balanceToday(); if (view==="card") cardTo(cardAt); } fitPrint(); },120); });
 addEventListener("storage",e=>{ if (e.key===KEY && !e.newValue) return location.reload(); if (e.key===KEY) { if (demo) setDemo(false); try { S = clean(JSON.parse(e.newValue)); } catch(_) {} swapIn(); applyStyle(S.style); useIcons(S.style.i); buildPrint(); render(); } });
-let shownDay = today(); document.addEventListener("visibilitychange",()=>{ if (!document.hidden && today()!==shownDay) { shownDay = today(); render(); } });
+let shownDay = today(); document.addEventListener("visibilitychange",()=>{ if (!document.hidden && today()!==shownDay) { shownDay = today(); gymTab = null; gymDate = null; render(); } });
 
 useIcons(S.style.i); buildPrint(); go();
 if (!S.asked) { if (S.name || Object.keys(S.days).length) { S.asked = true; save(); render(); } }
