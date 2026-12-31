@@ -182,7 +182,8 @@ label.f,.flabel{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px
 
 /* ---------- today ---------- */
 .today{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "main" "week"}
-.a-top{grid-area:top;display:grid;grid-template-columns:1.12fr 1fr;gap:14px;align-items:center}
+.head h1{overflow-wrap:anywhere}
+.a-top{grid-area:top;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px;align-items:center}
 .a-main{grid-area:main;min-width:0}.a-week{grid-area:week;align-self:start}
 @media(min-width:860px){.today{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"main top" "main week";grid-template-rows:auto 1fr;gap:26px}}
 .bib{position:relative;background:#fffaf2;color:#050505;border-radius:12px;text-align:center;transform:rotate(-2.5deg);box-shadow:var(--shadow);overflow:hidden;padding-bottom:9px}
@@ -3869,7 +3870,7 @@ function openWizard(edit){
 const zNum = v => v==="" || v==null ? NaN : Number(String(v).replace(",","."));
 const zTime = (h,m,s) => (zNum(h)||0)*3600+(zNum(m)||0)*60+(zNum(s)||0);
 function zProfile(){                          // the answers so far as a profile, or null
-  const cur = zNum(Z.cur), days = [...Z.days].sort((a,b)=>a-b), rt = Z.rd ? {d:Z.rd,s:zTime(Z.rh,Z.rm,Z.rs)} : null, tg = Z.booked ? zTime(Z.th,Z.tm,0) : 0;
+  const cur = zNum(Z.cur), days = [...Z.days].sort((a,b)=>a-b), rt = Z.rd ? {d:Z.rd,s:zTime(Z.rh,Z.rm,Z.rs)} : null, tg = Z.booked && Z.goal!=="fit" ? zTime(Z.th,Z.tm,0) : 0;
   let start = Z.start, race = Z.booked ? Z.race : addDays(start,(Z.weeks-1)*7+(Z.long??5)); if (!race) return null;
   if (weeksTo({start,race})>MAXWEEKS) start = addDays(monday(race),-7*(MAXWEEKS-1));
   return cleanProfile({v:2,goal:Z.goal,race,booked:Z.booked,start,cur,longest:zNum(Z.longest),rt,days,long:Z.long,runs:Z.mode==="both"?Z.runs:days.length,kit:Z.kit,target:tg||null,gentle:Z.soft,ram:Z.ram});
@@ -3886,7 +3887,7 @@ function zCheck(){                            // what still needs fixing on this
     if (Z.rd) { const t = zTime(Z.rh,Z.rm,Z.rs), k = t/Z.rd; if (!t) return "Add your race time, or choose \"No time\"."; if (k<165||k>780) return `That's ${mmss(k)} per km, which doesn't look right. Check the hours, minutes and seconds.`; } }
   if (s==="days") { if (n<2) return "Pick at least 2 days."; if (n>6) return "Keep at least one rest day. That's when you get stronger."; if (!Z.days.includes(Z.long)) return "Pick a day for your long run."; }
   if (s==="type") { if (Z.mode==="run" && n>m) return `With your current running, ${m} running days is the safe maximum. Add gym, or go back and pick fewer days.`; if (Z.mode==="both" && n<3) return "Running plus gym needs at least 3 training days. Go back and add one."; }
-  if (s==="extra") { if (Z.booked && zTime(Z.th,Z.tm,0)) { const k = zTime(Z.th,Z.tm,0)/GOALS[Z.goal].d; if (k<165||k>780) return "That goal time doesn't look right. Check the hours and minutes."; }
+  if (s==="extra") { if (Z.booked && Z.goal!=="fit" && zTime(Z.th,Z.tm,0)) { const k = zTime(Z.th,Z.tm,0)/GOALS[Z.goal].d; if (k<165||k>780) return "That goal time doesn't look right. Check the hours and minutes."; }
     if (Z.health===null) return "Answer the health question first. It keeps your plan safe."; if (Z.health && !Z.ack) return "Please check with a doctor or physio first, then tick the box."; }
   return "";
 }
@@ -3965,7 +3966,7 @@ const CLOUD = {"apiKey":"AIzaSyBNghnMOtb9G_ttC9ppSKGmYdGmHRJo4Lc","authDomain":"
 const GOOGLE = false;                         // Google sign-in is off for now: it would show the owner's email address
 const SDK = "https://www.gstatic.com/firebasejs/13.5.1/", SYNC = KEY+"-sync";
 let fb = null, fbLoad = null, user = null, authKnown = false, syncing = false, again = false, leaving = false, syncT, lastSync = 0, cloudMsg = "", askDel = false;
-let gateT, netFail = false;
+let gateT, netFail = false, toldOnce = false;
 /* Everyone needs an account to use the app. Without internet, or if the sign-in service is down, nobody gets locked out. */
 const needAcct = () => !!CLOUD && !demo && S.asked && authKnown && !user && !fb?.auth.currentUser && !leaving && !netFail && navigator.onLine!==false;
 function gateSoon(ms=0){ clearTimeout(gateT); gateT = setTimeout(gate,ms); }
@@ -4038,7 +4039,7 @@ async function sync(){
   } catch(e) {
     if (e?.code==="gone") { localStorage.removeItem(SYNC); cloudMsg = ""; await fb.signOut(fb.auth); toast("This account's data was deleted, so I signed you out. Everything on this device is still here."); }
     else cloudMsg = e?.code==="too-big" ? "Your notes are too long to save online. They're safe on this device." : e?.code==="unreadable" ? "Your account's saved data couldn't be read, so I left it alone. Nothing on this device changed." : navigator.onLine===false || /unavailable|network|fetch/i.test((e?.code||"")+(e?.message||"")) ? "You're offline. Your changes are safe here and will be saved online later." : "Couldn't save online just now. Your changes are safe on this device.";
-  } finally { syncing = false; if (user) refreshAccount(); if (again) cloudSoon(5000); }
+  } finally { syncing = false; if (!okay && user && !leaving && !meta() && localNow().asked && cloudMsg && cloudMsg!=="Saving…") { if (!toldOnce) { toldOnce = true; toast(cloudMsg,6000); } cloudSoon(15000); } if (user) refreshAccount(); if (again) cloudSoon(5000); }
   if (okay && meta() && !same({...localNow(),asked:0},{...meta().base,asked:0})) cloudSoon();
   return okay;
 }
