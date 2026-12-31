@@ -3001,7 +3001,7 @@ function tipFor(d){
 }
 
 /* ===================== help ===================== */
-const PUSHED = false;            // true once PUSH_ID is filled in
+const PUSHED = true;            // true once PUSH_ID is filled in
 const HELP = [
   ["How do I log a run?","Open the day, tap Done, then type your distance and either your total time or your average pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later."],
   ["How does the run/walk timer work?","Open a run/walk day and tap the timer button. It beeps when it's time to run or walk. Keep the screen open, because the beeps can stop when a phone locks. No beeps? Turn up the volume and turn off silent mode."],
@@ -4139,7 +4139,7 @@ function startCloud(){
    Optional notifications, sent by OneSignal. Nothing from OneSignal is loaded until someone turns reminders on, on that phone.
    This device keeps the next 5 reminders in OneSignal's tags: a1 to a5 are the times in UTC (2027012003), w holds the texts (2027012003=text;…).
    .github/workflows/reminders.yml sends them. So reminders stop by themselves 5 workouts after the app was last opened. */
-const PUSH_ID = "";                           // OneSignal App ID. It isn't secret. Empty = the reminders card stays hidden
+const PUSH_ID = "3b514efb-8529-4330-bc68-27ea12d7236f";                           // OneSignal App ID. It isn't secret. Empty = the reminders card stays hidden
 const REMKEY = KEY+"-remind", REMHOURS = [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
 let osP = null, remBusy = false, remT, remErr = "";
 const remGet = () => { const r = readLS(REMKEY); return isObj(r) ? r : {}; };                      // {on:1, h: hour, sent: last tags} or {off:1} when turning off still has to reach OneSignal
