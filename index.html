@@ -2058,6 +2058,7 @@ Turn on reminders|شغّل التذكيرات
 Turning on…|جارٍ التشغيل…
 That didn't work. Check your internet, turn off any ad blocker, then try again.|لم ينجح ذلك. تأكد من الإنترنت وأوقف أي مانع إعلانات، ثم حاول مجددًا.
 If you turn this on, the name you typed, your next 5 workouts and basic details about your phone (like its language, time zone and country) go to OneSignal, the service that sends the messages. Nothing goes there while reminders are off.|إذا شغّلتها، يُرسل الاسم الذي كتبته وتمارينك الـ5 القادمة وتفاصيل بسيطة عن هاتفك (مثل اللغة والمنطقة الزمنية والبلد) إلى OneSignal، الخدمة التي ترسل الرسائل. ولا يُرسل إليها شيء ما دامت التذكيرات متوقفة.
+Next message: {d}|الرسالة القادمة: {d}
 Reminders are on.|التذكيرات تعمل الآن.
 Can it remind me to train?|هل يمكن أن يذكّرني بالتمرين؟
 Yes. Go to Settings, then Reminders, and pick a time. On iPhone, add the app to your Home Screen first.|نعم. اذهب إلى الإعدادات ثم التذكيرات واختر الوقت. على iPhone، أضف التطبيق إلى الشاشة الرئيسية أولًا.
@@ -4149,18 +4150,18 @@ const canPush = () => "Notification" in window && "serviceWorker" in navigator &
 const onApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 const remWord = (s,n) => String(s).replace(/[;={}<>"%\u2066-\u2069]/g," ").replace(/\s+/g," ").trim().slice(0,n);
 function remText(s){                           // what the reminder for this day says, or "" for no reminder
-  const own = w => w.k==="run" ? `My run ${r1(w.km)} km` : OWNK[w.k][2], d = DAY[s], ar = LANG==="ar", say = x => arabic?.tr(x) ?? x, name = remWord(S.name,24); let what = "";
-  if (d && isTraining(d) && (d.mine || needed(d))) { if (!log(s).status) { if (d.type==="race") return (name?name+(ar?"، ":", "):"")+(ar?"اليوم يومك الكبير! بالتوفيق!":name?"it's your big day! Good luck!":"It's your big day! Good luck!"); what = d.mine ? own(S.mine[d.mine]) : titleOf(d); } }
+  const own = w => w.k==="run" ? `My run ${r1(w.km)} km` : OWNK[w.k][2], d = DAY[s], ar = LANG==="ar", say = x => arabic?.tr(x) ?? x, name = remWord(S.name,24); let what = "", maybe = false;
+  if (d && isTraining(d) && (d.mine || moon(s)!=="eid")) { if (!log(s).status) { if (d.type==="race") return (name?name+(ar?"، ":", "):"")+(ar?"اليوم يومك الكبير! بالتوفيق!":name?"it's your big day! Good luck!":"It's your big day! Good luck!"); what = d.mine ? own(S.mine[d.mine]) : titleOf(d); maybe = d.optional && !d.mine; } }
   if (!what) { const e = extrasOn(s).find(([,w]) => !w.done); if (e) what = own(e[1]); }
   if (!what) return "";
-  what = remWord(say(what),70); return ar ? `${name?name+"، ":""}تمرين اليوم: ${what}` : `${name?name+", today":"Today"}: ${what}`;
+  what = remWord(say(what),70)+(maybe?(ar?" (اختياري)":" (optional)"):""); return ar ? `${name?name+"، ":""}تمرين اليوم: ${what}` : `${name?name+", today":"Today"}: ${what}`;
 }
 function remList(h){
   const out = []; if (demo || !S.asked || noPlan()) return out; const t = today(), now = Date.now();
-  for (let i=0; i<=60 && out.length<5; i++) { const s = addDays(t,i), [y,m,d] = s.split("-").map(Number), at = new Date(y,m-1,d,h); if (at<=now) continue; const x = remText(s); if (x) out.push([at.toISOString().slice(0,13).replace(/\D/g,""),x]); }
+  for (let i=0; i<=60 && out.length<5; i++) { const s = addDays(t,i), [y,m,d] = s.split("-").map(Number), at = new Date(y,m-1,d,h); if (at<=now) continue; const x = remText(s); if (x) out.push([at.toISOString().slice(0,13).replace(/\D/g,""),x,s]); }
   return out;
 }
-function remTags(h){ const l = remList(h), o = {w:l.map(x => x.join("=")).join(";")}; for (let i=0;i<5;i++) o["a"+(i+1)] = l[i]?.[0]||""; return o; }      // an empty tag is removed
+function remTags(h){ const l = remList(h), o = {w:l.map(x => x[0]+"="+x[1]).join(";")}; for (let i=0;i<5;i++) o["a"+(i+1)] = l[i]?.[0]||""; return o; }      // an empty tag is removed
 const osLoad = () => osP ??= new Promise((ok,no) => {
   const dir = new URL("push/",PAGEDIR).pathname, s = document.createElement("script");
   (window.OneSignalDeferred = window.OneSignalDeferred||[]).push(async O => { try {
@@ -4195,7 +4196,7 @@ function remInner(){
   const hours = `<label class="f" for="rem-h">Remind me at about</label><select id="rem-h" data-f="remhour">${REMHOURS.map(h => `<option value="${h}" ${h===(r.h??5)?"selected":""}>${remHour(h)}</option>`).join("")}</select>`;
   return `<h2>Reminders</h2>`+(!canPush() ? (onApple() ? `<p>On iPhone, reminders only work from your Home Screen:</p><ol class="steps"><li>Tap the Share button, then "Add to Home Screen".</li><li>Open Race Day from the new icon and sign in.</li><li>Come back to Settings and turn reminders on.</li></ol><p>You need iOS 16.4 or newer.</p>` : `<p>This browser can't show reminders. Open the website in Chrome and try again.</p>`)
     : blocked ? `<p>Notifications are blocked for this website. Allow them in your phone or browser settings, then open this page again.</p>`
-    : r.on ? `<p>On. You get a message on the days you have a workout, and none on rest days.</p>${next?`<p translate="no" dir="auto"><b>${esc(next[1])}</b></p>`:""}${hours}<div class="row"><button class="btn" id="rem-off" data-act="remoff">Turn off reminders</button></div><p>I plan 5 workouts ahead, so open the app at least once a week.</p>`
+    : r.on ? `<p>On. You get a message on the days you have a workout, and none on rest days.</p>${next?`<p class="flabel">Next message: ${niceLong(next[2])}</p><p translate="no" dir="auto"><b>${esc(next[1])}</b></p>`:""}${hours}<div class="row"><button class="btn" id="rem-off" data-act="remoff">Turn off reminders</button></div><p>I plan 5 workouts ahead, so open the app at least once a week.</p>`
     : `<p>Get a message on this phone on the days you have a workout, like "Today: Easy 5 km". None on rest days.</p>${hours}<div class="row"><button class="btn lime" id="rem-on" data-act="remon" ${remBusy?"disabled":""}>${remBusy?"Turning on…":"Turn on reminders"}</button></div>${remErr==="failed"?`<p role="alert">That didn't work. Check your internet, turn off any ad blocker, then try again.</p>`:""}
       <p>If you turn this on, the name you typed, your next 5 workouts and basic details about your phone (like its language, time zone and country) go to OneSignal, the service that sends the messages. Nothing goes there while reminders are off.</p>`);
 }
