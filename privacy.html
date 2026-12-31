@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy note · Race Day</title>
+<meta name="description" content="What Race Day saves about you, why, and who can see it.">
+<meta name="theme-color" content="#fafaf7">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="sun-192.png">
+<script>
+/* Opens in Arabic when the app is set to Arabic (same setting as index.html). */
+try { if (localStorage.getItem("race-day-lang")==="ar") document.documentElement.classList.add("ar"); } catch(e) {}
+</script>
+<style>
+:root{--bg:#eeeee4;--panel:#fafaf7;--text:#1f2420;--soft:#545a55;--hi:#2c6e3f;--line:#d8d8cc}
+@media (prefers-color-scheme: dark){:root{--bg:#161a17;--panel:#202521;--text:#eef0ea;--soft:#b5bab3;--hi:#9ad7a8;--line:#3a403b}}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font:500 16px/1.6 Quicksand,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:20px 16px 48px}
+main{max-width:680px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+a{color:var(--hi)}
+.top a,.top button{min-height:44px;display:inline-flex;align-items:center}
+button.lang{font:inherit;font-weight:700;color:var(--hi);background:none;border:2px solid var(--line);border-radius:14px;padding:6px 14px;cursor:pointer}
+article{background:var(--panel);border-radius:26px;padding:22px 20px}
+h1{font-size:clamp(26px,7vw,38px);line-height:1.1;margin:0 0 6px}
+h2{font-size:20px;line-height:1.2;margin:26px 0 8px}
+p,ul{margin:0 0 10px}
+ul{padding-left:22px}
+li{margin-bottom:6px}
+.date{color:var(--soft);font-size:14.5px;margin-bottom:14px}
+article[lang=ar]{direction:rtl;text-align:right}
+article[lang=ar] ul{padding-left:0;padding-right:22px}
+/* With JavaScript, show one language at a time; without it, both stay visible. */
+.js article[lang=ar],.js.ar article[lang=en]{display:none}
+.js.ar article[lang=ar]{display:block}
+.js.ar .top{direction:rtl}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+<main>
+<div class="top">
+  <a href="./" id="back">← Back to Race Day</a>
+  <button type="button" class="lang" id="lang">العربية</button>
+</div>
+
+<article lang="en">
+<h1>Race Day privacy note</h1>
+<p class="date">Last updated: December 31, 2026</p>
+<p>Race Day is a free running plan app made by Saf. This note explains what the app saves about you, why, and who can see it.</p>
+
+<h2>What Race Day saves</h2>
+<p>When you make an account, it keeps:</p>
+<ul>
+<li>your email and the name you type. If you sign in with Google, Google gives Race Day your name and email.</li>
+<li>your plan answers, including your goal time and the Ramadan choice</li>
+<li>your workouts, run times and how they felt, sick days, notes, gym weights, colours and your runner's card</li>
+<li>a copy of your previous plan, so you can bring it back in Settings</li>
+</ul>
+<p>Your plan is also kept on your phone, so the app works offline. Signing out clears it from that phone, and it stays safe in your account.</p>
+<p><strong>Never saved:</strong> your answer to the health question. It only picks an easier start for you, and then it's gone.</p>
+<p>Please leave out of your notes anything you'd rather keep private.</p>
+
+<h2>Workout reminders (only if you turn them on)</h2>
+<p>If you turn reminders on, the name you typed, your next 5 workouts and basic details about your phone (like language, time zone and country) go to OneSignal, the service that sends the messages. Nothing goes there while reminders are off. Turning reminders off, or signing out, removes your upcoming workouts from OneSignal and stops the messages.</p>
+
+<h2>Printed runner's cards (when ordering is open)</h2>
+<p>If you order a card, your name, phone number, delivery address and any note you add are saved too, only to make and deliver your cards. Saf messages you on WhatsApp to confirm the order, and you pay by InstaPay. Those messages and payments happen in WhatsApp and InstaPay, not in Race Day.</p>
+
+<h2>Why it's saved</h2>
+<p>To build your plan, keep it safe if you lose your phone, open it on any device, send the reminders you asked for, and deliver the cards you ordered. That's all.</p>
+
+<h2>Who can see it</h2>
+<ul>
+<li><strong>You.</strong></li>
+<li><strong>Other runners can't</strong> open your data.</li>
+<li><strong>Saf</strong>, who runs Race Day, can see your email, when you joined and when you last signed in, and your card orders. She can technically open the rest of your data in the database, but she only does that when she needs to help you or fix a problem.</li>
+<li><strong>The services that run the app:</strong> your data is stored with Google's Firebase, and reminders go through OneSignal. The app is hosted on GitHub Pages and uses Google Fonts, so these services see basic technical details, like your IP address, when you open it.</li>
+</ul>
+
+<h2>Your password</h2>
+<p>Your password goes straight to Firebase, which stores it scrambled. Nobody can read it, Saf included. If you sign in with Google, Race Day never sees your Google password.</p>
+
+<h2>No selling, no ads</h2>
+<p>Race Day has no ads and adds no tracking. Your data isn't sold, and it isn't shared with anyone beyond the services above that run the app.</p>
+
+<h2>How long it's kept, and how to delete it</h2>
+<p>Your data stays while you have an account. You can delete your account any time in Settings, with <strong>Delete my account</strong>. That deletes your account, your saved plan and workouts, any card order that's still new, and your reminders.</p>
+<p>A card order that's already paid or printed stays until Saf finishes it and deletes it. If you want it removed sooner, or want any of your data deleted, contact Saf below.</p>
+
+<h2>Under 16?</h2>
+<p>Ask a parent before you make an account.</p>
+
+<h2>Changes to this note</h2>
+<p>If this note changes, the new version will be here with a new date.</p>
+
+<h2>Contact</h2>
+<!-- Saf: put your contact (email, Instagram or WhatsApp) in this line and the Arabic one below. -->
+<p>Questions, or want your data deleted? Contact details for Saf are coming soon. Until then, you can delete your account yourself in Settings at any time.</p>
+</article>
+
+<article lang="ar">
+<h1>ملاحظة الخصوصية في Race Day</h1>
+<p class="date">آخر تحديث: 31 ديسمبر 2026</p>
+<p>Race Day تطبيق مجاني لخطط الجري صنعته Saf. توضح هذه الملاحظة ما يحفظه التطبيق عنك، ولماذا، ومن يستطيع رؤيته.</p>
+
+<h2>ما الذي يحفظه Race Day</h2>
+<p>عندما تنشئ حسابًا، يُحفظ فيه:</p>
+<ul>
+<li>بريدك الإلكتروني والاسم الذي تكتبه. إذا سجّلت الدخول بحساب Google، يعطي Google التطبيق اسمك وبريدك.</li>
+<li>إجابات خطتك، ومنها الزمن المستهدف واختيار رمضان</li>
+<li>تمارينك وأزمنة الجري وشعورك فيها وأيام المرض والملاحظات وأوزان الجيم والألوان وبطاقة العدّاء</li>
+<li>نسخة من خطتك السابقة، لتستطيع إعادتها من الإعدادات</li>
+</ul>
+<p>تُحفظ خطتك أيضًا على هاتفك ليعمل التطبيق دون إنترنت. تسجيل الخروج يمسحها من الهاتف، وتبقى محفوظة في حسابك.</p>
+<p><strong>لا يُحفظ أبدًا:</strong> إجابتك عن السؤال الصحي. تُستخدم فقط لاختيار بداية أخف لك، ثم لا تُحفظ.</p>
+<p>لا تكتب في ملاحظاتك ما تفضّل أن يبقى خاصًا.</p>
+
+<h2>تذكيرات التمارين (فقط إذا شغّلتها)</h2>
+<p>إذا شغّلت التذكيرات، يُرسل الاسم الذي كتبته وتمارينك الـ5 القادمة وتفاصيل بسيطة عن هاتفك (مثل اللغة والمنطقة الزمنية والبلد) إلى OneSignal، الخدمة التي ترسل الرسائل. لا يُرسل إليها شيء ما دامت التذكيرات متوقفة. إيقاف التذكيرات أو تسجيل الخروج يحذف تمارينك القادمة من OneSignal ويوقف الرسائل.</p>
+
+<h2>بطاقات العدّاء المطبوعة (عندما يكون الطلب متاحًا)</h2>
+<p>إذا طلبت بطاقة، يُحفظ أيضًا اسمك ورقم هاتفك وعنوان التوصيل وأي ملاحظة تضيفها، فقط لصنع البطاقات وتوصيلها. تراسلك Saf على واتساب لتأكيد الطلب، وتدفع عبر إنستاباي. هذه الرسائل والمدفوعات تتم في واتساب وإنستاباي، وليس في Race Day.</p>
+
+<h2>لماذا تُحفظ البيانات</h2>
+<p>لبناء خطتك، وحفظها إذا ضاع هاتفك، وفتحها على أي جهاز، وإرسال التذكيرات التي طلبتها، وتوصيل البطاقات التي طلبتها. هذا كل شيء.</p>
+
+<h2>من يستطيع رؤيتها</h2>
+<ul>
+<li><strong>أنت.</strong></li>
+<li><strong>العدّاؤون الآخرون لا يستطيعون</strong> فتح بياناتك.</li>
+<li><strong>Saf</strong>، التي تدير Race Day، تستطيع رؤية بريدك الإلكتروني وتاريخ انضمامك وآخر مرة سجّلت فيها الدخول، وطلبات البطاقات. تستطيع تقنيًا فتح باقي بياناتك في قاعدة البيانات، لكنها لا تفعل ذلك إلا عندما تحتاج لمساعدتك أو لإصلاح مشكلة.</li>
+<li><strong>الخدمات التي تشغّل التطبيق:</strong> تُخزَّن بياناتك لدى Firebase من Google، وتمر التذكيرات عبر OneSignal. التطبيق مستضاف على GitHub Pages ويستخدم Google Fonts، لذلك ترى هذه الخدمات تفاصيل تقنية بسيطة، مثل عنوان IP، عند فتحه.</li>
+</ul>
+
+<h2>كلمة المرور</h2>
+<p>كلمة مرورك تذهب مباشرة إلى Firebase، الذي يخزّنها بشكل مشفّر. لا أحد يستطيع قراءتها، ولا حتى Saf. إذا سجّلت الدخول بحساب Google، لا يرى Race Day كلمة مرور Google أبدًا.</p>
+
+<h2>لا بيع ولا إعلانات</h2>
+<p>لا توجد إعلانات في Race Day ولا يضيف أي تتبّع. بياناتك لا تُباع، ولا تُشارك مع أحد غير الخدمات المذكورة أعلاه التي تشغّل التطبيق.</p>
+
+<h2>مدة الحفظ وكيفية الحذف</h2>
+<p>تبقى بياناتك ما دام لديك حساب. يمكنك حذف حسابك في أي وقت من الإعدادات عبر <strong>احذف حسابي</strong>. هذا يحذف حسابك وخطتك وتمارينك المحفوظة، وأي طلب بطاقة ما زال جديدًا، وتذكيراتك.</p>
+<p>طلب البطاقة المدفوع أو المطبوع يبقى حتى تنهيه Saf وتحذفه. إذا أردت حذفه أسرع، أو حذف أي من بياناتك، تواصل مع Saf من الأسفل.</p>
+
+<h2>عمرك أقل من 16؟</h2>
+<p>استأذن أحد والديك قبل إنشاء حساب.</p>
+
+<h2>التغييرات على هذه الملاحظة</h2>
+<p>إذا تغيّرت هذه الملاحظة، ستجد النسخة الجديدة هنا بتاريخ جديد.</p>
+
+<h2>التواصل</h2>
+<p>لديك سؤال، أو تريد حذف بياناتك؟ وسيلة التواصل مع Saf ستُضاف قريبًا. وحتى ذلك الحين، يمكنك حذف حسابك بنفسك من الإعدادات في أي وقت.</p>
+</article>
+</main>
+<script>
+const root = document.documentElement, btn = document.getElementById("lang"), back = document.getElementById("back");
+function show(){
+  const ar = root.classList.contains("ar");
+  root.lang = ar ? "ar" : "en";
+  btn.textContent = ar ? "English" : "العربية";
+  back.textContent = ar ? "→ العودة إلى Race Day" : "← Back to Race Day";
+  document.title = ar ? "ملاحظة الخصوصية · Race Day" : "Privacy note · Race Day";
+}
+btn.addEventListener("click",() => { root.classList.toggle("ar"); show(); scrollTo(0,0); });
+show();
+</script>
+</body>
+</html>
