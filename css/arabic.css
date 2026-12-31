@@ -1,0 +1,29 @@
+/* ---------- Arabic: right to left ---------- */
+html.arwait body{visibility:hidden}
+.langbtn{border:2px solid currentColor;border-radius:14px;background:none;color:inherit;min-height:38px;padding:4px 12px;font:700 15px/1.2 "Baloo Bhaijaan 2","Segoe UI",system-ui,sans-serif;white-space:nowrap}
+.hbrand{white-space:nowrap}.hbar .langbtn{margin-inline:auto 2px}@media(max-width:380px){.hbar .langbtn{font-size:13px;padding:3px 9px;min-height:34px}.hbar .madeby .trk{width:76px}}.set-card .langbtn{min-height:52px;border-color:var(--line);background:var(--panel2);font-size:17px;padding:8px 22px}
+[dir=rtl]{font-synthesis:none}[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] :is(h1,h2,h3){line-height:1.25}[dir=rtl] #hello h1{font-size:clamp(38px,10.6vw,70px);line-height:1.15;max-width:13ch}
+[dir=rtl] :is(.hbrand,.cta .go,.cta .look,.peek figcaption){font-weight:800}[dir=rtl] #hint .mine{font:800 15px/1.2 var(--display)}
+[dir=rtl] .skiplink{left:auto;right:12px}
+[dir=rtl] .hero .top::before{float:left}[dir=rtl] .hero .det{clear:left}[dir=rtl] .hero .kick{padding-right:0;padding-left:92px}[dir=rtl] .hero h2{padding-right:0;padding-left:78px}[dir=rtl] .hero .ico{right:auto;left:14px;transform:rotate(-8deg)}
+[dir=rtl] .streak b{margin-right:0;margin-left:6px}
+[dir=rtl] :is(.swaps button,.picks button){text-align:right}[dir=rtl] .swaps button:hover{transform:translateX(-5px)}[dir=rtl] .swaps b{min-width:64px}
+[dir=rtl] :is(#coach .ex b,.ex li b.lines){text-align:left}
+[dir=rtl] #cardbox h2{padding-right:0;padding-left:56px}
+[dir=rtl] :is(.cards,.cardpage .stepper){direction:ltr}[dir=rtl] .cardpage .stepper>div{direction:rtl}
+[dir=rtl] .stepper :is(#gprev,#gnext){font-size:0}[dir=rtl] #gprev::before{content:"→";font-size:22px}[dir=rtl] #gnext::before{content:"←";font-size:22px}
+[dir=rtl] .day .n{text-align:right;padding-left:0;padding-right:5px}[dir=rtl] .day :is(.mv,.st){right:auto;left:2px}
+[dir=rtl] :is(.legend i,.key i){margin-right:0;margin-left:6px}
+[dir=rtl] :is(.ptable th,.ptable td){text-align:right}[dir=rtl] .ptable tbody th{border-radius:0 18px 18px 0}[dir=rtl] .ptable td{border-radius:18px 0 0 18px}
+[dir=rtl] .kg{margin-left:0;margin-right:auto}[dir=rtl] #maker .x{margin-left:0;margin-right:auto}
+[dir=rtl] .madeby{padding:0 12px 0 0}[dir=rtl] .trk{direction:ltr}
+[dir=rtl] .pwbox input{padding-right:13px!important;padding-left:88px!important}[dir=rtl] .pwbox .linky{right:auto;left:6px}[dir=rtl] :is(#a-email,.pwbox input,#o-phone){direction:ltr;text-align:right}
+[dir=rtl] :is(.priv ul,.how){padding-left:0;padding-right:20px}[dir=rtl] .zerr:not(:empty){border-left:0;border-right:6px solid var(--btn)}
+[dir=rtl] .road{direction:ltr}[dir=rtl] .road .ms{direction:rtl;text-align:left}[dir=rtl] .road .ms[style*="right:92px"]{text-align:right}
+[dir=rtl] .pg header .dt{margin-left:0;margin-right:auto;text-align:left}[dir=rtl] .pc .bx{right:auto;left:1.6mm}[dir=rtl] .pw{border-left:0;border-right:1.5pt solid #000}
+@media(max-width:859px){[dir=rtl] .cal thead th{font-size:10.5px}}
+@media(min-width:860px){[dir=rtl] .day .n{padding-right:7px}[dir=rtl] .day .st{left:8px}[dir=rtl] .hi1>svg{left:0;right:auto;transform:scaleX(-1)}}
+@media(min-width:860px) and (max-width:1040px){[dir=rtl] .nav .madeby{padding:0 4px 0 0}}
+@media(min-width:600px) and (max-width:859px){[dir=rtl] .hi1>svg{transform:scaleX(-1)}}
+.langcard{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}

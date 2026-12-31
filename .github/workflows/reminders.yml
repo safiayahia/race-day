@@ -45,7 +45,7 @@ jobs:
               body = {
                   "app_id": app, "target_channel": "push", "filters": filters,
                   "headings": {"en": "Race Day"}, "contents": {"en": text},
-                  "url": PAGE, "chrome_web_icon": PAGE + "sun-192.png", "ttl": 14400,
+                  "url": PAGE, "chrome_web_icon": PAGE + "assets/icons/icon-192.png", "ttl": 14400,
                   "idempotency_key": str(uuid.uuid5(uuid.NAMESPACE_URL, PAGE + app + slot)),
               }
               req = urllib.request.Request(
