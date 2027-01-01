@@ -31,6 +31,7 @@ css/
   print.css             printable calendar
   arabic.css            right-to-left layout
   theme.css             what each colour and size means
+  motion.css            opening and refresh animations
 
 js/
   start.js              language and colours, before the first paint

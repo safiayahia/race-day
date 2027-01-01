@@ -990,6 +990,10 @@ All done|انتهينا
 Done|تم
 Your new goal is longer, so answer the health question once more.|هدفك الجديد أطول، فأجب عن السؤال الصحي مرة أخرى.
 Change my goal or date|غيّر هدفي أو الموعد
+A new opening every time|افتتاحية جديدة كل مرة
+The sun from the app icon does something different each time you open the app. Pull a page down to refresh it.|شمس أيقونة التطبيق تفعل شيئًا مختلفًا كلما فتحت التطبيق. اسحب الصفحة إلى الأسفل لتحديثها.
+You're up to date.|كل شيء محدّث.
+You're offline. Everything here is safe on this device.|أنت غير متصل بالإنترنت. كل شيء هنا محفوظ على هذا الجهاز.
 Easier questions|أسئلة أسهل
 Fewer steps, and you can change only your goal or your date whenever you like.|خطوات أقل، ويمكنك تغيير هدفك أو موعدك فقط في أي وقت.
 Let's go, {r}!|هيا بنا يا {r}!

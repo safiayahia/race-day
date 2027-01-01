@@ -1,0 +1,55 @@
+/* ---------- moving pictures: opening the app, pull down to refresh, waiting, and the hi from the corner ----------
+   The drawings are in js/core/opening.js. Each moving part is a group with class "mv"; --n is its movement, --T how long the whole picture takes.
+   --w and --h are the size of the drawing. None of this runs for people who turned motion off on their phone. */
+.mv{animation:var(--n) var(--T) both;animation-timing-function:var(--e,ease-in-out);transform-box:view-box}
+.held .mv{animation-play-state:paused}
+#opening{position:fixed;inset:0;z-index:90;cursor:pointer;touch-action:none;direction:ltr;overflow:hidden}#opening svg,#pull svg{display:block;width:100%;height:100%}
+html:not(.new){overscroll-behavior-y:contain}
+#pull{position:fixed;top:0;left:0;right:0;height:0;z-index:19;overflow:hidden;direction:ltr;box-sizing:border-box}#pull svg{position:absolute;left:0;top:var(--top,0px);height:160px}
+#hi{position:fixed;z-index:19;inset-inline-end:14px;width:150px;height:130px;overflow:hidden;pointer-events:none}#hi svg{width:100%;height:100%;display:block;overflow:visible}
+.btn:has(.waits):disabled{opacity:1}#a-form .btn:has(.waits):disabled{opacity:1}.waits{display:block;position:relative;height:28px;width:100%;direction:ltr}.waits::before{content:"";position:absolute;inset:auto 0 0;border-bottom:3px dashed;opacity:.5}
+.waits i{display:block;position:absolute;inset:0;animation:mo-across 2.4s ease-in-out infinite alternate}.waits svg{display:block;width:28px;height:28px;animation:mo-turn 2.4s ease-in-out infinite alternate}
+@media print{#opening,#pull,#hi{display:none}}
+@keyframes mo-across{to{transform:translateX(calc(100% - 28px))}}
+@keyframes mo-turn{to{transform:rotate(720deg)}}
+
+@keyframes mo-blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@keyframes mo-look{0%,26%{transform:none}34%,46%{transform:translate(-22px,0)}56%,100%{transform:translate(8px,2px)}}
+@keyframes mo-peek{0%,6%{transform:translateY(330px)}24%{transform:translateY(-22px)}32%,70%{transform:none}78%{transform:translateY(-26px)}100%{transform:translateY(400px)}}
+@keyframes mo-drop{0%,76%{transform:none}100%{transform:translateY(calc(var(--h)*1px + 20px))}}
+@keyframes mo-lift{0%,78%{transform:none}100%{transform:translateY(calc(var(--h)*-1px - 20px))}}
+@keyframes mo-pull{0%,24%{transform:none}32%{transform:translateX(-16px)}100%{transform:translateX(calc(var(--w)*1px + 90px))}}
+@keyframes mo-spin{0%,24%{transform:none}32%{transform:rotate(-18deg)}100%{transform:rotate(calc(var(--w)*.82deg + 74deg))}}
+@keyframes mo-dash{0%{transform:translateY(420px)}46%{transform:translateY(40px)}100%{transform:translateY(-720px)}}
+@keyframes mo-tl{0%,44%{transform:none}64%,100%{transform:rotate(-58deg)}}
+@keyframes mo-tr{0%,44%{transform:none}64%,100%{transform:rotate(58deg)}}
+@keyframes mo-left{0%,50%{transform:none}92%,100%{transform:translateX(calc(var(--w)*-.5px - 10px))}}
+@keyframes mo-right{0%,50%{transform:none}92%,100%{transform:translateX(calc(var(--w)*.5px + 10px))}}
+@keyframes mo-out{0%,78%{opacity:1}100%{opacity:0}}
+@keyframes mo-l1{0%,8%{transform:scale(0)}16%{transform:scale(1.18)}22%,100%{transform:none}}
+@keyframes mo-l2{0%,28%{transform:scale(0)}36%{transform:scale(1.18)}42%,100%{transform:none}}
+@keyframes mo-l3{0%,48%{transform:scale(0)}56%{transform:scale(1.18)}62%{transform:none}84%,100%{transform:scale(var(--far))}}
+@keyframes mo-hand{0%,14%{transform:none}64%,100%{transform:rotate(360deg)}}
+@keyframes mo-press{0%,6%{transform:none}11%{transform:translateY(12px)}17%,100%{transform:none}}
+@keyframes mo-shut{0%,64%{transform:none}70%{transform:scale(1.08)}80%,100%{transform:scale(0)}}
+@keyframes mo-hole{0%,68%{transform:scale(.3)}100%{transform:scale(var(--far))}}
+@keyframes mo-bib{0%{transform:translateY(-640px) rotate(-16deg)}28%{transform:translateY(22px) rotate(5deg)}40%{transform:rotate(-3deg)}50%,72%{transform:rotate(-2deg)}80%{transform:translateY(22px) rotate(-2deg)}100%{transform:translateY(-740px) rotate(10deg)}}
+@keyframes mo-band{0%,8%{transform:translateY(-470px) scale(1.5,1)}34%{transform:translateY(14px) scale(1.12,1)}42%{transform:translateY(-5px) scale(.97,1)}50%,100%{transform:none}}
+@keyframes mo-squash{0%,31%{transform:none}37%{transform:scale(1.12,.84)}46%{transform:scale(.95,1.07)}54%,72%{transform:none}78%{transform:scale(.9)}100%{transform:scale(7)}}
+@keyframes mo-wide{0%,31%{transform:none}37%{transform:scale(1.25)}60%,100%{transform:scale(1.06)}}
+@keyframes mo-grin{0%,42%{transform:scale(.2,0)}54%,100%{transform:none}}
+@keyframes mo-late{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes mo-hopx{0%{transform:translateX(4px)}84%{transform:translateX(calc(var(--w)*1px + 4px))}100%{transform:translateX(calc(var(--w)*1px + 78px))}}
+@keyframes mo-hopy{0%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}14%,42%,70%{transform:translateY(-118px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}28%,56%,84%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}}
+
+/* pull down to refresh: 0 to 40% follows the finger, the rest plays after letting go */
+@keyframes mo-rise{0%{transform:translateY(120px);animation-timing-function:linear}40%,56%,72%,100%{transform:none}48%,64%{transform:translateY(-12px)}}
+@keyframes mo-rlook{0%,40%{transform:translate(0,-4px)}50%,58%{transform:translate(-20px,4px)}68%,100%{transform:translate(8px,4px)}}
+@keyframes mo-rays{0%,38%{transform:scale(.6);opacity:0}52%,100%{transform:none;opacity:1}}
+@keyframes mo-lapx{0%,40%,80%,100%{transform:translateX(112px)}60%{transform:translateX(-112px)}}
+@keyframes mo-lapy{0%,40%{transform:none;animation-timing-function:ease-out}50%{transform:translateY(38px);animation-timing-function:ease-in-out}70%{transform:translateY(-38px);animation-timing-function:ease-in}80%,100%{transform:none}}
+@keyframes mo-snap{0%{transform:none;animation-timing-function:linear}40%{transform:translateY(-62px) scale(1.5,1)}49%{transform:translateY(9px) scale(1.08,1)}56%{transform:translateY(-3px)}62%,100%{transform:none}}
+@keyframes mo-snapsq{0%,45%{transform:none}51%{transform:scale(1.14,.82)}59%{transform:scale(.95,1.06)}66%,100%{transform:none}}
+@keyframes mo-past{0%,40%{transform:none}82%,100%{transform:translateX(-390px)}}
+@keyframes mo-hop3{0%,40%,54%,68%,82%,100%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}47%,61%,75%{transform:translateY(-58px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}}
+@keyframes mo-hey{0%,14%{transform:translateY(190px)}32%{transform:translateY(-10px)}40%,72%{transform:none}80%{transform:translateY(-10px)}96%,100%{transform:translateY(190px)}}
