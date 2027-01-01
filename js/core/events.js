@@ -38,7 +38,7 @@ const ACT = {
   lang:()=>setLang(LANG==="ar"?"en":"ar"),
   maker:()=>showMaker(), makerclose:()=>$("#maker").close(),
   pwshow:()=>pwShow(), signin:()=>openAcct("in"), signup:()=>openAcct("up"), delacct:()=>openAcct("del"), amode:b=>{ A.email = $("#a-email")?.value.trim()||A.email; openAcct(b.dataset.v); }, aclose:()=>choose?answer(null):$("#acct").close(),
-  agoogle:()=>authTry(async()=>{ await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()); signedIn(); }), achoose:b=>answer(b.dataset.v), syncnow:()=>sync(), signout:()=>signOutHere(),
+  agoogle:()=>authTry(async()=>{ await fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()); await signedIn(); }), achoose:b=>answer(b.dataset.v), syncnow:()=>sync(), signout:()=>signOutHere(),
   timer:b=>openTimer(b.dataset.d), tmpause:()=>tmPause(), tmfinish:()=>tmAsk(true), tmback:()=>tmAsk(false), tmsound:()=>{ TM.mute = !TM.mute; tmDraw("tm-snd"); if (!TM.mute) tmBeep("tick"); }, tmsave:()=>tmSave(), tmdrop:()=>tmClose(true), tmlater:()=>tmClose(),
   pv:()=>printView(true), pvoff:()=>printView(false), print:()=>window.print(),
   look:()=>lookAround(), lookoff:()=>lookDone(),

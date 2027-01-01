@@ -1,6 +1,6 @@
 /* Lets the app open with no internet. Online, it always asks for the newest version first. */
 // Raise V in every release, together with the ?v= numbers in index.html.
-const V = "27", PAGES = "r21-app-"+V, SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
+const V = "28", PAGES = "r21-app-"+V, SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
 const CODE = [
   "css/fonts.css", "css/base.css", "css/pages.css", "css/print.css", "css/arabic.css", "css/theme.css",
   "js/start.js", "js/i18n/arabic-text.js", "js/i18n/arabic.js", "js/data/workouts.js", "js/data/icons.js", "js/core/helpers.js",

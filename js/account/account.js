@@ -108,7 +108,7 @@ async function firstSync(m){                   // first time this account is use
   if (user?.uid!==who) return false;
   const now = localNow(); localStorage.setItem(SYNC,JSON.stringify({uid:who,base:s,before}));
   if (!same({...now,asked:0},{...s,asked:0}) || before!==oldNow()) { applyCloud(s,before); }
-  if ($("#acct").open) $("#acct").close(); toast(rem && !has ? "Welcome back! Your plan is here." : "Done! Your plan is saved to your account.");
+  if (rem) hello(); else { if ($("#acct").open) $("#acct").close(); toast("Done! Your plan is saved to your account."); }
   return true;
 }
 function askChoice(rem){ return new Promise(done => { choose = {rem,done}; A = {...A,mode:"choose",err:"",info:"",busy:false}; if ($("#wiz").open) $("#wiz").close(); drawAcct(true); if (!$("#acct").open) $("#acct").showModal(); }); }
@@ -139,12 +139,21 @@ function drawAcct(moved){
 const AERR = {"auth/invalid-credential":"That email and password don't match. Try again, or reset your password.","auth/wrong-password":"That password isn't right.","auth/user-not-found":"That email and password don't match. Try again, or reset your password.","auth/email-already-in-use":"There's already an account with that email. Sign in instead.","auth/invalid-email":"That email doesn't look right.","auth/weak-password":"Pick a longer password, at least 8 characters.","auth/password-does-not-meet-requirements":"Pick a longer password, at least 8 characters.","auth/too-many-requests":"Too many tries. Wait a few minutes, then try again.","auth/network-request-failed":"No internet right now. Try again when you're online.","auth/popup-blocked":"Your browser blocked the Google window. Allow pop-ups for this page, or use your email.","auth/popup-closed-by-user":"The Google window was closed before you finished.","auth/cancelled-popup-request":"","auth/user-mismatch":"That's a different account. Use the one you're signed in with.","auth/user-disabled":"This account has been turned off.","auth/quota-exceeded":"Too many emails were sent today. Try again tomorrow.","auth/operation-not-supported-in-this-environment":"Google sign-in doesn't work in this window. Open the website in your normal browser, or use your email."};
 function pwShow(){ A.show = !A.show; for (const i of ["#a-pass","#a-pass2"]) if ($(i)) $(i).type = A.show ? "text" : "password"; const b = $("#a-show"), t = A.show ? "Hide" : "Show"; b.textContent = t; b.setAttribute("aria-label",t+" password"); }
 async function authTry(fn){ if (A.busy || !fb) return; A.busy = true; A.err = ""; drawAcct(); try { await fn(); } catch(e) { A.err = AERR[e?.code] ?? "That didn't work. Please try again."; if (e?.code==="auth/network-request-failed") netFail = true; } A.busy = false; if ($("#acct").open && A.mode!=="choose") drawAcct(); }
-const signedIn = () => { if ($("#acct").open && A.mode!=="choose") $("#acct").close(); };
+/* Signing in to an account that has a plan: the sunrise covers the sign-in window and leaves the plan. */
+function hello(){
+  const n = daysBetween(today(),RACE), name = (S.name||"").trim();
+  sunrise(true,name?`Welcome back, ${esc(name)}!`:"Welcome back!",n>0?`${plural(n,"day")} to ${INFO.event}`:"Your plan is here.",sun => { if ($("#acct").open) $("#acct").close(); if (!sun) toast("Welcome back! Your plan is here."); });
+}
+async function signedIn(){                     // the window stays until the account's plan has arrived, for 5 seconds at most
+  if (A.mode==="in") for (let i=0; i<50 && (!user || syncing && !meta()) && A.mode!=="choose"; i++) await new Promise(r => setTimeout(r,100));
+  if (!$("#acct").open || $("#dawn").open || A.mode==="choose") return;
+  if (A.mode==="in" && user && meta()?.uid===user.uid && !noPlan()) hello(); else $("#acct").close();
+}
 function acctSubmit(){
   const email = $("#a-email")?.value.trim(), pass = $("#a-pass")?.value; if (email!=null) A.email = email; const m = A.mode, no = t => { A.err = t; drawAcct(); };
   if (m!=="del" && !/^\S+@\S+\.\S+$/.test(email||"")) return no("Add your email address."); if ($("#a-pass") && !pass) return no("Add your password."); if (m==="up" && pass.length<8) return no("Pick a longer password, at least 8 characters.");
   if (m==="up" && !$("#a-pass2").value) return no("Type your password again in the second box."); if (m==="up" && $("#a-pass2").value!==pass) return no("The two passwords don't match. Tap Show to check them.");
-  if (m==="in") authTry(async()=>{ await fb.signInWithEmailAndPassword(fb.auth,email,pass); signedIn(); });
+  if (m==="in") authTry(async()=>{ await fb.signInWithEmailAndPassword(fb.auth,email,pass); await signedIn(); });
   if (m==="up") authTry(async()=>{ const c = await fb.createUserWithEmailAndPassword(fb.auth,email,pass); fb.sendEmailVerification(c.user).catch(()=>{}); signedIn(); });
   if (m==="reset") authTry(async()=>{ try { await fb.sendPasswordResetEmail(fb.auth,email); } catch(e) { if (e?.code!=="auth/user-not-found") throw e; } A.mode = "in"; A.info = "If that email has an account, a reset link is on its way. Check your spam folder too."; });
   if (m==="del") authTry(async()=>{ await deleteAccount(pass); });

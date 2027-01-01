@@ -1146,6 +1146,13 @@ You're offline. Your changes are safe here and will be saved online later.|أن�
 Couldn't save online just now. Your changes are safe on this device.|تعذّر الحفظ على الإنترنت الآن. تغييراتك محفوظة على هذا الجهاز.
 All clear. Answer the questions and your plan is saved to your account.|تم المسح. أجب عن الأسئلة وستُحفظ خطتك في حسابك.
 You're signed in. Answer the questions and your plan is saved to your account.|سجّلت الدخول. أجب عن الأسئلة وستُحفظ خطتك في حسابك.
+Welcome back, {r}!|مرحبًا بعودتك يا {r}!
+Welcome back!|مرحبًا بعودتك!
+# days to race day|باقي #[يوم/يومان/أيام/يومًا] على السباق
+# day to race day|باقي يوم واحد على السباق
+# days to your big day|باقي #[يوم/يومان/أيام/يومًا] على يومك الكبير
+# day to your big day|باقي يوم واحد على يومك الكبير
+Your plan is here.|خطتك هنا.
 Welcome back! Your plan is here.|مرحبًا بعودتك! خطتك هنا.
 Done! Your plan is saved to your account.|تم! حُفظت خطتك في حسابك.
 The sign-in service didn't load. Check your internet, then try again.|لم تُحمَّل خدمة تسجيل الدخول. تأكد من الإنترنت ثم حاول مجددًا.
