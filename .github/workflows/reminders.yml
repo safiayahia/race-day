@@ -1,4 +1,5 @@
-# Sends the workout reminders. Four times an hour it asks OneSignal to message everyone whose reminder is due.
+# Sends the workout reminders. Each run books a message with OneSignal for every hour of the next 24.
+# OneSignal sends it on the hour, to everyone whose reminder is due then.
 # The app itself keeps each person's next 5 reminders in OneSignal: tags a1 to a5 are the times (UTC, like 2027012005), tag w holds the texts.
 # Needs two things from OneSignal, in this repository's Settings > Secrets and variables > Actions:
 #   Variable ONESIGNAL_APP_ID   (not secret)
@@ -32,10 +33,11 @@ jobs:
 
           PAGE = "https://safiayahia.github.io/race-day/"
           now, failed = datetime.datetime.now(datetime.timezone.utc), False
-          # GitHub sometimes runs late or skips a turn, so look back two hours too.
-          # The idempotency key makes sure that nobody gets the same reminder twice.
-          for back in range(3):
-              slot = (now - datetime.timedelta(hours=back)).strftime("%Y%m%d%H")
+          # GitHub often skips turns for hours, so every run books a whole day ahead. It also looks back two hours.
+          # The idempotency key makes sure that an hour is booked only once.
+          for ahead in range(-2, 25):
+              hour = (now + datetime.timedelta(hours=ahead)).replace(minute=0, second=0, microsecond=0)
+              slot = hour.strftime("%Y%m%d%H")
               filters = []
               for n in range(1, 6):
                   if filters:
@@ -48,12 +50,14 @@ jobs:
                   "url": PAGE, "chrome_web_icon": PAGE + "assets/icons/icon-192.png", "ttl": 14400,
                   "idempotency_key": str(uuid.uuid5(uuid.NAMESPACE_URL, PAGE + app + slot)),
               }
+              if ahead > 0:
+                  body["send_after"] = hour.isoformat()
               req = urllib.request.Request(
                   "https://api.onesignal.com/notifications?c=push", json.dumps(body).encode(),
                   {"Authorization": "Key " + key, "Content-Type": "application/json"})
               try:
                   with urllib.request.urlopen(req, timeout=60) as r:
-                      print(slot, "sent" if json.load(r).get("id") else "nobody due")
+                      print(slot, ("booked" if ahead > 0 else "sent") if json.load(r).get("id") else "nobody due")
               except urllib.error.HTTPError as e:
                   failed = True
                   print(slot, "failed:", e.code, e.read().decode(errors="replace")[:500])
