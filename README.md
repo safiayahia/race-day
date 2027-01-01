@@ -58,21 +58,21 @@ push/                   notification worker
 | GitHub Pages | Hosting. Every push to `main` goes live within a few minutes |
 | Firebase | Accounts, and keeping each person's plan in sync |
 | OneSignal | Delivering the reminders |
-| GitHub Actions | Telling OneSignal when reminders are due |
+| GitHub Actions | Booking the reminders with OneSignal, a day ahead |
 
 ## Reminders
 
 1. When someone turns reminders on, the app saves their next 5 workouts as tags in OneSignal: `a1` to `a5` hold the times in UTC, and `w` holds the texts. Opening the app again refreshes them, so reminders stop by themselves 5 workouts after the last visit.
-2. `.github/workflows/reminders.yml` runs on a schedule and asks OneSignal to notify everyone who is due. Each run also looks back two hours. The same reminder is never sent twice.
+2. `.github/workflows/reminders.yml` runs on a schedule. Each run books one message with OneSignal for every hour of the next 24, and OneSignal sends it on the hour to everyone who is due. It also sends anything missed in the last two hours. Each hour is booked only once, so runs can overlap safely.
 
 **Setup.** In Settings > Secrets and variables > Actions, add the variable `ONESIGNAL_APP_ID` and the secret `ONESIGNAL_API_KEY`. Never put the key in a file. The app ID is also in `js/account/reminders.js`.
 
-**Send now.** Actions > Reminders > Run workflow. The log shows `sent`, `nobody due` or `failed` for each hour it checked.
+**Run it by hand.** Actions > Reminders > Run workflow. The log shows `booked`, `sent`, `nobody due` or `failed` for each hour.
 
 **If reminders stop.**
 
 - GitHub turns off scheduled workflows in a public repository after 60 days without activity. To turn it back on, open Actions > Reminders and press Enable workflow. A commit at least every 60 days prevents it.
-- GitHub can start scheduled runs late or skip them. A gap of more than two hours between runs means that reminders due in the gap are missed. The run list under Actions > Reminders shows the real times.
+- GitHub can start scheduled runs late or skip them for hours. Booking a day ahead covers that, so reminders are only at risk when no run succeeds for about 24 hours. The run list under Actions > Reminders shows the real times.
 - On iPhone, notifications only work after the app is added to the Home Screen.
 
 ## Run it locally
