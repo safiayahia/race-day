@@ -23,11 +23,12 @@ function render(){
    if (!none && view==="road") drawRoad(); if (!none && view==="today") balanceToday(); if (!none && view==="settings") tryFonts(); if (!none && view==="card") showCards();
   drawNames();
   if ($("#sheet").open) drawSheet();
+  setWheels();
   if (f && f!=="main") document.getElementById(f)?.focus({preventScroll:true});
 }
 function go(){ const h = location.hash.slice(1); if (h==="main") return; if (h!=="card") cardAt = null; if (h!=="orders") { OL = {}; delAsk = null; } const changed = view!==h; view = V[h]?h:"today"; askReset = false; if (view==="updates") { if (changed) upSeen(); } else upFresh = []; if ($("#sheet").open) $("#sheet").close(); printView(false); render(); if (changed) scrollTo(0,0); }
 function drawSheet(){ const d = DAY[sheetDate]; $("#sheet").innerHTML = `<div class="bar2"><span>${niceLong(d.date)}</span><button class="x" data-act="close" id="s-x" aria-label="Close">✕</button></div>${hero(d,weekOf(d.date)<1?"Pre-plan":`${weekName(weekOf(d.date))}, ${d.mine?"My own workout":TYPES[d.type].name}${d.src!==d.date&&!d.mine?`, moved from ${WDL[wdi(d.src)]}`:""}`,"s",true)}`; }
-function openDay(s){ sheetDate = s; drawSheet(); const e = $("#sheet"); if (!e.open) e.showModal(); e.scrollTop = 0; }
+function openDay(s){ sheetDate = s; drawSheet(); const e = $("#sheet"); if (!e.open) e.showModal(); e.scrollTop = 0; setWheels(); }
 
 /* ===================== fireworks ===================== */
 const calm = matchMedia("(prefers-reduced-motion: reduce)");

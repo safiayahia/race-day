@@ -38,7 +38,7 @@ async function pullGo(){
   pullTo(1); PULL.e.classList.remove("held"); for (const a of PULL.all) a.play();
   const r = refresh(); await new Promise(r => setTimeout(r,PULL.ms*.6)); pullEnd(); refreshed(await r);
 }
-const pullable = e => scrollY<=0 && !PULL.on && e.touches.length===1 && S.asked && !document.body.matches(".pv") && !document.querySelector("dialog[open],#opening") && !e.target.closest("input,textarea,select,#toast,#restbar") && !editing();
+const pullable = e => scrollY<=0 && !PULL.on && e.touches.length===1 && S.asked && !document.body.matches(".pv") && !document.querySelector("dialog[open],#opening") && !e.target.closest("input,textarea,select,.wheel,#toast,#restbar") && !editing();
 document.addEventListener("touchstart",e => { if (PULL.on && PULL.from) return; PULL.from = pullable(e) ? {x:e.touches[0].clientX,y:e.touches[0].clientY} : null; },{passive:true});
 document.addEventListener("touchmove",e => {
   const f = PULL.from; if (!f) return; const x = e.touches[0].clientX-f.x, y = e.touches[0].clientY-f.y;

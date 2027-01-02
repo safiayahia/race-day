@@ -50,7 +50,7 @@ function tmAsk(on){ if (on && tmMs()<=0) return tmClose(true); if (on) { TM.was 
 function tmClose(drop){ clearInterval(tmTick); if (TM) { tmHold(); if (drop) try { localStorage.removeItem(TMKEY); } catch(e) {} } TM = null; if ($("#timer").open) $("#timer").close(); render(); }
 function tmSave(){                             // ticks the day and fills in the time. The person still checks the distance and how it felt
   const {date} = TM, s = Math.floor(tmMs()/1000), d = DAY[date]; tmClose(true); if (!d) return;
-  Object.assign(formOf(d),{by:"time",h:Math.floor(s/3600)||"",m:Math.floor(s/60)%60,s:s%60,open:true,err:""});
+  const f = formOf(d); Object.assign(f,{by:"time",h:Math.floor(s/3600)||"",m:Math.floor(s/60)%60,s:s%60,open:true,err:"",set:{km:f.set.km}}); linkRun(f,"time");
   if (log(date).status!=="done") setStatus(date,"done"); else render();
   document.querySelector(`${$("#sheet").open?"#sheet":"#main"} .runform`)?.scrollIntoView({block:"center"});
 }

@@ -2,7 +2,7 @@
 const PUSHED = true;            // true once PUSH_ID is filled in
 const HELP = [
   ["What are optional updates?","Big updates reach everyone. Small extras start switched off, and you choose the ones you want. Tap Me, then Updates."],
-  ["How do I log a run?","Open the day, tap Done, then type your distance and either your total time or your average pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later."],
+  ["How do I log a run?","Open the day, tap Done, then scroll to your distance and either your time or your pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later."],
   ["How does the run/walk timer work?","Open a run/walk day and tap the timer button. It beeps when it's time to run or walk. Keep the screen open, because the beeps can stop when a phone locks. No beeps? Turn up the volume and turn off silent mode."],
   ["What do easy, okay and hard mean?","Easy: you could chat in full sentences. Okay: you could say a sentence or two. Hard: only a few words. Be honest, it's what makes the prediction and the plan fit you."],
   ["How does the predicted time work?","Each timed run shows roughly what you could race today, based on its pace and how hard it felt. The last 6 weeks count, newer runs count more, and a 5K time trial counts most. Speed sessions are left out, because rests and warm-ups change the average. It's an estimate. Heat, hills and a bad night can easily change it by a few minutes, and marathon times are the hardest to predict."],

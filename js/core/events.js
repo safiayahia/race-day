@@ -31,6 +31,7 @@ const ACT = {
   surprise:()=>{ const r = a => a[Math.floor(Math.random()*a.length)], p = r(PALETTES.filter(p=>p[0]!==S.style.p)); setStyle({p:p[0],own:false,...paint(p),f:r(FONTS)[0],i:r(ICON_SETS)}); },
   wizedit:b=>S.profile?openWizard(true,b?.dataset?.v):openWizard(false), wiznew:()=>openWizard(false), wizclose:()=>$("#wiz").close(),
   oldplan:()=>{ let o; try { o = JSON.parse(localStorage.getItem(BACKUP)); } catch(e) {} if (o?.app!==KEY) return; localStorage.setItem(BACKUP,JSON.stringify(S)); useState({...o,...keptCard()}); toast("Your previous plan is back."); },
+  runtile:b=>{ formOf(DAY[b.dataset.d]).at = b.dataset.v; render(); }, runtype:b=>{ runType(b.dataset.d); render(); },
   runby:b=>{ const f = formOf(DAY[b.dataset.d]), {km,s} = formTime(f); if (f.by!==b.dataset.v) { if (s && km>0) { if (b.dataset.v==="pace") { const q = Math.round(s/km); f.pm = Math.floor(q/60); f.ps = pad(q%60); } else { f.h = Math.floor(s/3600)||""; f.m = Math.floor(s/60)%60; f.s = pad(s%60); } } f.by = b.dataset.v; } render(); },
   runeff:b=>{ formOf(DAY[b.dataset.d]).e = +b.dataset.v; render(); }, runsave:b=>saveRun(b.dataset.d), runedit:b=>{ formOf(DAY[b.dataset.d]).open = true; render(); },
   cosee:()=>{ if ($("#sheet").open) $("#sheet").close(); openCoach(); }, coclose:()=>$("#coach").close(), coyes:()=>answerCoach(true), cono:()=>answerCoach(false), coundo:()=>undoCoach(),

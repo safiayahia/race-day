@@ -601,6 +601,14 @@ Hours|ساعات
 Min|دقائق
 Sec|ثوانٍ
 Min per km|دقائق لكل كم
+Part of a km|أجزاء الكم
+Distance, time and pace|المسافة والزمن والسرعة
+That's # km in total.|المسافة # كم إجمالًا.
+Type the numbers|اكتب الأرقام
+Use the wheels|استخدم العجلات
+Scroll to log a run|سجّل جريك بالتمرير
+Spin the wheels for distance, time and pace.|مرّر العجلات لاختيار المسافة والزمن والسرعة.
+Set two and the third is worked out.|اختر اثنين وسيُحسب الثالث.
 Save my run|احفظ جريي
 Add how many km you ran.|أضف عدد الكيلومترات التي جريتها.
 That's # per km, which doesn't look right.|هذا يعني # لكل كم، وهذا لا يبدو صحيحًا.
@@ -641,7 +649,7 @@ Perfect easy effort. Keep this feeling, even on days when you want to go faster.
 That's how easy runs should feel. A few minutes of calf raises and stretching after will help too.|هكذا يجب أن يكون الجري الخفيف. بضع دقائق من رفع السمانة والتمدد بعده ستفيد أيضًا.
 Easy and done. Running relaxed is what lets you come back and do it again.|خفيف ومُنجز. الجري المريح هو ما يجعلك تعود وتكرره.
 How do I log a run?|كيف أسجل جريًا؟
-Open the day, tap Done, then type your distance and either your total time or your average pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later.|افتح اليوم، واضغط "أنجزته"، ثم اكتب المسافة ومعها الزمن الكلي أو متوسط السرعة. وأنا أحسب الآخر. اختر خفيف أو متوسط أو صعب، ثم احفظ. مستعجل؟ اضغط "أنجزته" فقط وأضف الباقي لاحقًا.
+Open the day, tap Done, then scroll to your distance and either your time or your pace. I work out the other one. Pick easy, okay or hard, and save. In a hurry? Just tap Done and add the rest later.|افتح اليوم، واضغط "أنجزته"، ثم مرّر لاختيار المسافة ومعها الزمن أو السرعة. وأنا أحسب الآخر. اختر خفيف أو متوسط أو صعب، ثم احفظ. مستعجل؟ اضغط "أنجزته" فقط وأضف الباقي لاحقًا.
 What do easy, okay and hard mean?|ما معنى خفيف ومتوسط وصعب؟
 Easy: you could chat in full sentences. Okay: you could say a sentence or two. Hard: only a few words. Be honest, it's what makes the prediction and the plan fit you.|خفيف: تستطيع الحديث بجمل كاملة. متوسط: تستطيع قول جملة أو جملتين. صعب: بضع كلمات فقط. كن صادقًا، فهذا ما يجعل التوقع والخطة مناسبين لك.
 How does the predicted time work?|كيف يُحسب الزمن المتوقع؟
@@ -1192,6 +1200,11 @@ One moment…|لحظة…
 Password|كلمة المرور
 I'm new, make an account|أنا جديد، أريد حسابًا
 I forgot my password|نسيت كلمة المرور
+Forgot password?|نسيت كلمة المرور؟
+New here?|جديد هنا؟
+Make an account|أنشئ حسابًا
+Already have an account?|لديك حساب بالفعل؟
+Privacy|الخصوصية
 Make a free account to use your plan.|افتح حسابًا مجانيًا لتستخدم خطتك.
 It keeps everything safe, even if you lose your phone, and opens on any device.|يحفظ كل شيء حتى لو ضاع هاتفك، ويفتح على أي جهاز.
 The person who runs this app can see your email and when you last signed in, so they know who uses it.|من يدير هذا التطبيق يستطيع رؤية بريدك الإلكتروني وآخر مرة سجّلت فيها الدخول، ليعرف من يستخدمه.
@@ -1225,6 +1238,8 @@ Pick a longer password, at least 8 characters.|اختر كلمة مرور أطو
 Too many tries. Wait a few minutes, then try again.|محاولات كثيرة. انتظر بضع دقائق ثم حاول مجددًا.
 No internet right now. Try again when you're online.|لا يوجد إنترنت الآن. حاول مجددًا عندما تتصل.
 Your browser blocked the Google window. Allow pop-ups for this page, or use your email.|منع متصفحك نافذة Google. اسمح بالنوافذ المنبثقة لهذه الصفحة، أو استخدم بريدك.
+Google sign-in isn't switched on yet.|تسجيل الدخول بـ Google غير مفعّل بعد.
+Use your email for now.|استخدم بريدك حاليًا.
 The Google window was closed before you finished.|أُغلقت نافذة Google قبل أن تنتهي.
 That's a different account. Use the one you're signed in with.|هذا حساب آخر. استخدم الحساب الذي سجّلت الدخول به.
 This account has been turned off.|هذا الحساب موقوف.

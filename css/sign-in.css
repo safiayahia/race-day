@@ -1,0 +1,25 @@
+/* ---------- the sign-in window: sign in, make an account, reset the password, choose a plan, delete the account ---------- */
+#acct{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;border-radius:26px;overflow:auto;overscroll-behavior:contain}
+#acct::backdrop{background:rgba(20,18,34,.58)}
+#a-form{position:relative;padding:0 26px 22px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.atop{text-align:center}
+#a-form h2{outline:0;font-size:28px;color:var(--text)}
+#a-form .btn{width:100%;min-height:52px}#a-form .btn:disabled{opacity:.6}
+#a-google{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--field);border:2px solid var(--fline)}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-weight:700;font-size:14px;line-height:1.2}.or::before,.or::after{content:"";flex:1;border-top:2px solid var(--line)}
+.afields{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.afield{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:end}.afield>:is(input,.pwbox){grid-column:1/-1}
+.afield label.f{margin:0}.afield input{min-height:52px}
+.afield>.linky{grid-area:1/2;min-height:44px;margin:-12px 0;padding:0;font-size:14px}          /* beside the label, but after the password for the Tab key */
+#a-form .zerr{margin:0;min-height:0}#a-form .zerr:empty{display:none}
+.anote,.alinks{font-size:14px;color:var(--soft);font-weight:600}
+.alinks{display:grid;justify-items:center;gap:0}.alinks p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 4px}.alinks .linky{font-size:16px;justify-self:center}
+.alinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:inherit}
+#a-form .priv{margin-top:-8px}
+@media(max-width:380px){#a-form{padding-inline:20px}}
+
+/* the sun on top */
+.aart{display:block;height:132px;width:calc(100% + 52px);margin:0 -26px 4px}@media(max-width:380px){.aart{width:calc(100% + 40px);margin-inline:-20px}}
+#acct .x{position:absolute;top:14px;inset-inline-end:14px;background:var(--panel)}
+.aband{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}#acct:has(input[type=password]:focus) .aband{transform:translateY(54px)}
+@media(prefers-reduced-motion:reduce){.aband{transition:none}}

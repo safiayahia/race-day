@@ -1,11 +1,11 @@
 /* Lets the app open with no internet. Online, it always asks for the newest version first. */
 // Raise V in every release, together with the ?v= numbers in index.html.
-const V = "29", PAGES = "r21-app-"+V, SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
+const V = "30", PAGES = "r21-app-"+V, SDK = "r21-sdk-1", PAGE = new URL("./",self.location).href;
 const CODE = [
-  "css/fonts.css", "css/base.css", "css/pages.css", "css/print.css", "css/arabic.css", "css/theme.css", "css/motion.css",
+  "css/fonts.css", "css/base.css", "css/pages.css", "css/sign-in.css", "css/run-wheels.css", "css/print.css", "css/arabic.css", "css/theme.css", "css/motion.css",
   "js/start.js", "js/core/opening.js", "js/i18n/arabic-text.js", "js/i18n/arabic.js", "js/data/workouts.js", "js/data/icons.js", "js/core/helpers.js",
   "js/plan/plan-maker.js", "js/plan/logged-runs.js", "js/core/updates.js", "js/gym/own-workouts.js", "js/core/state.js", "js/plan/plan.js",
-  "js/plan/coach.js", "js/pages/run-form.js", "js/pages/run-walk-timer.js", "js/pages/help.js", "js/pages/pages.js", "js/gym/gym.js",
+  "js/plan/coach.js", "js/pages/run-form.js", "js/pages/run-wheels.js", "js/pages/run-walk-timer.js", "js/pages/help.js", "js/pages/pages.js", "js/gym/gym.js",
   "js/pages/look-around.js", "js/cards/card.js", "js/cards/share.js", "js/cards/orders.js", "js/pages/print.js", "js/core/render.js",
   "js/pages/questions.js", "js/account/account.js", "js/account/reminders.js", "js/core/motion.js", "js/core/events.js"].map(f => f+"?v="+V);
 const FILES = ["./", "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-maskable.png", "assets/icons/apple-touch-icon.png"];
